@@ -6,6 +6,7 @@
 /* Layout: workbench chrome (toolbar + outline rail) around fixed A4-landscape paper pages. Paper colours are fixed in both themes. */
 :root{
   --font:"JetBrains Mono",ui-monospace,Consolas,"Cascadia Mono","Courier New",monospace;
+  --body:Calibri,"Segoe UI","Helvetica Neue",Arial,sans-serif;  /* document text; headings keep --font */
   --bg:#E6EAF1; --panel:#F6F8FB; --panel2:#EDF1F7; --fg:#18202E; --muted:#5A6577; --line:#CBD2DE;
   --accent:#2F5496; --accent-fg:#FFFFFF; --accent-soft:#DCE5F4; --ok:#2B7A4B; --warn:#A8560C; --danger:#B42318;
   --paper:#FFFFFF; --ink:#000000; --h1:#2F5496; --h2:#2E74B5; --h3:#1F3864; --ph:#8C8C8C; --red:#C00000;
@@ -52,7 +53,7 @@ button,select,input,textarea{font-family:var(--font);font-size:12px;color:var(--
 @media (min-width:901px){#sideToggle{display:none}}
 
 /* ---------- PAPER ---------- */
-.page{width:297mm;height:210mm;box-sizing:border-box;position:relative;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:8.5pt;line-height:1.35;margin:0 0 9mm;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 20px rgba(0,0,0,.08);overflow:hidden}
+.page{width:297mm;height:210mm;box-sizing:border-box;position:relative;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:8.5pt;line-height:1.35;margin:0 0 9mm;box-shadow:0 1px 3px rgba(0,0,0,.18),0 6px 20px rgba(0,0,0,.08);overflow:hidden}
 .page .body{position:absolute;left:12.7mm;right:12.7mm;top:15mm;bottom:15mm;display:flex;flex-direction:column;gap:2.2mm;overflow:hidden}
 .page.overflow{outline:2px solid var(--danger)}
 .page.overflow::after{content:"Content exceeds this page";position:absolute;right:4mm;bottom:2mm;font-size:7pt;color:#fff;background:#B42318;padding:1px 6px;border-radius:2px}
@@ -67,6 +68,10 @@ button,select,input,textarea{font-family:var(--font);font-size:12px;color:var(--
 [data-s=h2]{font-size:11.5pt;color:var(--h2);line-height:1.25}
 [data-s=h3]{font-size:9.5pt;color:var(--h3);font-weight:700}
 [data-s=h4]{font-size:8.5pt;color:var(--h2);font-weight:700}
+[data-s=title],[data-s=h1],[data-s=h2],[data-s=h3],[data-s=h4]{font-family:var(--font)}
+.page .ictl button,.page .ctl button,.page select,.page a.xlink,.page .addbar button,.page .slot .lab{font-family:var(--font)}  /* controls keep the editor font */
+.page .legend{text-align:center;color:var(--ink)}  /* picture legends: centred, black */
+.page[data-t=cover]{font-family:var(--font)}.page[data-t=cover] .cover-ov{font-family:var(--body)}  /* the cover is monospace except its Overview */
 [data-s=lead]{font-size:8.5pt;color:var(--red);background:#EDEDED;padding:.8mm 1.6mm}
 [data-s=body],[data-s=meta]{font-size:8.5pt}
 [data-s=small],[data-s=toc]{font-size:7.5pt}
@@ -91,9 +96,9 @@ span.f{display:inline;min-height:0}
 .hr{height:0;border-top:.75pt solid var(--rule);margin:1mm 0}
 /* side-by-side blocks: a rule three quarters of the row's height sits in the middle of each gap */
 .row.vs{position:relative}.vsep{position:absolute;top:12.5%;height:75%;width:0;border-left:.5pt solid var(--rule);pointer-events:none}
-.jus{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.jus{text-align:left}  /* text fields keep the standard left alignment */
 .slot{position:relative;background:var(--slot) center/cover no-repeat;border:.5pt solid var(--slotline);box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;width:100%}
-.slot.has{background-color:#fff;border-color:transparent}
+.slot.has{background-color:var(--paper);border:1px solid #E5E7EB}  /* placed pictures: a light grey frame */
 .slot .lab{font-size:6.5pt;color:var(--ph);padding:1mm;line-height:1.25}
 .edit .slot{cursor:pointer}
 .edit .slot:hover{border-color:var(--h2)}
@@ -170,6 +175,17 @@ a.xlink:hover{border-color:var(--h1);color:var(--h1)}
 .radios{display:flex;gap:14px;flex-wrap:wrap}
 .radios label{display:flex;gap:5px;align-items:center;cursor:pointer}
 .big{font-size:15px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.pgbg{position:absolute;inset:0;pointer-events:none;background-position:center}
+.pgd{position:absolute;left:0;right:0;pointer-events:none;box-sizing:border-box;display:flex;align-items:center;gap:4mm;padding:0 12.7mm;overflow:hidden;line-height:1}.pgd-top{top:0}.pgd-bot{bottom:0}
+.aesband{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.aesff{display:flex;flex-direction:column;gap:4px;font-size:11.5px}.aesff>div{display:flex;align-items:center;gap:6px}.aesff>button{align-self:flex-start}
+.aesfonts{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:6px 10px;align-items:center}.aesfont{max-width:220px}
+.aesbgs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.aesbg{border:2px solid var(--line);padding:0;background:none;border-radius:4px;cursor:pointer;position:relative}
+.aesbg.on{border-color:var(--accent)}.aesbg img{display:block;width:96px;height:54px;object-fit:cover;border-radius:2px}.aesbg small{position:absolute;right:3px;bottom:2px;background:rgba(0,0,0,.55);color:#fff;padding:0 3px;border-radius:2px}
+.aesask{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}.aesask .btn{font-size:12px}
+.aeswarn{position:sticky;bottom:-14px;margin-bottom:-14px;box-shadow:0 -8px 12px var(--panel);border:2px solid #C00000;background:#FDECEC;color:#C00000;font-size:17px;font-weight:700;line-height:1.45;padding:12px 14px;border-radius:6px}
+.aes .inl{display:flex;align-items:center;gap:6px}.aes input[type=color]{width:34px;height:24px;padding:0;border:1px solid var(--line);border-radius:3px;background:none}
+.aeslv td,.aeslv th{white-space:nowrap}.aeslv input[type=text]{width:130px}
 #xprog{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:55;width:min(300px,calc(100vw - 32px));box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
 #xprog[hidden]{display:none}
 .xp-t{font-weight:700;color:var(--accent)}
@@ -241,12 +257,12 @@ body.xlock #pages .slot,body.xlock #pages svg.pal,body.xlock #pages svg.fc{point
 .btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent)}
 #pages.preview .slot{cursor:default}
 .tok{border-radius:.6mm;padding:0 .5mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}  /* flows with the text; the PDF capture splits a wrapped tag per line first (bakeToks) */
-.tokb{background:#F8D7D2;color:#9C2A1F}
-.toke{background:#D9EAD3;color:#38761D}
-.tokr{background:#EDEDED;color:#595959}
+.tokb{background:rgba(248,215,210,.75);color:#9C2A1F}
+.toke{background:rgba(217,234,211,.75);color:#38761D}
+.tokr{background:rgba(237,237,237,.75);color:#595959}
 .tokopt{color:#8C8C8C}
-.tokx{background:#FFE699;color:#C00000;font-weight:700}
-.tokp{background:#DDEBF7;color:#1F4E79}
+.tokx{background:rgba(255,230,153,.75);color:#C00000;font-weight:700}
+.tokp{background:rgba(221,235,247,.75);color:#1F4E79}
 .tokold{color:#A8560C;border:.5pt dashed #A8560C}
 .camv{cursor:copy;border-radius:.6mm}
 #pages.edit .camv{border-bottom:.5pt dotted #9AA7BD}
@@ -255,7 +271,7 @@ body.xlock #pages .slot,body.xlock #pages svg.pal,body.xlock #pages svg.fc{point
 .mdl textarea{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:6px 7px;font:inherit;font-size:11px;min-height:54px;resize:vertical;color:var(--fg)}
 .coverratio{font-size:8pt;color:#5A6B86;text-align:center}
 .walkcat{font:inherit;font-size:8pt;margin-left:2mm;border:.5pt solid #9AA7BD;background:#F7F9FC;color:#2F3B52;border-radius:2px;vertical-align:middle}
-.chart.fc{background:#fff}
+.chart.fc{background:var(--paper)}
 .edit .chart.fc{cursor:pointer}
 .edit .chart.fc:hover{outline:1px dashed var(--h2)}
 .chart.tl{aspect-ratio:4/1}
@@ -313,6 +329,7 @@ body.xlock #pages .slot,body.xlock #pages svg.pal,body.xlock #pages svg.fc{point
       <button class="btn" id="sideToggle">Outline</button>
       <button class="btn" id="bHist" aria-pressed="true" title="Undo history (Ctrl+Z / Ctrl+Y)">History</button>
       <button class="btn" id="bHelp">Help</button>
+      <button class="btn" id="bAes" title="Special-purpose styling: background, heading styles, fonts, dividers">Aesthetics</button>
     </div>
   </header>
   <div id="wrap">
@@ -415,7 +432,7 @@ function newDoc(){
     beats:{timeline:"",tlMode:"auto",types:[{id:"tp_battle",name:"Battle"},{id:"tp_explore",name:"Exploration"},{id:"tp_puzzle",name:"Puzzle"}]},
     battle:{enemyTypes:[],units:[],events:[],decay:{amount:2,per:30},abs:false},
     appx:{pre:[newPre()],spec:[newSpec(),newSpec(),newSpec()],guide:[newRule(),newRule(),newRule()]},
-    log:[],po:[],committed:null,images:{}};
+    log:[],po:[],committed:null,images:{},style:null};
 }
 let doc=newDoc();
 function getP(o,path){for(const s of path.split(".")){if(o==null)return undefined;o=Array.isArray(o)&&!/^\d+$/.test(s)?o.find(x=>x.id===s):o[s]}return o}
@@ -505,7 +522,7 @@ const imgVal=(id,imgs)=>{imgs=imgs||doc.images;return id?id+"|"+ekey(imgs[id]&&i
 const parseIV=v=>{if(!v)return null;const i=v.indexOf("|");const id=i<0?v:v.slice(0,i);let e=EDIT0;try{if(i>=0){const a=JSON.parse(v.slice(i+1));e={q:a[0],fine:a[1],fh:a[2],fv:a[3],crop:a[4]&&{x:a[4][0],y:a[4][1],w:a[4][2],h:a[4][3]},b:a[5],c:a[6],s:a[7]}}}catch(_){}return {id,edit:e}};
 function referenced(){
   const ids=new Set(),files=new Set();
-  const scan=o=>{if(typeof o==="string"){const m=o.match(/^im_[a-z0-9]+/);if(m)ids.add(m[0]);if(o.startsWith("pic/thumbs/"))files.add(o)}else if(Array.isArray(o))o.forEach(scan);else if(o&&typeof o==="object")for(const[k,v]of Object.entries(o))if(k!=="images")scan(v)};
+  const scan=o=>{if(typeof o==="string"){const m=o.match(/^im_[a-z0-9]+/);if(m)ids.add(m[0]);if(o.startsWith("pic/thumbs/")||o.startsWith("pic/fonts/"))files.add(o)}else if(Array.isArray(o))o.forEach(scan);else if(o&&typeof o==="object")for(const[k,v]of Object.entries(o))if(k!=="images")scan(v)};
   scan(doc);for(const id of ids)if(doc.images[id])files.add(doc.images[id].file);return {ids,files};
 }
 /* a picture nobody references any more leaves the project store for the trash (memory and IndexedDB) at once; undo brings it back.
@@ -630,7 +647,6 @@ function F(path,ph,o={}){
   if(isEdit()){el.contentEditable="true";el.dataset.ph=ph;el.spellcheck=true;if(o.rich)el.innerHTML=disp;else el.textContent=v}
   else if(filled(v,o.rich)){if(o.rich)el.innerHTML=disp;else el.textContent=o.show?o.show(v):v}
   else el.append(h("span",{class:"ph"+(o.red?" red":"")},ph));
-  if(!isEdit()&&/\bjus\b/.test(o.cls||"")&&filled(v,o.rich))softHyphens(el);
   return el;
 }
 /** image slot (shows the edited preview; exports use the full-resolution original) */
@@ -799,7 +815,7 @@ R.cover=(p,L)=>{const m=doc.meta;const v=verLabel();
     ed&&nf<=1?h("div",{class:"ctl coverratio"},h("span",null,"Single picture ratio "),h("select",{class:"walkcat","data-act":"cover-ratio","aria-label":"Single picture ratio"},
       CRATIO.map(x=>h("option",{value:x,selected:doc.cover.ratio===x},x)))):null,
     shown.length?coverRow():null,
-    (()=>{const r=ROW("1fr 1fr",COL(T("h1","Contents"),tocBlock(L.toc)),ovEls.length?COL(T("h1","Overview"),...nn(ovEls)):COL());if(shown.length)r.style.marginTop="auto";return r})()  // sits at the foot of the cover, or right under the header with no pictures
+    (()=>{const r=ROW("1fr 1fr",COL(T("h1","Contents"),tocBlock(L.toc)),ovEls.length?h("div",{class:"col cover-ov","data-d":"col"},T("h1","Overview"),...nn(ovEls)):COL());if(shown.length)r.style.marginTop="auto";return r})()  // sits at the foot of the cover, or right under the header with no pictures
   ];
 };
 /* six picture slots with legends. Exports that hide empty slots re-flow what is left: one picture grows to two thirds of the column,
@@ -849,7 +865,7 @@ function palSVG(P){const cols=P.cols,ed=isEdit(),W=300,M=17,top=54,sh=12,gp=3,H=
     svg.append(SV("text",{x:M+(W-M)/2,y:H/2+4,"text-anchor":"middle","font-size":11,fill:"#8C8C8C"},"[Click to set 4-7 colours]"));return svg}
   const fs=Math.min(12,(w-6)/3.6);
   cols.forEach((c,i)=>{const x=M+i*w;svg.append(SV("rect",{x,y:0,width:w+.4,height:top,fill:"#"+c}),
-    SV("text",{x:x+w/2,y:top-8,"text-anchor":"middle","font-size":fs,"font-weight":600,fill:luma(c)>.45?"#262626":"#FFFFFF"},c));
+    SV("text",{x:x+w/2,y:top-8,"text-anchor":"middle","font-size":fs,"font-weight":600,fill:luma(c)>.45?"#262626":PAPER_C},c));
     for(let k=0;k<4;k++)svg.append(SV("rect",{x,y:top+4+k*(sh+gp),width:w+.4,height:sh,fill:"#"+cvdHex(c,k)}))});
   svg.append(SV("rect",{x:M+.25,y:.25,width:W-M-.5,height:top-.5,fill:"none",stroke:"#8C8C8C","stroke-width":.6}));
   for(let k=0;k<4;k++){const y=top+4+k*(sh+gp)+sh/2;svg.append(SV("rect",{x:M+.25,y:y-sh/2+.25,width:W-M-.5,height:sh-.5,fill:"none",stroke:"#8C8C8C","stroke-width":.6}),
@@ -867,7 +883,7 @@ function palHalf(x){const N=doc.ctx.pals.length;
   const link=isEdit()?h("a",{class:"ictl xlink",href:ADOBE_COLOR,target:"_blank",rel:"noopener",title:"Build a palette from an image in Adobe Color, then download it as .ase and drop it on a palette"},"Adobe Color ↗"):null;
   return [x.first?T("h3",["Color Palette",link]):null,note,...rows]}
 function figGrid(ip,cp,imgs,caps,label,maxH){
-  const fig=k=>{const im=I(`${ip}.${k}`,`${label} ${k+1}`),c=F(`${cp}.${k}`,"[Legend]",{s:"cap"});if(c)c.style.textAlign="center";return (im||c)?COL(im,c):null};
+  const fig=k=>{const im=I(`${ip}.${k}`,`${label} ${k+1}`),c=F(`${cp}.${k}`,"[Legend]",{s:"cap",cls:"legend"});return (im||c)?COL(im,c):null};
   const ks=imgs.map((_,k)=>k).filter(k=>!HIDE||hasI(imgs[k])||has(caps[k]));if(!ks.length)return null;
   const n=ks.length,w=!HIDE||n>=3?1/3:n===1?2/3:1/2,rows=HIDE&&n===4?[ks.slice(0,2),ks.slice(2)]:chunk(ks,3);
   const lg=ks.some(k=>!HIDE||has(caps[k]))?4.6:0,y=maxH?((maxH-(rows.length-1)*2)/rows.length-lg)*16/9:0;
@@ -960,7 +976,7 @@ R.walk=(p)=>{const out=[];const halves=[];const tot=walkTotals();const cnt=HIDE?
     /* legends are optional; once any picture of the subsection has one, every picture keeps a legend line (blank if it has none) so the pictures stay level */
     const capOn=!HIDE||w.mc.some(has)||w.rc.some(has);
     const fig=(g,k,lbl)=>{const im=I(`${b}.${g}.${k}`,lbl);if(!im)return null;if(!capOn)return im;
-      const c=F(`${b}.${g}c.${k}`,"[Legend]",{s:"cap"})||T("cap"," ");c.style.textAlign="center";return COL(im,c)};
+      const c=F(`${b}.${g}c.${k}`,"[Legend]",{s:"cap",cls:"legend"})||T("cap"," ");return COL(im,c)};
     // up to five picture rows, each two middle pictures and one reference; 0 rows lets the text take the full width
     const mid=nn(WROW.slice(0,nr).flatMap(([a,c])=>[fig("m",a,WMID[a]),fig("m",c,WMID[c])]));
     const text=COL(F(b+".desc","[Detailed description: what happens, what the player learns, how the space supports it]",{rich:true,paths:true}),
@@ -1046,7 +1062,7 @@ R.apre=(p)=>{const lock=isEdit()&&doc.state.init,pm=MODE;if(lock)MODE="export";c
   try{p.items.forEach(({it:P},j)=>{const b="appx.pre."+P.id;const out=[];halves.push(out);if(j>0)out.push(HR());
     const ks=P.imgs.map((_,k)=>k);let show=[...ks.filter(k=>hasI(P.imgs[k].img)),...ks.filter(k=>!hasI(P.imgs[k].img))].slice(0,P.n);if(HIDE)show=show.filter(k=>hasI(P.imgs[k].img));
     const fig=(k,hgt)=>{const s=I(`${b}.imgs.${k}.img`,"Stage Output 16:9");if(hgt){s.style.height=hgt;s.style.width="auto"}
-      const c=F(`${b}.imgs.${k}.cap`,"[Caption]",{s:"cap"});if(c)c.style.textAlign="center";return COL(s,c)};
+      const c=F(`${b}.imgs.${k}.cap`,"[Caption]",{s:"cap",cls:"legend"});return COL(s,c)};
     const tx=[0,1,2].map(k=>F(`${b}.text.${k}`,PRE_TX[k],{rich:true}));const txRow=()=>tx.some(Boolean)?ROW("1fr 1fr 1fr",...tx.map(x=>COL(x))):null;
     const m=show.length,n=m?P.n:0;let body;
     if(n===1)body=[ROW("1fr 2.2fr 1fr",COL(tx[0]),fig(show[0]),COL(tx[1],tx[2]))];
@@ -1183,7 +1199,7 @@ function axisTicks(max){
 const niceNum=v=>{if(v<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(v)));const f=v/e;return (f<=1?1:f<=2?2:f<=5?5:10)*e};
 function chartFrame(svg,o){
   const L=120,Rr=1560,Tp=80,B=790;const X=v=>L+(v/o.xMax)*(Rr-L),Y=v=>B-((v-o.yMin)/((o.yMax-o.yMin)||1))*(B-Tp);
-  svg.append(SV("rect",{x:0,y:0,width:1600,height:900,fill:"#FFFFFF",stroke:"#BFBFBF","stroke-width":1.5}));
+  svg.append(SV("rect",{x:0,y:0,width:1600,height:900,fill:PAPER(),stroke:"#BFBFBF","stroke-width":1.5}));
   for(let v=o.yMin;v<=o.yMax+1e-9;v+=o.yStep)svg.append(SV("line",{x1:L,x2:Rr,y1:Y(v),y2:Y(v),stroke:"#E3E3E3","stroke-width":1.5}),SV("text",{x:L-14,y:Y(v)+8,"text-anchor":"end","font-size":24,fill:"#595959"},+v.toFixed(2)));
   const fs=o.xN>14?18:22;
   for(let i=0;i<=o.xN;i++){const v=i*o.xStep;svg.append(SV("line",{x1:X(v),x2:X(v),y1:B,y2:B+10,stroke:"#7F7F7F","stroke-width":1.5}),SV("text",{x:X(v),y:B+38,"text-anchor":"middle","font-size":fs,fill:"#595959"},Math.round(v)+"s"))}
@@ -1339,7 +1355,7 @@ function timelineSVG(){
   const D=timelineData();const ax=axisTicks(D.has?D.end:600);const L=40,Rr=1560,NL=D.lanes.length;const X=v=>L+(v/ax.max)*(Rr-L);
   const Y0=NL>1?176:196,bh=NL>1?Math.min(72,24*NL):40,Y1=Y0+bh;const ln=l=>{const k=D.lanes.indexOf(l);return l&&k>=0&&NL>1?[Y0+k*bh/NL,bh/NL]:[Y0,bh]};
   const svg=SV("svg",{viewBox:"0 0 1600 400",class:"chart tl","data-x":"g",id:"tlChart",xmlns:SVGNS,"font-family":"JetBrains Mono, Consolas, monospace",style:"aspect-ratio:4/1"});
-  svg.append(SV("rect",{x:0,y:0,width:1600,height:400,fill:"#FFFFFF",stroke:"#BFBFBF","stroke-width":1.5}));
+  svg.append(SV("rect",{x:0,y:0,width:1600,height:400,fill:PAPER(),stroke:"#BFBFBF","stroke-width":1.5}));
   let lx=L;doc.beats.types.forEach(tp=>{svg.append(SV("rect",{x:lx,y:18,width:22,height:16,fill:typeColor(tp.id)}),SV("text",{x:lx+30,y:32,"font-size":17,fill:"#404040"},tp.name));lx+=60+tp.name.length*11});
   svg.append(SV("rect",{x:L,y:Y0,width:Rr-L,height:Y1-Y0,fill:"#F2F2F2"}));
   if(!D.has)svg.append(SV("text",{x:800,y:Y0-40,"text-anchor":"middle","font-size":22,fill:"#8C8C8C"},"[Auto-generated from Mission Walkthrough › Brief, Type and Duration]"));
@@ -1349,12 +1365,12 @@ function timelineSVG(){
   const cxs=D.segs.map(s=>(X(s.t0)+X(s.t1))/2),CW=10.3;
   const label=(k,lab,no)=>{let room=2*Math.min(cxs[k],1600-cxs[k]);for(const j of [k-3,k+3])if(j>=0&&j<cxs.length)room=Math.min(room,Math.abs(cxs[j]-cxs[k])-14);
     const fit=Math.floor(room/CW);return lab.length<=fit?lab:fit>=no.length+8?lab.slice(0,fit-1)+"…":no};
-  D.segs.forEach((s,k)=>{const x0=X(s.t0),x1=X(s.t1),[y,hh]=ln(s.lane);svg.append(SV("rect",{x:x0,y,width:Math.max(1,x1-x0),height:hh,fill:typeColor(s.w.cat),stroke:"#FFFFFF","stroke-width":2}));
-    if(s.lane&&NL>1&&x1-x0>22)svg.append(SV("text",{x:x0+5,y:y+hh/2+5,"font-size":Math.min(15,hh-6),fill:"#FFFFFF","font-weight":700},pathLetter(s.lane).toUpperCase()));
+  D.segs.forEach((s,k)=>{const x0=X(s.t0),x1=X(s.t1),[y,hh]=ln(s.lane);svg.append(SV("rect",{x:x0,y,width:Math.max(1,x1-x0),height:hh,fill:typeColor(s.w.cat),stroke:PAPER_C,"stroke-width":2}));
+    if(s.lane&&NL>1&&x1-x0>22)svg.append(SV("text",{x:x0+5,y:y+hh/2+5,"font-size":Math.min(15,hh-6),fill:PAPER_C,"font-weight":700},pathLetter(s.lane).toUpperCase()));
     const lv=k%3;const ty=(NL>1?130:150)-lv*40;const cx=cxs[k];const wr=wn[s.i];const lab=`${wr.no} ${wr.brief.trim()}`.trim();
     svg.append(SV("line",{x1:cx,x2:cx,y1:ty+6,y2:y,stroke:"#9AA7BD","stroke-width":1.2}),SV("text",{x:cx,y:ty,"text-anchor":"middle","font-size":17,fill:"#1F3864"},label(k,lab,wr.no)))});
   // a faster path waits for the merge: dashed box with the time it is short by
-  D.gaps.forEach(g=>{const x0=X(g.t0),x1=X(g.t1),[y,hh]=ln(g.lane);svg.append(SV("rect",{x:x0+1,y:y+1,width:Math.max(1,x1-x0-2),height:hh-2,fill:"#FFFFFF",stroke:"#7F7F7F","stroke-width":1.5,"stroke-dasharray":"6 4"}));
+  D.gaps.forEach(g=>{const x0=X(g.t0),x1=X(g.t1),[y,hh]=ln(g.lane);svg.append(SV("rect",{x:x0+1,y:y+1,width:Math.max(1,x1-x0-2),height:hh-2,fill:PAPER(),stroke:"#7F7F7F","stroke-width":1.5,"stroke-dasharray":"6 4"}));
     const lab=g.lo===g.hi?`+${g.lo}s`:`+${g.lo}-${g.hi}s`;if(x1-x0>lab.length*8)svg.append(SV("text",{x:(x0+x1)/2,y:y+hh/2+5,"text-anchor":"middle","font-size":Math.min(15,hh-6),fill:"#595959"},lab))});
   // type labels below (merge consecutive runs of one lane)
   const runs=[];D.segs.forEach(s=>{const last=runs.filter(r=>r.lane===s.lane).pop();if(last&&last.cat===s.w.cat&&last.t1===s.t0)last.t1=s.t1;else runs.push({cat:s.w.cat,t0:s.t0,t1:s.t1,lane:s.lane})});
@@ -1423,7 +1439,7 @@ function flowSVG(ch,opt={}){
   defs.lastChild.append(SV("path",{d:"M0 0 L10 5 L0 10 Z",fill:"#404040"}));
   const glow=SV("filter",{id:"fcGlow",x:"-30%",y:"-30%",width:"160%",height:"160%"});glow.append(SV("feGaussianBlur",{in:"SourceAlpha",stdDeviation:4,result:"b"}),SV("feFlood",{"flood-color":"#00D35A","flood-opacity":.85}),SV("feComposite",{in2:"b",operator:"in",result:"g"}));
   const mg=SV("feMerge");mg.append(SV("feMergeNode",{in:"g"}),SV("feMergeNode",{in:"SourceGraphic"}));glow.append(mg);defs.append(glow);svg.append(defs);
-  const bg=SV("rect",{fill:"#FFFFFF"});svg.append(bg);const gE=SV("g"),gN=SV("g");svg.append(gE,gN);
+  const bg=SV("rect",{fill:PAPER()});svg.append(bg);const gE=SV("g"),gN=SV("g");svg.append(gE,gN);
   const dir=r=>r%2===0?1:-1;const gk={};let minX=0,maxX=C*colW,minY=-30,maxY=yy-gutter+20;
   const bottom=id=>P[id].y+sz[id].h/2+(sz[id].below||0),top=id=>P[id].y-sz[id].h/2;
   const route=(a,b)=>{const A=P[a],B=P[b],sa=sz[a],sb=sz[b];const isBack=back.has(a+">"+b);
@@ -1439,7 +1455,7 @@ function flowSVG(ch,opt={}){
     const y1=gy>A.y?bottom(a):top(a),y2=gy<B.y?top(b):bottom(b);const ox=(gk[key]-1)*7;return [[A.x+ox,y1],[A.x+ox,gy],[B.x-ox,gy],[B.x-ox,y2]]};
   for(const n of main)for(const e of outs(n)){if(!P[e.to])continue;const pts=route(n.id,e.to);
     gE.append(SV("path",{d:"M"+pts.map(p=>p.join(" ")).join(" L"),fill:"none",stroke:"#404040","stroke-width":2,"marker-end":"url(#fcArrow)"}));
-    if(e.label){const seg=pts.length>2&&Math.hypot(pts[2][0]-pts[1][0],pts[2][1]-pts[1][1])>30?[pts[1],pts[2]]:[pts[0],pts[1]];const [p0,p1]=seg;const lx=(p0[0]+p1[0])/2,ly=(p0[1]+p1[1])/2;const tw=e.label.length*8.2+10;gE.append(SV("rect",{x:lx-tw/2,y:ly-11,width:tw,height:20,fill:"#FFFFFF",rx:3}),SV("text",{x:lx,y:ly+4,"text-anchor":"middle","font-size":13,fill:"#2F5496"},e.label))}}
+    if(e.label){const seg=pts.length>2&&Math.hypot(pts[2][0]-pts[1][0],pts[2][1]-pts[1][1])>30?[pts[1],pts[2]]:[pts[0],pts[1]];const [p0,p1]=seg;const lx=(p0[0]+p1[0])/2,ly=(p0[1]+p1[1])/2;const tw=e.label.length*8.2+10;gE.append(SV("rect",{x:lx-tw/2,y:ly-11,width:tw,height:20,fill:PAPER(),rx:3}),SV("text",{x:lx,y:ly+4,"text-anchor":"middle","font-size":13,fill:"#2F5496"},e.label))}}
   // sync events in a lane under the row of their first node; dashed lines run through every node they cover
   const used={};const SP={};
   for(const s of syncs){const child=s.next&&s.next[0]&&by[s.next[0].to];if(!child||!P[child.id])continue;const end=by[s.end];
@@ -1451,26 +1467,26 @@ function flowSVG(ch,opt={}){
     inRow.forEach(n=>gE.append(SV("path",{...D,d:`M${P[n.id].x} ${bottom(n.id)} V${laneY}`})));gE.append(SV("path",{...D,d:`M${sx} ${laneY} V${sy-sz[s.id].h/2}`}));
     scope.filter(n=>P[n.id].r!==r).forEach(n=>gE.append(SV("path",{...D,d:`M${sx} ${sy} L${P[n.id].x} ${P[n.id].y<sy?bottom(n.id):top(n.id)}`})));
     maxX=Math.max(maxX,sx+w/2+20)}
-  const T=(x,y,s,o={})=>SV("text",{x,y,"text-anchor":o.a||"middle","font-size":o.fs||14,fill:o.fill||"#000000","font-weight":o.b?700:null},s);
+  const T=(x,y,s,o={})=>SV("text",{x,y,"text-anchor":o.a||"middle","font-size":o.fs||14,fill:o.fill||INK_C,"font-weight":o.b?700:null},s);
   const lines=(g,x,y,arr,fs,lh,fill,b)=>{const y0=y-((arr.length-1)*lh)/2+fs*.35;arr.forEach((l,i)=>g.append(T(x,y0+i*lh,l,{fs,fill,b})))};
   const ph=n=>(!opt.edit&&HIDE)?"":`[${FT[n.type].t}]`;
-  const drawNode=(n,x,y)=>{const g=SV("g");const {w,h:hh}=sz[n.id];const chit=!!n.chit;const sk={stroke:chit?"#00B050":"#000000","stroke-width":chit?3:1.6,filter:chit?"url(#fcGlow)":null};
+  const drawNode=(n,x,y)=>{const g=SV("g");const {w,h:hh}=sz[n.id];const chit=!!n.chit;const sk={stroke:chit?"#00B050":INK_C,"stroke-width":chit?3:1.6,filter:chit?"url(#fcGlow)":null};
     const lab=n.label||"";const gray=!lab;const cw=f=>Math.floor((w-18)/(f*.6));
     switch(n.type){
       case "start":case "end":g.append(SV("rect",{x:x-w/2,y:y-hh/2,width:w,height:hh,rx:hh/2,fill:"#FBE5D6",...sk}));lines(g,x,y,wrapText(lab||FT[n.type].t,cw(15),1),15,18,"#000",true);break;
-      case "explore":g.append(SV("rect",{x:x-w/2,y:y-hh/2,width:w,height:hh,rx:hh/2,fill:"#DEEBF7",...sk}));lines(g,x,y,wrapText(lab||ph(n),cw(14),2),14,17,gray?"#8C8C8C":"#000");break;
-      case "decision":g.append(SV("polygon",{points:`${x},${y-hh/2} ${x+w/2},${y} ${x},${y+hh/2} ${x-w/2},${y}`,fill:"#DAE3F3",...sk}));lines(g,x,y,wrapText(lab||ph(n),Math.floor(w*.5/8.4),3),14,16,gray?"#8C8C8C":"#000");break;
-      case "event":g.append(SV("circle",{cx:x,cy:y,r:w/2,fill:"#FFF2CC",...sk}));lines(g,x,y,wrapText((lab||ph(n)).slice(0,gray?40:12),7,2),13,16,gray?"#8C8C8C":"#000");break;
-      case "sync":g.append(SV("rect",{x:x-w/2,y:y-hh/2,width:w,height:hh,fill:"#EDEDED",...sk}),SV("line",{x1:x-w/2+12,x2:x-w/2+12,y1:y-hh/2,y2:y+hh/2,stroke:"#000","stroke-width":1.4}),SV("line",{x1:x+w/2-12,x2:x+w/2-12,y1:y-hh/2,y2:y+hh/2,stroke:"#000","stroke-width":1.4}));
-        lines(g,x,y,wrapText(lab||ph(n),Math.floor((w-36)/8.4),2),14,17,gray?"#8C8C8C":"#000");break;
-      case "cutscene":{const k=16;g.append(SV("polygon",{points:`${x-w/2},${y} ${x-w/2+k},${y-hh/2} ${x+w/2-k},${y-hh/2} ${x+w/2},${y} ${x+w/2-k},${y+hh/2} ${x-w/2+k},${y+hh/2}`,fill:"#D6DCE5",...sk}),SV("line",{x1:x-w/2+8,x2:x+w/2-8,y1:y,y2:y,stroke:"#000","stroke-width":1.2}));
-        lines(g,x,y-hh/4,wrapText(lab||ph(n),Math.floor((w-40)/7.8),2),13,15,gray?"#8C8C8C":"#000");
+      case "explore":g.append(SV("rect",{x:x-w/2,y:y-hh/2,width:w,height:hh,rx:hh/2,fill:"#DEEBF7",...sk}));lines(g,x,y,wrapText(lab||ph(n),cw(14),2),14,17,gray?"#8C8C8C":INK_C);break;
+      case "decision":g.append(SV("polygon",{points:`${x},${y-hh/2} ${x+w/2},${y} ${x},${y+hh/2} ${x-w/2},${y}`,fill:"#DAE3F3",...sk}));lines(g,x,y,wrapText(lab||ph(n),Math.floor(w*.5/8.4),3),14,16,gray?"#8C8C8C":INK_C);break;
+      case "event":g.append(SV("circle",{cx:x,cy:y,r:w/2,fill:"#FFF2CC",...sk}));lines(g,x,y,wrapText((lab||ph(n)).slice(0,gray?40:12),7,2),13,16,gray?"#8C8C8C":INK_C);break;
+      case "sync":g.append(SV("rect",{x:x-w/2,y:y-hh/2,width:w,height:hh,fill:"#EDEDED",...sk}),SV("line",{x1:x-w/2+12,x2:x-w/2+12,y1:y-hh/2,y2:y+hh/2,stroke:INK_C,"stroke-width":1.4}),SV("line",{x1:x+w/2-12,x2:x+w/2-12,y1:y-hh/2,y2:y+hh/2,stroke:INK_C,"stroke-width":1.4}));
+        lines(g,x,y,wrapText(lab||ph(n),Math.floor((w-36)/8.4),2),14,17,gray?"#8C8C8C":INK_C);break;
+      case "cutscene":{const k=16;g.append(SV("polygon",{points:`${x-w/2},${y} ${x-w/2+k},${y-hh/2} ${x+w/2-k},${y-hh/2} ${x+w/2},${y} ${x+w/2-k},${y+hh/2} ${x-w/2+k},${y+hh/2}`,fill:"#D6DCE5",...sk}),SV("line",{x1:x-w/2+8,x2:x+w/2-8,y1:y,y2:y,stroke:INK_C,"stroke-width":1.2}));
+        lines(g,x,y-hh/4,wrapText(lab||ph(n),Math.floor((w-40)/7.8),2),13,15,gray?"#8C8C8C":INK_C);
         const bot=[n.time||"",n.num?"#"+String(n.num).replace(/^#/,""):""].filter(Boolean).join("  ")||((!opt.edit&&HIDE)?"":"[0:00]  #xx");lines(g,x,y+hh/4,[bot],12,14,n.time||n.num?"#1F3864":"#8C8C8C",true);break}
-      case "puzzle":{const k=18;g.append(SV("polygon",{points:`${x-w/2+k},${y-hh/2} ${x+w/2},${y-hh/2} ${x+w/2-k},${y+hh/2} ${x-w/2},${y+hh/2}`,fill:"#FBE5D6",...sk}));lines(g,x,y,wrapText(lab||ph(n),cw(14)-3,2),14,17,gray?"#8C8C8C":"#000");break}
-      case "checkpoint":{const r=w/2;g.append(SV("circle",{cx:x,cy:y,r,fill:"#E2F0D9",...sk}),SV("line",{x1:x-r*.62,x2:x+r*.62,y1:y,y2:y,stroke:"#000","stroke-width":2}),SV("line",{x1:x,x2:x,y1:y-r*.62,y2:y+r*.62,stroke:"#000","stroke-width":2}));
-        g.append(T(x,y+r+18,(lab||ph(n)).slice(0,22),{fs:13,fill:gray?"#8C8C8C":"#000",b:true}));break}
+      case "puzzle":{const k=18;g.append(SV("polygon",{points:`${x-w/2+k},${y-hh/2} ${x+w/2},${y-hh/2} ${x+w/2-k},${y+hh/2} ${x-w/2},${y+hh/2}`,fill:"#FBE5D6",...sk}));lines(g,x,y,wrapText(lab||ph(n),cw(14)-3,2),14,17,gray?"#8C8C8C":INK_C);break}
+      case "checkpoint":{const r=w/2;g.append(SV("circle",{cx:x,cy:y,r,fill:"#E2F0D9",...sk}),SV("line",{x1:x-r*.62,x2:x+r*.62,y1:y,y2:y,stroke:INK_C,"stroke-width":2}),SV("line",{x1:x,x2:x,y1:y-r*.62,y2:y+r*.62,stroke:INK_C,"stroke-width":2}));
+        g.append(T(x,y+r+18,(lab||ph(n)).slice(0,22),{fs:13,fill:gray?"#8C8C8C":INK_C,b:true}));break}
       case "wait":g.append(SV("path",{d:`M${x-w/2} ${y-hh/2} H${x+w/2-hh/2} A${hh/2} ${hh/2} 0 0 1 ${x+w/2-hh/2} ${y+hh/2} H${x-w/2} Z`,fill:"#FFF2CC",...sk}));
-        lines(g,x-10,y-hh/4+2,wrapText(lab||ph(n),Math.floor((w-hh/2-16)/7.2),1),12,14,gray?"#8C8C8C":"#000");g.append(SV("line",{x1:x-w/2+8,x2:x+w/2-hh/2,y1:y,y2:y,stroke:"#BFBFBF","stroke-width":1}));
+        lines(g,x-10,y-hh/4+2,wrapText(lab||ph(n),Math.floor((w-hh/2-16)/7.2),1),12,14,gray?"#8C8C8C":INK_C);g.append(SV("line",{x1:x-w/2+8,x2:x+w/2-hh/2,y1:y,y2:y,stroke:"#BFBFBF","stroke-width":1}));
         lines(g,x-10,y+hh/4,[n.time||((!opt.edit&&HIDE)?"":"[00s]")],12,14,n.time?"#1F3864":"#8C8C8C",true);break}
     const refs=(n.refs||[]).filter(Boolean).map(id=>{const i=doc.walk.findIndex(w=>w.id===id);return i<0?null:walkNo(i)}).filter(Boolean);
     if(refs.length)g.append(T(x+w/2,y-hh/2-6,"MW "+refs.join("·"),{a:"end",fs:11,fill:"#2E74B5"}));
@@ -1582,8 +1598,8 @@ function renderInto(container,mode){
   // two character rows share a page while they fit; a second row that overflows moves to its own page and the rest reflow.
   // appendix tables start on one page and are broken where the measured rows run out of room.
   TOC_FIT={leg:false,plan:Infinity};let guard=0;for(;;){CURL=layout();const N=CURL.P.length;container.textContent="";
-    CURL.P.forEach((p,i)=>{const pg=h("section",{class:"page","data-sec":p.sec,"data-idx":i,id:container.id==="pages"?"pg"+(i+1):null});
-      pg.append(...chromeHF(p,N,i));const body=h("div",{class:"body"});body.append(...R[p.t](p,CURL).filter(Boolean));pg.append(body);container.append(pg)});
+    CURL.P.forEach((p,i)=>{const pg=h("section",{class:"page","data-t":p.t,"data-sec":p.sec,"data-idx":i,id:container.id==="pages"?"pg"+(i+1):null});
+      if(AES_BG)pg.append(h("div",{class:"pgbg","aria-hidden":"true"}));if(AES_DECOS)pg.append(...aesDecoEls(aesNorm(AES_LIVE||doc.style)));pg.append(...chromeHF(p,N,i));const body=h("div",{class:"body"});body.append(...R[p.t](p,CURL).filter(Boolean));pg.append(body);container.append(pg)});
     const pgs=$$(".page",container);const i=CURL.P.findIndex((p,k)=>p.t==="chars"&&p.rows.length>1&&overflows(pgs[k]));
     if(i>=0){CHAR_SOLO.add(CURL.P[i].r0+1);continue}
     const wi=CURL.P.findIndex((p,k)=>p.t==="walk"&&p.items.length>1&&overflows(pgs[k]));
@@ -1601,7 +1617,7 @@ function renderInto(container,mode){
 }
 let ZOOM="fit",PREVIEW=false;
 function applyZoom(){const pages=$("#pages");const vw=$("#view").clientWidth-36;const pw=297*96/25.4;const z=ZOOM==="fit"?Math.min(1.4,Math.max(.3,vw/pw)):ZOOM;pages.style.zoom=z;pages.dataset.z=z}
-function render(){histCheck();const sc=$("#view").scrollTop;const pg=$("#pages");pg.classList.toggle("edit",!PREVIEW);pg.classList.toggle("preview",PREVIEW);pg.classList.toggle("chrome",PREVIEW);
+function render(){if(AES_LIVE&&!$("#ovl .aes"))AES_LIVE=null;if(!AES_LIVE)histCheck();aesApply(AES_LIVE||doc.style);const sc=$("#view").scrollTop;const pg=$("#pages");pg.classList.toggle("edit",!PREVIEW);pg.classList.toggle("preview",PREVIEW);pg.classList.toggle("chrome",PREVIEW);
   // a selected history point draws the pages with what it removed (or what an undone point added) put back, read-only, for its marks
   const pv=H.sel?hPreview():null,real=doc;if(pv)doc=pv.D;
   try{renderInto(pg,PREVIEW?"export":"edit")}finally{doc=real;if(pv)pv.tmp.forEach(f=>delete BLOBS[f])}
@@ -1896,6 +1912,336 @@ function palEditor(id){const P=doc.ctx.pals.find(x=>x.id===id);if(!P)return;
   draw();
   body.append(bar,strips,tools,h("p",{class:"hint"},"Click a colour to pick it, or type / paste its HEX. Pasting several values or an array such as [\"353535\",\"ffffff\",…] fills the palette from the first one; text outside the [ ] is ignored. Drop an image or an .ase swatch file (Adobe Color › Download) anywhere here."));
   modal("Color palette"+(P.name?" – "+P.name:""),body,[{label:"Cancel"},{label:"Save",pri:true,run:()=>{P.cols=[...cols];touched("ctx.pals."+P.id+".cols");autosave();render();toast("Palette saved")}}],true)}
+/* ---------------- aesthetics (special-purpose styling: page background, decorations, heading styles, fonts, dividers) ----------------
+   doc.style is null for the standard look. Font sizes of the document never change; only family, colour, weight, slant, capitals,
+   letter spacing and a heading decoration. The settings become one generated stylesheet, so the pages, the PDF capture and the
+   measurements used by the Word / PPT exporters all see the same thing. The page background and the top / bottom decorations are real
+   layers at the back of every page; Word and PowerPoint get them as one picture behind each page. */
+const AES_LV=[["title","Title"],["h1","Heading 1"],["h2","Heading 2"],["h3","Heading 3"],["h4","Heading 4"]];
+const AES_C={title:"#2F5496",h1:"#2F5496",h2:"#2E74B5",h3:"#1F3864",h4:"#2E74B5"},AES_B={title:false,h1:false,h2:false,h3:true,h4:true};
+const AES_WEBF=["Inter","Roboto","Montserrat","Poppins","Noto Sans","Source Sans 3","Noto Serif","Source Serif 4","Merriweather","Playfair Display","Roboto Slab","Oswald","Noto Sans SC","Noto Serif SC","ZCOOL XiaoWei","Ma Shan Zheng"];
+const AES_WEB=new Set(AES_WEBF);
+/* fonts looked for on this computer (each one is kept only if the browser draws it differently from the fallbacks) */
+const AES_PROBE=["Arial","Arial Black","Bahnschrift","Calibri","Calibri Light","Cambria","Candara","Cascadia Code","Century Gothic","Comic Sans MS","Consolas","Constantia","Corbel","Courier New",
+  "Franklin Gothic Medium","Gabriola","Garamond","Georgia","Gill Sans MT","Impact","Ink Free","Lucida Console","Lucida Sans Unicode","Palatino Linotype","Rockwell","Segoe Print","Segoe Script","Segoe UI",
+  "Segoe UI Light","Segoe UI Semibold","Sitka Text","Tahoma","Times New Roman","Trebuchet MS","Verdana","Aptos","Book Antiqua","Bookman Old Style","Bodoni MT","Helvetica","Helvetica Neue","Avenir",
+  "Avenir Next","Futura","Gill Sans","Optima","Baskerville","Didot","Hoefler Text","Menlo","Monaco","Poppins","Montserrat","Roboto","Inter","Source Han Sans SC","Source Han Serif SC","Noto Sans CJK SC",
+  "Noto Serif CJK SC","思源黑体","思源宋体","Microsoft YaHei","Microsoft YaHei UI","Microsoft JhengHei","DengXian","SimHei","SimSun","KaiTi","FangSong","PingFang SC","Hiragino Sans GB","Songti SC",
+  "STHeiti","STKaiti","Yu Gothic","Yu Mincho","Malgun Gothic","MS Gothic","MS Mincho"];
+let AES_LOCAL=null;
+function aesProbe(list){const c=document.createElement("canvas").getContext("2d"),t="mmmwWiIl10永和体",base=["monospace","serif","sans-serif"],w=f=>{c.font=`40px ${f}`;return c.measureText(t).width},bw=base.map(w);
+  return list.filter(f=>base.some((b,i)=>Math.abs(w(`"${f}",${b}`)-bw[i])>.5))}
+const AES_DECO=[["none","None"],["under","Underline bar"],["left","Left bar"],["band","Band"]];
+const aesBand=c=>({kind:"none",h:6,color:c,text:"",font:"",size:8,pos:"spread",img:"",fit:"stretch",op:100,rule:false,rc:c,rw:.75});
+const aesDef=()=>({fonts:[],bodyColor:"",bg:{img:"",color:PAPER_C,fit:"cover",op:100},head:"",headEA:"",body:"",bodyEA:"",lv:Object.fromEntries(AES_LV.map(([k])=>[k,{font:"",color:"",b:null,i:false,caps:false,ls:0,deco:"none",dc:""}])),
+  hr:{color:"#BFBFBF",w:.75,style:"solid"},th:"#D9E2F3",top:aesBand("#2F5496"),bot:aesBand("#2F5496")});
+function aesNorm(S){const d=aesDef();if(!S)return d;const o={...d,...S,bg:{...d.bg,...(S.bg||{})},hr:{...d.hr,...(S.hr||{})},top:{...d.top,...(S.top||{})},bot:{...d.bot,...(S.bot||{})},lv:{}};
+  for(const [k] of AES_LV)o.lv[k]={...d.lv[k],...((S.lv||{})[k]||{})};return o}
+const aesTint=(hex,k)=>{const m=/^#?([0-9a-f]{6})$/i.exec(hex||"");if(!m)return hex;const [r,g,b]=hexRGB(m[1].toUpperCase());return "#"+rgbHexU([r,g,b].map(v=>v+(255-v)*k))};
+/** CSS family list: the chosen font, then the chosen Chinese / Japanese / Korean font, then the standard one */
+const aesFam=(f,ea,fb="var(--font)")=>(f||ea)?[f,ea].filter(Boolean).map(x=>`"${x.replace(/"/g,"")}"`).join(",")+","+fb:null;
+const aesIsEA=f=>/[぀-ヿ㐀-鿿가-힯]/.test(f)||/\b(SC|TC|JP|KR|CJK|YaHei|JhengHei|SimSun|SimHei|KaiTi|FangSong|DengXian|PingFang|Hiragino|Songti|Heiti|STKaiti|Mincho|Gothic|Malgun)\b/i.test(f);
+function aesLoadFont(f){if(!f||!AES_WEB.has(f)||$(`link[data-aesfont="${f}"]`))return;
+  document.head.append(h("link",{rel:"stylesheet","data-aesfont":f,href:`https://fonts.googleapis.com/css2?family=${encodeURIComponent(f).replace(/%20/g,"+")}:ital,wght@0,400;0,700;1,400&display=swap`}))}
+const aesImgURL=id=>{if(!id||!doc.images[id])return null;return (PREV[id]&&PREV[id].url)||urlOf(doc.images[id].file)};
+let AES_BG=false,AES_DECOS=false,AES_LIVE=null;  // AES_LIVE: the settings being tried in the open dialog
+// the document's standard white and black (paper and ink); styled pages have no white grounds
+const PAPER_C="#FFFFFF",INK_C="#000000",aesMode=()=>!!(AES_LIVE||doc.style),PAPER=()=>aesMode()?"none":PAPER_C;
+const aesOn=D=>!!D&&D.kind!=="none"&&!(D.kind==="text"&&!D.text)&&!(D.kind==="pic"&&!aesImgURL(D.img));
+function aesCSS(S){if(!S)return "";const o=[],fam=aesFam;
+  [S.body,S.bodyEA,S.head,S.headEA,S.top.font,S.bot.font,...AES_LV.map(([k])=>S.lv[k].font)].forEach(aesLoadFont);
+  if(S.body||S.bodyEA)o.push(`.page,.page[data-t=cover] .cover-ov{font-family:${fam(S.body,S.bodyEA,"var(--body)")}}`);if(S.bodyColor)o.push(`.page,.page .legend{color:${S.bodyColor}}`);
+  if(S.bg.color&&S.bg.color.toUpperCase()!==PAPER_C)o.push(`.page{background-color:${S.bg.color}}`);
+  const u=aesImgURL(S.bg.img);if(u){const fit=S.bg.fit==="tile"?"auto":S.bg.fit==="stretch"?"100% 100%":S.bg.fit;o.push(`.pgbg{background-image:url("${u}");background-size:${fit};background-repeat:${S.bg.fit==="tile"?"repeat":"no-repeat"};opacity:${S.bg.op/100}}`)}
+  for(const [k] of AES_LV){const L=S.lv[k],c=L.color||AES_C[k],dc=L.dc||c,p=[],f=fam(L.font||S.head,S.headEA);if(f)p.push(`font-family:${f}`);
+    if(L.color)p.push(`color:${L.color}`);if(L.b!==null&&L.b!==undefined)p.push(`font-weight:${L.b?700:400}`);if(L.i)p.push("font-style:italic");if(L.caps)p.push("text-transform:uppercase");if(+L.ls)p.push(`letter-spacing:${+L.ls}em`);
+    if(L.deco==="under")p.push(`border-bottom:1.2pt solid ${dc};padding-bottom:.6mm`);else if(L.deco==="left")p.push(`border-left:2.4pt solid ${dc};padding-left:1.8mm`);else if(L.deco==="band")p.push(`background:${aesTint(dc,.82)};padding:.4mm 1.6mm`);
+    if(p.length)o.push(`.page [data-s=${k}]{${p.join(";")}}`)}
+  o.push(`.page .hr{border-top:${S.hr.w}pt ${S.hr.style} ${S.hr.color}}.page .hdr{border-bottom-color:${S.hr.color}}`);
+  // styled pages: see-through table cells get a light grey wash, white grounds become see-through, the lead line loses its band
+  o.push(`.page .tbl .td:not(.th):not([data-fill]){background:rgba(128,128,128,.12)}.page [data-s=lead]{background:transparent}.page .chart.fc,.page .slot.has{background-color:transparent}`);
+  // controls on the pages keep the editor's own font
+  o.push(`.page .ictl button,.page .ctl button,.page select,.page a.xlink,.page .addbar button{font-family:var(--font)!important;letter-spacing:normal!important;text-transform:none!important;font-style:normal!important}`);
+  if(S.th&&S.th.toUpperCase()!=="#D9E2F3")o.push(`.page .tbl .th{background:${S.th}}`);
+  return o.join("\n")}
+/** the top / bottom decoration layers of one page */
+function aesDecoEls(S){const out=[];if(!S)return out;
+  for(const [k,D] of [["top",S.top],["bot",S.bot]]){if(!aesOn(D))continue;const el=h("div",{class:`pgd pgd-${k}`,"aria-hidden":"true",style:`height:${D.h}mm;opacity:${D.op/100}`});
+    if(D.kind==="bar")el.style.background=D.color;
+    if(D.kind==="pic")Object.assign(el.style,{padding:"0",backgroundImage:`url("${aesImgURL(D.img)}")`,backgroundSize:D.fit==="stretch"?"100% 100%":D.fit==="repeat"?"auto 100%":"contain",
+      backgroundRepeat:D.fit==="repeat"?"repeat-x":"no-repeat",backgroundPosition:D.fit==="left"?"left center":D.fit==="right"?"right center":"center"});
+    if(D.kind==="text"){aesLoadFont(D.font);el.style.justifyContent=D.pos==="left"?"flex-start":D.pos==="right"?"flex-end":D.pos==="center"?"center":"space-between";
+      const sp=()=>h("span",{style:`font-family:${aesFam(D.font)||"var(--font)"};font-size:${D.size}pt;color:${D.color};white-space:nowrap`},D.text);el.append(...(D.pos==="spread"?[sp(),sp(),sp()]:[sp()]))}
+    if(D.rule)el.style[k==="top"?"borderBottom":"borderTop"]=`${D.rw}pt solid ${D.rc}`;out.push(el)}
+  return out}
+/** put a style set on the pages (null: the standard look); true when the page layers need a redraw */
+function aesApply(S){S=S&&aesNorm(S);if(S)aesRegFonts(S);let el=$("#aesCSS");if(!el){el=h("style",{id:"aesCSS"});document.body.append(el)}el.textContent=aesCSS(S);
+  const b0=AES_BG,d0=AES_DECOS;AES_BG=!!(S&&aesImgURL(S.bg.img));AES_DECOS=!!(S&&(aesOn(S.top)||aesOn(S.bot)));return b0!==AES_BG||d0!==AES_DECOS||AES_DECOS}
+/** background colour + picture + decorations as one A4 picture for Word and PowerPoint; null for a plain white page */
+async function aesBgBlob(){const S=doc.style&&aesNorm(doc.style);if(!S)return null;const pic=S.bg.img&&doc.images[S.bg.img],deco=[["top",S.top],["bot",S.bot]].filter(([,D])=>aesOn(D));
+  if(!pic&&!deco.length)return null;
+  const W=2339,H2=1654,kx=W/297,cv=canvas(W,H2),g=cv.getContext("2d");g.fillStyle=S.bg.color||PAPER_C;g.fillRect(0,0,W,H2);
+  const draw=async(id,x,y,w,hh,fit,op)=>{const f=await getFull(id),im=await loadImg(URL.createObjectURL(f.blob)),iw=im.naturalWidth,ih=im.naturalHeight;g.save();g.globalAlpha=op;g.beginPath();g.rect(x,y,w,hh);g.clip();
+    if(fit==="tile"||fit==="repeat"){const s=fit==="repeat"?hh/ih:kx*297/1122.5;for(let yy=y;yy<y+hh;yy+=ih*s)for(let xx=x;xx<x+w;xx+=iw*s)g.drawImage(im,xx,yy,iw*s,ih*s)}
+    else if(fit==="stretch")g.drawImage(im,x,y,w,hh);
+    else{const s=fit==="cover"?Math.max(w/iw,hh/ih):Math.min(w/iw,hh/ih),dw=iw*s,dh=ih*s;g.drawImage(im,fit==="left"?x:fit==="right"?x+w-dw:x+(w-dw)/2,y+(hh-dh)/2,dw,dh)}g.restore()};
+  if(pic)await draw(S.bg.img,0,0,W,H2,S.bg.fit,S.bg.op/100);
+  for(const [k,D] of deco){const hh=D.h*kx,y=k==="top"?0:H2-hh;g.save();g.globalAlpha=D.op/100;
+    if(D.kind==="bar"){g.fillStyle=D.color;g.fillRect(0,y,W,hh)}
+    if(D.kind==="pic")await draw(D.img,0,y,W,hh,D.fit,D.op/100);
+    if(D.kind==="text"){const px=D.size*25.4/72*kx,fam=(aesFam(D.font)||'"JetBrains Mono"').replace(",var(--font)",",monospace");try{await document.fonts.load(`${px}px ${fam}`,D.text)}catch(_){}
+      g.font=`${px}px ${fam}`;g.fillStyle=D.color;g.textBaseline="middle";const m=12.7*kx,cy=y+hh/2;
+      const at=(x,al)=>{g.textAlign=al;g.fillText(D.text,x,cy)};if(D.pos==="spread"){at(m,"left");at(W/2,"center");at(W-m,"right")}else at(D.pos==="left"?m:D.pos==="right"?W-m:W/2,D.pos==="left"?"left":D.pos==="right"?"right":"center")}
+    if(D.rule){g.globalAlpha=1;g.fillStyle=D.rc;const t=Math.max(1,D.rw*25.4/72*kx);g.fillRect(0,k==="top"?y+hh-t:y,W,t)}g.restore()}
+  return toBlob(cv,"image/jpeg",.9)}
+
+/* ---- font files: kept with the project (stored like pictures under pic/fonts/, so the browser cache and the project zip carry them),
+   registered with the browser, and embedded in Word (obfuscated TrueType) and PowerPoint (Embedded OpenType) exports ---- */
+const AES_REG=new Set();
+const sfntKind=u=>{const t=(u[0]<<24|u[1]<<16|u[2]<<8|u[3])>>>0;return t===0x00010000||t===0x74727565?"ttf":t===0x4F54544F?"otf":t===0x774F4646?"woff":t===0x774F4632?"woff2":null};
+/** a table of a TrueType / OpenType font: [offset, length] or null */
+function sfntTable(u,tag){const v=new DataView(u.buffer,u.byteOffset,u.byteLength),n=v.getUint16(4);
+  for(let i=0;i<n;i++){const o=12+16*i;if(String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3])===tag)return [v.getUint32(o+8),v.getUint32(o+12)]}return null}
+/** family, style, version and full name from the name table (Windows Unicode records first) */
+function sfntNames(u){const out={},t=sfntTable(u,"name");if(!t)return out;const v=new DataView(u.buffer,u.byteOffset,u.byteLength),[o]=t,n=v.getUint16(o+2),so=o+v.getUint16(o+4);
+  for(let i=0;i<n;i++){const r=o+6+12*i,pid=v.getUint16(r),nid=v.getUint16(r+6),len=v.getUint16(r+8),off=so+v.getUint16(r+10);if(![1,2,4,5,16,17].includes(nid))continue;
+    let s="";if(pid===3||pid===0){for(let k=0;k<len;k+=2)s+=String.fromCharCode(v.getUint16(off+k))}else if(pid===1){for(let k=0;k<len;k++)s+=String.fromCharCode(u[off+k])}else continue;
+    const key={1:"family",2:"style",4:"full",5:"version",16:"family16",17:"style16"}[nid];if(!out[key]||pid===3)out[key]=s}
+  return out}
+/** Embedded OpenType (as PowerPoint stores fonts) -> the font file inside; null when it is compressed */
+function eotToSfnt(buf){const v=new DataView(buf);if(buf.byteLength<82||v.getUint16(34,true)!==0x504C)return null;const eot=v.getUint32(0,true),fds=v.getUint32(4,true),fl=v.getUint32(12,true);
+  if(fl&4)return null;const u=new Uint8Array(buf.slice(eot-fds,eot));if(fl&0x10000000)for(let i=0;i<u.length;i++)u[i]^=0x50;return u}
+/** a TrueType font wrapped as Embedded OpenType 2.1 (uncompressed) for PowerPoint */
+function sfntToEot(u){const v=new DataView(u.buffer,u.byteOffset,u.byteLength),os=sfntTable(u,"OS/2"),hd=sfntTable(u,"head"),nm=sfntNames(u);
+  const s16=s=>{const b=new Uint8Array(s.length*2);for(let i=0;i<s.length;i++){b[2*i]=s.charCodeAt(i)&255;b[2*i+1]=s.charCodeAt(i)>>8}return b};
+  const fam=s16(nm.family||"Font"),sty=s16(nm.style||"Regular"),ver=s16(nm.version||"Version 1.0"),full=s16(nm.full||nm.family||"Font");
+  const head=82,size=head+2+fam.length+2+2+sty.length+2+2+ver.length+2+2+full.length+2+2+u.length,o=new Uint8Array(size),w=new DataView(o.buffer);
+  w.setUint32(0,size,true);w.setUint32(4,u.length,true);w.setUint32(8,0x00020001,true);w.setUint32(12,0,true);
+  if(os){const p=os[0];for(let i=0;i<10;i++)o[16+i]=u[p+32+i];o[26]=1;o[27]=v.getUint16(p+62)&1;w.setUint32(28,v.getUint16(p+4),true);w.setUint16(32,v.getUint16(p+8),true);
+    for(let i=0;i<4;i++)w.setUint32(36+4*i,v.getUint32(p+42+4*i),true);if(v.getUint16(p)>=1)for(let i=0;i<2;i++)w.setUint32(52+4*i,v.getUint32(p+78+4*i),true)}
+  else{o[26]=1;w.setUint32(28,400,true)}
+  w.setUint16(34,0x504C,true);if(hd)w.setUint32(60,v.getUint32(hd[0]+8),true);
+  let q=82;const str=b=>{w.setUint16(q,b.length,true);q+=2;o.set(b,q);q+=b.length};
+  str(fam);q+=2;str(sty);q+=2;str(ver);q+=2;str(full);q+=2;w.setUint16(q,0,true);q+=2;o.set(u,q);return o}
+const aesFontFile=(S,f)=>(S.fonts||[]).filter(x=>x.family===f);
+/** register the project's font files with the browser (once each) */
+async function aesRegFonts(S){if(!S||!S.fonts)return;let n=0;for(const F of S.fonts){const b=BLOBS[F.file]||TRASH[F.file];if(!b||AES_REG.has(F.file))continue;AES_REG.add(F.file);
+    try{const ff=new FontFace(F.family,await b.arrayBuffer(),{weight:String(F.weight||400),style:F.italic?"italic":"normal"});await ff.load();document.fonts.add(ff);n++}catch(err){console.warn("font",F.family,err)}}
+  if(n){AES_LOCAL=null;checkOverflow()}}
+/** add a font file to the style set; the family name comes from the font itself */
+async function aesAddFont(S,blob,name,o={}){const u=new Uint8Array(await blob.arrayBuffer()),k=sfntKind(u);if(!k)throw new Error("not a font file");
+  const nm=k==="ttf"||k==="otf"?sfntNames(u):{};const family=o.family||nm.family16||nm.family||name.replace(/\.[^.]+$/,"");const sty=(nm.style16||nm.style||"").toLowerCase();
+  const weight=o.weight||(/bold|black|heavy/.test(sty)?700:400),italic=o.italic??/italic|oblique/.test(sty);
+  const old=(S.fonts||[]).find(x=>x.family===family&&x.weight===weight&&x.italic===italic);if(old)return old;
+  const id=uid(),file=`pic/fonts/${id}.${k}`;BLOBS[file]=new Blob([u],{type:"font/"+k});IDB.putPic(file,BLOBS[file]);
+  const F={id,family,file,weight,italic,kind:k,size:u.length};if(o.eot){const ef=`pic/fonts/${id}.fntdata`;BLOBS[ef]=o.eot;IDB.putPic(ef,o.eot);F.eot=ef}
+  (S.fonts=S.fonts||[]).push(F);await aesRegFonts(S);return F}
+/** the fonts the style uses that have a file in the project */
+function aesUsedFonts(S){if(!S||!S.fonts)return [];const used=new Set([S.head,S.headEA,S.body,S.bodyEA,...AES_LV.map(([k])=>S.lv[k].font)].filter(Boolean));return S.fonts.filter(F=>used.has(F.family)&&BLOBS[F.file])}
+/** Word: obfuscated TrueType parts listed in fontTable.xml */
+async function embedDocxFonts(z,fonts){fonts=fonts.filter(F=>F.kind==="ttf");if(!fonts.length)return;
+  let ft=(await z.file("word/fontTable.xml").async("string")).replace(/<w:fonts([^>]*?)\/>/,"<w:fonts$1></w:fonts>");const rp="word/_rels/fontTable.xml.rels";let rels=z.file(rp)?await z.file(rp).async("string"):'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+  const fams=new Map();fonts.forEach(F=>{if(!fams.has(F.family))fams.set(F.family,[]);fams.get(F.family).push(F)});let n=0;
+  for(const [fam,list] of fams){let emb="";
+    for(const F of list){const tag=F.weight>=600?(F.italic?"embedBoldItalic":"embedBold"):(F.italic?"embedItalic":"embedRegular");if(emb.includes("<w:"+tag+" "))continue;
+      const hex=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,"0")).join("").toUpperCase(),key=`{${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}}`;
+      const kb=[...Array(16)].map((_,i)=>parseInt(hex.substr(30-2*i,2),16)),u=new Uint8Array(await BLOBS[F.file].arrayBuffer());for(let i=0;i<32&&i<u.length;i++)u[i]^=kb[i%16];
+      const id="rIdMddFont"+(++n);z.file(`word/fonts/mddfont${n}.odttf`,u);rels=rels.replace("</Relationships>",`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/font" Target="fonts/mddfont${n}.odttf"/></Relationships>`);
+      emb+=`<w:${tag} r:id="${id}" w:fontKey="${key}"/>`}
+    const e=fam.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"),re=new RegExp(`(<w:font w:name="${e.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}"[^>]*>)([\\s\\S]*?)(</w:font>)`);
+    ft=re.test(ft)?ft.replace(re,(m,a,b,c)=>a+b.replace(/<w:embed(Regular|Bold|Italic|BoldItalic)[^>]*\/>/g,"")+emb+c):ft.replace("</w:fonts>",`<w:font w:name="${e}"><w:charset w:val="00"/><w:family w:val="auto"/><w:pitch w:val="variable"/>${emb}</w:font></w:fonts>`)}
+  if(!/xmlns:r=/.test(ft.slice(0,600)))ft=ft.replace("<w:fonts ",'<w:fonts xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ');
+  z.file("word/fontTable.xml",ft);z.file(rp,rels);
+  let ct=await z.file("[Content_Types].xml").async("string");if(!/Extension="odttf"/.test(ct))ct=ct.replace("</Types>",'<Default Extension="odttf" ContentType="application/vnd.openxmlformats-officedocument.obfuscatedFont"/></Types>');z.file("[Content_Types].xml",ct);
+  let st=await z.file("word/settings.xml").async("string");if(!/embedTrueTypeFonts/.test(st))st=/<w:zoom[^>]*\/>/.test(st)?st.replace(/(<w:zoom[^>]*\/>)/,"$1<w:embedTrueTypeFonts/>"):st.replace(/(<w:settings[^>]*>)/,"$1<w:embedTrueTypeFonts/>");z.file("word/settings.xml",st)}
+/** PowerPoint: Embedded OpenType parts in presentation.xml; Chinese / Japanese / Korean runs get the matching font */
+async function embedPptxFonts(z,S){const fonts=aesUsedFonts(S).filter(F=>F.eot||F.kind==="ttf");let pr=await z.file("ppt/presentation.xml").async("string");
+  const rp="ppt/_rels/presentation.xml.rels";let rels=await z.file(rp).async("string"),lst="",n=0;const fams=new Map();fonts.forEach(F=>{if(!fams.has(F.family))fams.set(F.family,[]);fams.get(F.family).push(F)});
+  for(const [fam,list] of fams){let parts="";for(const F of list){const tag=F.weight>=600?(F.italic?"boldItalic":"bold"):(F.italic?"italic":"regular");if(parts.includes(`<p:${tag} `))continue;
+      const data=F.eot?new Uint8Array(await BLOBS[F.eot].arrayBuffer()):sfntToEot(new Uint8Array(await BLOBS[F.file].arrayBuffer()));const id="rIdMddFont"+(++n);
+      z.file(`ppt/fonts/mddfont${n}.fntdata`,data);rels=rels.replace("</Relationships>",`<Relationship Id="${id}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/font" Target="fonts/mddfont${n}.fntdata"/></Relationships>`);parts+=`<p:${tag} r:id="${id}"/>`}
+    lst+=`<p:embeddedFont><p:font typeface="${fam.replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}"/>${["regular","bold","italic","boldItalic"].map(t=>(parts.match(new RegExp(`<p:${t} [^>]*/>`))||[""])[0]).join("")}</p:embeddedFont>`}
+  if(lst){pr=pr.replace(/(<p:notesSz[^>]*\/>)/,`$1<p:embeddedFontLst>${lst}</p:embeddedFontLst>`).replace(/<p:presentation\b/,'<p:presentation embedTrueTypeFonts="1"');z.file("ppt/presentation.xml",pr);z.file(rp,rels);
+    let ct=await z.file("[Content_Types].xml").async("string");if(!/Extension="fntdata"/.test(ct))ct=ct.replace("</Types>",'<Default Extension="fntdata" ContentType="application/x-fontdata"/></Types>');z.file("[Content_Types].xml",ct)}
+  // runs carry one family for every script; the Chinese / Japanese / Korean slot gets its own font
+  const ea=new Map([[S.head,S.headEA],[S.body,S.bodyEA],...AES_LV.map(([k])=>[S.lv[k].font,S.headEA])].filter(([a,b])=>a&&b));
+  if(ea.size)for(const nm of Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n))){let x=await z.file(nm).async("string");
+    x=x.replace(/<a:ea typeface="([^"]*)"/g,(m,f)=>ea.has(f)?`<a:ea typeface="${ea.get(f).replace(/"/g,"&quot;")}"`:m);z.file(nm,x)}}
+/* ---- PowerPoint template reader ----
+   Real templates keep their look in the theme and the slide master; designs exported from online tools (Canva and the like) keep
+   everything on the slides themselves, often inside groups, rotated, cropped or see-through. So every slide is read shape by shape
+   (group transforms applied), and the look is inferred from what repeats:
+   background = the picture (or picture-filled shape) that covers most of the slide on most slides, drawn exactly as the slide shows it;
+   fonts and colours = the most used ones at heading sizes and at body size; accent = the most used shape fill;
+   top / bottom decorations = text, lines and pictures that recur in the top or bottom tenth of most slides. */
+async function readTemplate(file){if(!window.JSZip)throw new Error("the zip library did not load");const z=await JSZip.loadAsync(file),P=new DOMParser();
+  const NS={a:"http://schemas.openxmlformats.org/drawingml/2006/main",p:"http://schemas.openxmlformats.org/presentationml/2006/main",r:"http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+    mc:"http://schemas.openxmlformats.org/markup-compatibility/2006"};
+  const xml=async n=>z.file(n)?P.parseFromString(await z.file(n).async("string"),"application/xml"):null;
+  const kid=(el,ns,n)=>el?[...el.children].find(c=>c.namespaceURI===NS[ns]&&c.localName===n):null,all=(el,ns,n)=>el?[...el.getElementsByTagNameNS(NS[ns],n)]:[];
+  const num=(el,a,d=0)=>el&&el.hasAttribute(a)?+el.getAttribute(a):d,clr=el=>{const s=el&&kid(el,"a","srgbClr");return s?"#"+s.getAttribute("val").toUpperCase():null};
+  const pres=await xml("ppt/presentation.xml"),ss=all(pres,"p","sldSz")[0],SW=num(ss,"cx",12192000),SH=num(ss,"cy",6858000);
+  // theme
+  const thn=Object.keys(z.files).filter(n=>/^ppt\/theme\/theme\d+\.xml$/.test(n)).sort()[0],th=thn&&await xml(thn),col={};
+  const tfont=n=>{const f=all(th,"a",n)[0],l=kid(f,"a","latin"),e=kid(f,"a","ea");return {l:(l&&l.getAttribute("typeface"))||"",e:(e&&e.getAttribute("typeface"))||""}};
+  const cs=all(th,"a","clrScheme")[0];if(cs)for(const c of cs.children){const s=kid(c,"a","srgbClr"),y=kid(c,"a","sysClr");const v=s?s.getAttribute("val"):y?y.getAttribute("lastClr"):null;if(v)col[c.localName]="#"+v.toUpperCase()}
+  const rels=async part=>{const dir=part.slice(0,part.lastIndexOf("/")+1),d=await xml(dir+"_rels/"+part.slice(dir.length)+".rels"),m={};
+    if(d)for(const r of d.getElementsByTagName("Relationship"))m[r.getAttribute("Id")]=new URL(r.getAttribute("Target"),"https://x/"+dir).pathname.slice(1);return m};
+  // shapes of one part, positions in slide fractions
+  function walk(tree,T,R,out){for(const c of tree.children){const ln=c.localName;
+      if(ln==="grpSp"){const x=all(kid(c,"p","grpSpPr"),"a","xfrm")[0],o=kid(x,"a","off"),e=kid(x,"a","ext"),co=kid(x,"a","chOff"),ce=kid(x,"a","chExt");let T2=T;
+        if(o&&e&&co&&ce){const sx=num(ce,"cx")?num(e,"cx")/num(ce,"cx"):1,sy=num(ce,"cy")?num(e,"cy")/num(ce,"cy"):1;T2={a:T.a*sx,b:T.a*(num(o,"x")-num(co,"x")*sx)+T.b,c:T.c*sy,d:T.c*(num(o,"y")-num(co,"y")*sy)+T.d}}
+        walk(c,T2,R,out);continue}
+      if(ln==="AlternateContent"){const ch=kid(c,"mc","Choice")||kid(c,"mc","Fallback");if(ch)walk(ch,T,R,out);continue}
+      if(!["sp","pic","cxnSp"].includes(ln))continue;const spPr=kid(c,"p","spPr"),x=kid(spPr,"a","xfrm"),o=kid(x,"a","off"),e=kid(x,"a","ext");if(!o||!e)continue;
+      const X=T.a*num(o,"x")+T.b,Y=T.c*num(o,"y")+T.d,W=T.a*num(e,"cx"),H=T.c*num(e,"cy"),rot=num(x,"rot")/60000;
+      const bf=ln==="pic"?kid(c,"p","blipFill"):kid(spPr,"a","blipFill"),blip=kid(bf,"a","blip"),src=kid(bf,"a","srcRect"),am=all(blip,"a","alphaModFix")[0];
+      const lnEl=kid(spPr,"a","ln"),geom=kid(spPr,"a","prstGeom");
+      const runs=[];for(const r of all(c,"a","r")){const t=(kid(r,"a","t")||{}).textContent||"";if(!t.trim())continue;const rp=kid(r,"a","rPr"),la=kid(rp,"a","latin"),ea=kid(rp,"a","ea");
+        runs.push({t,sz:num(rp,"sz",1800)/100,l:la&&la.getAttribute("typeface")||"",e:ea&&ea.getAttribute("typeface")||"",c:clr(kid(rp,"a","solidFill"))})}
+      out.push({x:X/SW,y:Y/SH,w:W/SW,h:H/SH,rot,flipH:x.getAttribute("flipH")==="1",flipV:x.getAttribute("flipV")==="1",
+        img:blip?R[blip.getAttributeNS(NS.r,"embed")]||null:null,crop:src?["l","t","r","b"].map(k=>num(src,k)/1e5):null,alpha:am?num(am,"amt",1e5)/1e5:1,
+        fill:clr(kid(spPr,"a","solidFill")),line:lnEl&&clr(kid(lnEl,"a","solidFill")),geom:geom&&geom.getAttribute("prst")||"",runs})}
+    return out}
+  const bgOf=async(part,R)=>{const d=await xml(part),bg=all(d,"p","bg")[0];if(!bg)return null;const blip=all(bg,"a","blip")[0];if(blip)return {img:R[blip.getAttributeNS(NS.r,"embed")],x:0,y:0,w:1,h:1,rot:0,alpha:1,crop:null};
+    const c=all(bg,"a","srgbClr")[0];return c?{color:"#"+c.getAttribute("val").toUpperCase()}:null};
+  const nOf=n=>+(n.match(/(\d+)\.xml$/)||[0,0])[1];
+  const slides=Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a,b)=>nOf(a)-nOf(b));
+  const parts=slides.length?slides:Object.keys(z.files).filter(n=>/^ppt\/(slideMasters|slideLayouts)\/slide(Master|Layout)\d+\.xml$/.test(n));
+  const S=[];for(const pn of parts){const R=await rels(pn),d=await xml(pn),tree=all(d,"p","spTree")[0];const els=tree?walk(tree,{a:1,b:0,c:1,d:0},R,[]):[];
+    let bg=await bgOf(pn,R);if(!bg){const lay=Object.values(R).find(t=>/slideLayout\d+\.xml$/.test(t));if(lay){const LR=await rels(lay);bg=await bgOf(lay,LR);
+      if(!bg){const ma=Object.values(LR).find(t=>/slideMaster\d+\.xml$/.test(t));if(ma)bg=await bgOf(ma,await rels(ma))}}}
+    S.push({els,bg})}
+  const n=Math.max(1,S.length),cover=e=>{const r90=Math.abs(((e.rot%180)+180)%180-90)<1,w=r90?e.h*SH/SW:e.w,hh=r90?e.w*SW/SH:e.h,cx=e.x+e.w/2,cy=e.y+e.h/2;
+    const x0=Math.max(0,cx-w/2),x1=Math.min(1,cx+w/2),y0=Math.max(0,cy-hh/2),y1=Math.min(1,cy+hh/2);return Math.max(0,x1-x0)*Math.max(0,y1-y0)};
+  // background candidates, most frequent first
+  const bgc=new Map();let bgColor=null;
+  S.forEach(sl=>{if(sl.bg&&sl.bg.color&&!bgColor)bgColor=sl.bg.color;const seen=new Set();for(const e of [sl.bg&&sl.bg.img?sl.bg:null,...sl.els].filter(Boolean)){if(!e.img||cover(e)<.85)continue;
+      const k=[e.img,Math.round(e.rot),e.crop,Math.round(e.x*100),Math.round(e.y*100)].join("|");if(seen.has(k))continue;seen.add(k);const v=bgc.get(k)||{e,n:0};v.n++;bgc.set(k,v)}});
+  const bgs=[...bgc.values()].sort((a,b)=>b.n-a.n).slice(0,6);
+  // fonts and colours by characters at heading size and at body size
+  // the top and bottom tenth hold decorations; they would skew the fonts and colours of the content
+  const runs=S.flatMap(sl=>sl.els.filter(e=>e.y+e.h>.11&&e.y<.89).flatMap(e=>e.runs));const tally=(list,key)=>{const m=new Map();for(const r of list){const k=key(r);if(k)m.set(k,(m.get(k)||0)+r.t.length)}return [...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+  const bodySz=+(tally(runs,r=>String(r.sz))[0]||18),heads=runs.filter(r=>r.sz>=bodySz*1.6),bodies=runs.filter(r=>r.sz<bodySz*1.6);
+  const latin=r=>{const f=r.l&&!/^\+/.test(r.l)?r.l:"";return f&&!aesIsEA(f)?f:""},east=r=>[r.e,r.l].find(x=>x&&!/^\+/.test(x)&&aesIsEA(x))||"";
+  const visible=c=>c&&luma(c.slice(1))<.85,big=[...runs].sort((a,b)=>b.sz-a.sz)[0];
+  const T={name:file.name,slides:S.length,
+    head:tally(heads,latin)[0]||tfont("majorFont").l,headEA:tally(heads,east)[0]||tfont("majorFont").e,body:tally(bodies,latin)[0]||tfont("minorFont").l,bodyEA:tally(bodies,east)[0]||tfont("minorFont").e,
+    title:big?latin(big):"",headColor:tally(heads,r=>visible(r.c)?r.c:null)[0]||null,bodyColor:tally(bodies,r=>visible(r.c)?r.c:null)[0]||null,col,bgColor,bgs:[],deco:{top:null,bot:null}};
+  const fills=new Map();S.forEach(sl=>sl.els.forEach(e=>{const c=!e.runs.length&&!e.img?e.fill||e.line:null;if(c&&visible(c))fills.set(c,(fills.get(c)||0)+1)}));
+  T.accent=[...fills.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||col.accent1||T.headColor;
+  // draw a picture element as it shows on the slide (crop, rotation, flips, transparency)
+  const SCW=2000,SCH=Math.round(SCW*SH/SW),imgs=new Map();
+  const loadI=async t=>{if(imgs.has(t))return imgs.get(t);const f=z.file(t);if(!f||!/\.(png|jpe?g|gif|bmp|webp)$/i.test(t))return null;
+    const b=new Blob([await f.async("uint8array")],{type:/\.png$/i.test(t)?"image/png":"image/jpeg"});const im=await loadImg(URL.createObjectURL(b));imgs.set(t,im);return im};
+  const paint=async(g,e,oy=0)=>{const im=await loadI(e.img);if(!im)return false;const [l,t,r,b]=e.crop||[0,0,0,0],sw=im.naturalWidth*(1-l-r),sh=im.naturalHeight*(1-t-b);
+    g.save();g.globalAlpha=e.alpha;g.translate((e.x+e.w/2)*SCW,(e.y+e.h/2)*SCH-oy);g.rotate(e.rot*Math.PI/180);g.scale(e.flipH?-1:1,e.flipV?-1:1);
+    g.drawImage(im,im.naturalWidth*l,im.naturalHeight*t,sw,sh,-e.w*SCW/2,-e.h*SCH/2,e.w*SCW,e.h*SCH);g.restore();return true};
+  for(const {e,n:k} of bgs){const cv=canvas(SCW,SCH),g=cv.getContext("2d");g.fillStyle="#FFFFFF";g.fillRect(0,0,SCW,SCH);if(await paint(g,e))T.bgs.push({blob:await toBlob(cv,"image/jpeg",.9),n:k})}
+  // recurring decorations in the top / bottom tenth (sizes scaled from the slide height to the 210 mm page)
+  const ptK=210/(SH/36000);
+  for(const [k,inBand] of [["top",e=>e.y+e.h<=.11&&e.y>-.02],["bot",e=>e.y>=.89&&e.y+e.h<=1.02]]){const seen=new Map(),key=e=>e.runs.length?"t:"+e.runs.map(r=>r.t).join(""):e.img?"i:"+e.img:"s:"+(e.fill||e.line)+Math.round(e.w*20);
+    S.forEach(sl=>{for(const e of sl.els){if(!inBand(e))continue;const q=key(e),v=seen.get(q)||{e,xs:new Set(),n:0};v.xs.add(Math.round(e.x*10));v.n++;seen.set(q,v)}});
+    const rec=[...seen.values()].filter(v=>v.n/Math.max(1,v.xs.size)>=n*.4).sort((a,b)=>b.n-a.n);if(!rec.length)continue;
+    const D={kind:"none",h:Math.min(15,Math.max(3,Math.round(Math.max(...rec.map(v=>k==="top"?v.e.y+v.e.h:1-v.e.y))*210)))};
+    const txt=rec.find(v=>v.e.runs.length),pic=rec.find(v=>v.e.img),line=rec.find(v=>!v.e.runs.length&&!v.e.img&&(v.e.h<.012||v.e.geom==="line")&&v.e.w>.15);
+    if(txt){const r=txt.e.runs[0],cx=txt.e.x+txt.e.w/2;Object.assign(D,{kind:"text",text:txt.e.runs.map(x=>x.t).join("").trim(),font:latin(r)||east(r)||"",color:r.c||T.accent||"#2F5496",
+      size:Math.max(4,Math.min(16,Math.round(r.sz*ptK*2)/2)),pos:txt.xs.size>=3?"spread":cx<.33?"left":cx>.66?"right":"center"})}
+    else if(pic){const cv=canvas(SCW,Math.max(1,Math.round(D.h/210*SCH))),g=cv.getContext("2d"),oy=k==="top"?0:SCH-cv.height;for(const v of rec.filter(v=>v.e.img))await paint(g,v.e,oy);
+      Object.assign(D,{kind:"pic",blob:await toBlob(cv,"image/png"),fit:"stretch"})}
+    if(line){const c=line.e.fill||line.e.line||T.accent;Object.assign(D,{rule:true,rc:c});if(D.kind==="none")Object.assign(D,{kind:"bar",color:c,h:1,rule:false})}
+    if(D.kind!=="none")T.deco[k]=D}
+  // embedded fonts (Embedded OpenType parts listed in presentation.xml)
+  T.fonts=[];const PR=await rels("ppt/presentation.xml");
+  for(const ef of all(pres,"p","embeddedFont")){const fam=(kid(ef,"p","font")||{getAttribute:()=>""}).getAttribute("typeface");if(!fam)continue;
+    for(const [tag,w,it] of [["regular",400,false],["bold",700,false],["italic",400,true],["boldItalic",700,true]]){const el=kid(ef,"p",tag);if(!el)continue;const t=PR[el.getAttributeNS(NS.r,"id")],f=t&&z.file(t);if(!f)continue;
+      T.fonts.push({family:fam,weight:w,italic:it,get:async()=>{const buf=await f.async("arraybuffer"),u=eotToSfnt(buf);return u?{u,eot:new Blob([buf],{type:"application/x-fontdata"})}:null}})}}
+  return T}
+
+/* ---- the dialog ---- */
+function aesFontSelect(v,first,on,extra,own=[]){const local=(AES_LOCAL||(AES_LOCAL=aesProbe(AES_PROBE))).filter(f=>!own.includes(f)),web=AES_WEBF.filter(f=>!local.includes(f)&&!own.includes(f)),
+    miss=[...new Set([v,...extra].filter(f=>f&&!local.includes(f)&&!own.includes(f)&&!AES_WEB.has(f)&&f!=="JetBrains Mono"))];
+  const o=(f,t)=>h("option",{value:f,selected:f===v},t||f);
+  return h("select",{class:"aesfont",onchange:e=>on(e.target.value)},o("",first),o("JetBrains Mono","JetBrains Mono"),
+    own.length?h("optgroup",{label:"Font files in this project"},own.map(f=>o(f,f+" ✓"))):null,
+    h("optgroup",{label:"Installed on this computer"},[...local].sort((a,b)=>a.localeCompare(b)).map(f=>o(f))),h("optgroup",{label:"Web fonts (loaded online)"},web.map(f=>o(f))),
+    miss.length?h("optgroup",{label:"From the template – not installed here"},miss.map(f=>o(f,f+" ⚠"))):null)}
+function aesDialog(){if(XP.on)return;histBreak();const S=aesNorm(doc.style?jclone(doc.style):null);AES_LIVE=S;let TPL=null,asking=false;const live=()=>{if(aesApply(S))render()};
+  const body=h("div",{class:"stack aes",style:"gap:10px"});
+  const sec=(t,...k)=>h("section",{class:"stack",style:"gap:6px"},h("h4",{style:"margin:4px 0 0;font-size:12px;color:var(--accent)"},t),...k);
+  const color=(v,on)=>h("input",{type:"color",value:v||"#000000",oninput:e=>{on(e.target.value.toUpperCase());live()}});
+  const sel=(v,opts,on)=>h("select",{onchange:e=>{on(e.target.value);live()}},opts.map(([a,b])=>h("option",{value:a,selected:String(a)===String(v)},b)));
+  const numIn=(v,min,max,step,on)=>h("input",{type:"number",value:v,min,max,step,style:"width:62px",onchange:e=>{on(Math.max(min,Math.min(max,+e.target.value||min)));live()}});
+  const fsel=(v,first,on)=>aesFontSelect(v,first,f=>{on(f);live()},TPL?[TPL.head,TPL.headEA,TPL.body,TPL.bodyEA,TPL.title]:[],[...new Set((S.fonts||[]).map(F=>F.family))]);
+  const file=(accept,on)=>{const f=h("input",{type:"file",accept,style:"display:none"});f.addEventListener("change",async()=>{const x=f.files[0];f.value="";if(x)await on(x)});return f};
+  const useBlob=(b,name)=>ingest(new File([b],name+(b.type==="image/png"?".png":".jpg"),{type:b.type}));
+  const fontf=file(".ttf,.otf,.woff,.woff2",async f=>{try{const F=await aesAddFont(S,f,f.name);draw();live();toast(`Font ${F.family} added`)}catch(err){toast("That file is not a font: "+err.message)}});
+  const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+  const tpl=file(".pptx,.potx",async f=>{try{toast("Reading "+f.name+"…");const T=await readTemplate(f);TPL=T;
+      if(T.head)S.head=T.head;if(T.headEA)S.headEA=T.headEA;if(T.body)S.body=T.body;if(T.bodyEA)S.bodyEA=T.bodyEA;if(T.title&&T.title!==T.head)S.lv.title.font=T.title;
+      const hc=T.headColor||T.col.accent1||AES_C.h1,ac=T.accent||hc,bc=T.bodyColor||T.col.dk1||"#1F3864";
+      Object.assign(S.lv.title,{color:hc});Object.assign(S.lv.h1,{color:hc});Object.assign(S.lv.h2,{color:ac});Object.assign(S.lv.h3,{color:bc});Object.assign(S.lv.h4,{color:ac});
+      S.hr.color=ac;S.th=aesTint(ac,.8);if(T.bgColor)S.bg.color=T.bgColor;
+      for(const b of T.bgs)b.url=URL.createObjectURL(b.blob);if(T.bgs[0]){S.bg.img=await useBlob(T.bgs[0].blob,"template-background");S.bg.op=100;S.bg.fit="cover";T.bgs[0].on=true}
+      for(const k of ["top","bot"]){const D=T.deco[k];if(!D)continue;const {blob,...rest}=D;Object.assign(S[k],aesBand(ac),rest);if(blob)S[k].img=await useBlob(blob,"template-"+k)}
+      // the template's embedded fonts that the style now uses come along (kept with the project, embedded again on export)
+      const want=new Set([S.head,S.headEA,S.body,S.bodyEA,S.lv.title.font,S.top.font,S.bot.font].filter(Boolean));let nf=0;
+      for(const F of T.fonts.filter(F=>want.has(F.family))){const got=await F.get();if(got){await aesAddFont(S,new Blob([got.u]),F.family,{family:F.family,weight:F.weight,italic:F.italic,eot:got.eot});nf++}}
+      AES_LOCAL=null;draw();live();toast(`${T.name}: ${T.slides} slide(s) read; ${T.bgs.length} background(s); ${nf} embedded font file(s) taken`)}
+    catch(err){console.error(err);toast("Could not read that template: "+err.message)}});
+  const bgf=file("image/*",async f=>{try{S.bg.img=await ingest(f);await ensurePreview(S.bg.img);draw();live()}catch(err){toast("That file could not be read as an image")}});
+  const band=(k,label)=>{const D=S[k],L=(t,...c)=>h("label",{class:"inl"},t,...c);
+    const pf=file("image/*",async f=>{try{D.img=await ingest(f);await ensurePreview(D.img);draw();live()}catch(err){toast("That file could not be read as an image")}});
+    const on=D.kind!=="none",tx=D.kind==="text";
+    return h("div",{class:"aesband"},h("b",null,label),
+      L("Kind",sel(D.kind,[["none","None"],["bar","Colour bar"],["text","Repeated text"],["pic","Picture"]],v=>{D.kind=v;draw()})),
+      on?L("Height (mm)",numIn(D.h,1,15,.5,v=>D.h=v)):null,
+      D.kind==="bar"||tx?L("Colour",color(D.color,v=>D.color=v)):null,
+      tx?L("Text",h("input",{type:"text",value:D.text,style:"width:220px",oninput:e=>{D.text=e.target.value;live()}})):null,
+      tx?L("Font",fsel(D.font,"(standard)",v=>D.font=v)):null,tx?L("Size (pt)",numIn(D.size,4,16,.5,v=>D.size=v)):null,
+      tx?L("Place",sel(D.pos,[["spread","Left · centre · right"],["left","Left"],["center","Centre"],["right","Right"]],v=>D.pos=v)):null,
+      D.kind==="pic"?h("button",{class:"btn",onclick:()=>pf.click()},aesImgURL(D.img)?"Replace picture…":"Picture…"):null,pf,
+      D.kind==="pic"?L("Fit",sel(D.fit,[["stretch","Stretch"],["repeat","Repeat"],["left","Left"],["center","Centre"],["right","Right"]],v=>D.fit=v)):null,
+      on?L("Opacity",h("input",{type:"range",min:0,max:100,value:D.op,oninput:e=>{D.op=+e.target.value;live()}})):null,
+      on?L("Rule",h("input",{type:"checkbox",checked:D.rule,onchange:e=>{D.rule=e.target.checked;live()}}),color(D.rc,v=>D.rc=v)):null)};
+  const applyNow=()=>{AES_LIVE=null;doc.style=S;$("#ovl").classList.remove("on");$("#ovl").textContent="";autosave();render();toast("Styling applied")};
+  function draw(){body.textContent="";const bgOk=aesImgURL(S.bg.img);
+    body.append(
+      sec("From a PowerPoint template",h("div",{class:"inl",style:"flex-wrap:wrap"},h("button",{class:"btn",onclick:()=>tpl.click()},"Import .pptx / .potx…"),tpl,
+        h("span",{class:"hint"},"Reads the theme and every slide: background, fonts, colours and the decorations that recur at the top or bottom.")),
+        TPL&&TPL.bgs.length>1?h("div",{class:"aesbgs"},h("span",{class:"hint"},"Backgrounds found (click to use):"),TPL.bgs.map(b=>h("button",{class:"aesbg"+(b.on?" on":""),title:`Used on ${b.n} slide(s)`,
+          onclick:async()=>{TPL.bgs.forEach(x=>x.on=false);b.on=true;S.bg.img=await useBlob(b.blob,"template-background");draw();live()}},h("img",{src:b.url,alt:""}),h("small",null,b.n+"×")))):null),
+      sec("Page background",h("div",{class:"inl",style:"flex-wrap:wrap;gap:10px"},h("label",{class:"inl"},"Colour",color(S.bg.color,v=>S.bg.color=v)),
+        h("button",{class:"btn",onclick:()=>bgf.click()},bgOk?"Replace picture…":"Picture…"),bgf,bgOk?h("button",{class:"btn",onclick:()=>{S.bg.img="";draw();live()}},"Remove picture"):null,
+        h("label",{class:"inl"},"Fit",sel(S.bg.fit,[["cover","Cover"],["contain","Contain"],["stretch","Stretch"],["tile","Tile"]],v=>S.bg.fit=v)),
+        h("label",{class:"inl"},"Opacity",h("input",{type:"range",min:0,max:100,value:S.bg.op,oninput:e=>{S.bg.op=+e.target.value;e.target.nextSibling.textContent=S.bg.op+"%";live()}}),h("span",null,S.bg.op+"%")))),
+      sec("Top and bottom decorations",h("p",{class:"hint",style:"margin:0"},"They sit in the page margins, behind the header and footer, on every page."),band("top","Top"),band("bot","Bottom")),
+      sec("Fonts (sizes stay as they are): headings, normal text, colours",h("div",{class:"aesfonts"},
+        h("span",null,"Headings"),fsel(S.head,"(standard)",v=>S.head=v),h("span",null,"Chinese / Japanese / Korean"),fsel(S.headEA,"(none)",v=>S.headEA=v),
+        h("span",null,"Normal text"),fsel(S.body,"(standard: Calibri)",v=>S.body=v),h("span",null,"Chinese / Japanese / Korean"),fsel(S.bodyEA,"(none)",v=>S.bodyEA=v),
+        h("span",null,"Normal text colour"),h("span",{class:"inl"},h("input",{type:"color",value:S.bodyColor||"#000000",oninput:e=>{S.bodyColor=e.target.value.toUpperCase();live()}}),
+          S.bodyColor?h("button",{class:"btn",onclick:()=>{S.bodyColor="";draw();live()}},"Standard"):null)),
+        h("div",{class:"aesff"},(S.fonts||[]).map(F=>h("div",null,h("b",null,F.family),` ${F.weight>=600?"bold":"regular"}${F.italic?" italic":""} · ${kb(F.size||0)} · `,
+            h("span",{class:"hint"},F.kind==="ttf"?"pages, PDF, Word, PPT":F.eot?"pages, PDF, PPT":"pages and PDF only"),
+            h("button",{class:"btn",title:"Remove this font file",onclick:()=>{S.fonts=S.fonts.filter(x=>x!==F);draw();live()}},"✕"))),
+          h("button",{class:"btn",onclick:()=>fontf.click(),title:"A .ttf / .otf / .woff / .woff2 file; it is kept with the project and embedded in Word / PPT exports where the format allows"},"Add font file…"),fontf),
+        window.queryLocalFonts?h("div",null,h("button",{class:"btn",onclick:async()=>{try{const fs=await window.queryLocalFonts();AES_LOCAL=[...new Set(fs.map(f=>f.family))];draw();toast(AES_LOCAL.length+" installed fonts listed")}
+          catch(err){toast("The browser did not allow listing the installed fonts")}}},"List every installed font")):null),
+      sec("Heading levels",h("div",{class:"tw"},h("table",{class:"bt aeslv"},h("thead",null,h("tr",null,["Level","Font","Colour","Bold","Italic","Caps","Spacing","Decoration","Accent"].map(t=>h("th",null,t)))),
+        h("tbody",null,AES_LV.map(([k,nm])=>{const L=S.lv[k];const ck=(on,f)=>h("input",{type:"checkbox",checked:on,onchange:e=>{f(e.target.checked);live()}});
+          return h("tr",null,h("td",null,h("span",{style:`font-weight:700;color:${L.color||AES_C[k]}`},nm)),h("td",null,fsel(L.font,"(headings font)",v=>L.font=v)),
+            h("td",null,color(L.color||AES_C[k],v=>L.color=v)),h("td",null,ck(L.b??AES_B[k],v=>L.b=v)),h("td",null,ck(L.i,v=>L.i=v)),h("td",null,ck(L.caps,v=>L.caps=v)),
+            h("td",null,sel(L.ls,[[0,"Normal"],[.03,"Wide"],[.06,"Wider"],[.1,"Widest"]],v=>L.ls=+v)),h("td",null,sel(L.deco,AES_DECO,v=>L.deco=v)),h("td",null,color(L.dc||L.color||AES_C[k],v=>L.dc=v)))}))))),
+      sec("Dividers and tables",h("div",{class:"inl",style:"flex-wrap:wrap;gap:10px"},h("label",{class:"inl"},"Divider",color(S.hr.color,v=>S.hr.color=v)),
+        h("label",{class:"inl"},"Weight",sel(S.hr.w,[[.5,"0.5 pt"],[.75,"0.75 pt"],[1,"1 pt"],[1.5,"1.5 pt"],[2.25,"2.25 pt"]],v=>S.hr.w=+v)),
+        h("label",{class:"inl"},"Line",sel(S.hr.style,[["solid","Solid"],["dashed","Dashed"],["dotted","Dotted"],["double","Double"]],v=>S.hr.style=v)),
+        h("label",{class:"inl"},"Table header",color(S.th,v=>S.th=v)))),
+      h("div",{class:"aeswarn",role:"alert"},asking?[h("div",null,AES_ASK),h("div",{class:"aesask"},h("button",{class:"btn",onclick:()=>{asking=false;draw()}},"Go back"),h("button",{class:"btn pri",onclick:applyNow},"Apply anyway"))]:AES_WARN))}
+  draw();
+  modal("Aesthetics",body,[{label:"Standard look",run:()=>{AES_LIVE=null;doc.style=null;autosave();render();toast("Standard look restored")}},{label:"Cancel",run:()=>{AES_LIVE=null;render()}},
+    {label:"Apply",pri:true,run:()=>{asking=true;draw();const w=$(".aeswarn");if(w)w.scrollIntoView({block:"nearest"});return false}}],true);live()}
+const AES_WARN="This editor is meant to produce standard production-spec documents, which normally need no decoration or background. This feature exists only for special purposes and special requests. If you have not been asked to do this, close this window.";
+const AES_ASK="If you have not been asked to do this work, click Go back and then Cancel. You can come back to this window at any time and switch to the standard look.";
 /* ---------------- modal + toast ---------------- */
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2800)}
 function modal(title,body,actions,wide){histBreak();const o=$("#ovl");o.textContent="";const close=()=>{o.classList.remove("on");o.textContent=""};
@@ -2125,11 +2471,13 @@ async function buildStage(noCover){await prepAll();const st=$("#stage");st.class
 function busy(t){const o=$("#ovl");o.textContent="";o.append(h("div",{class:"mdl",style:"width:min(420px,100%)"},h("h3",null,"Working"),h("div",{class:"mb"},h("div",{id:"busyT"},t))));o.classList.add("on")}
 const busyT=t=>{const e=$("#busyT");if(e)e.textContent=t};const unbusy=()=>{$("#ovl").classList.remove("on");$("#ovl").textContent="";$("#stage").textContent=""};
 const rel=(el,base)=>{const a=el.getBoundingClientRect(),b=base.getBoundingClientRect();return {x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+const famOf=cs=>(cs.fontFamily.split(",")[0]||"").replace(/["']/g,"").trim()||"JetBrains Mono";
+const eaOf=cs=>{const f=cs.fontFamily.split(",").map(x=>x.replace(/["']/g,"").trim());return f.slice(1).find(x=>aesIsEA(x))||f[0]||"JetBrains Mono"};
 function rgbHex(c){const m=c.match(/\d+(\.\d+)?/g);if(!m)return "000000";return m.slice(0,3).map(x=>pad((+x|0).toString(16),2)).join("").toUpperCase()}
 /** charts are drawn at least 4800px on the long side (up to 8x their page size) so they stay sharp when zoomed */
 const svgK=(w,h2)=>Math.max(3,Math.min(8,4800/Math.max(w,h2,1)));
 async function svgToBlob(svg,w,h2){const cl=svg.cloneNode(true);cl.setAttribute("width",w);cl.setAttribute("height",h2);const s=new XMLSerializer().serializeToString(cl);const im=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s));
-  const k=svgK(w,h2);const cv=canvas(w*k,h2*k);const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,cv.width,cv.height);g.drawImage(im,0,0,cv.width,cv.height);return toBlob(cv,"image/png")}
+  const k=svgK(w,h2);const cv=canvas(w*k,h2*k);const g=cv.getContext("2d");if(!aesMode()){g.fillStyle=PAPER_C;g.fillRect(0,0,cv.width,cv.height)}g.drawImage(im,0,0,cv.width,cv.height);return toBlob(cv,"image/png")}
 const topX=(pg)=>$$("[data-x]",pg).filter(el=>!el.parentElement.closest("[data-x]")&&el.getClientRects().length);
 /** image to place for a slot / chart: {blob,type,w,h,place:{x,y,w,h}} in CSS px relative to the element, or null for an empty slot */
 async function imgFor(el){
@@ -2146,6 +2494,10 @@ async function imgFor(el){
 }
 
 /* ---- Word ---- */
+/** the picture with a 1 px (at its placed size) light grey frame drawn in */
+async function framed(im){const u=URL.createObjectURL(im.blob);try{const img=await loadImg(u),cv=canvas(img.naturalWidth,img.naturalHeight),g=cv.getContext("2d");g.drawImage(img,0,0);
+  const lw=Math.max(1,img.naturalWidth/Math.max(1,im.place.w));g.strokeStyle="#E5E7EB";g.lineWidth=lw;g.strokeRect(lw/2,lw/2,cv.width-lw,cv.height-lw);
+  return await toBlob(cv,im.type,im.type==="image/jpeg"?.95:undefined)}finally{URL.revokeObjectURL(u)}}
 const SZ={title:48,h1:30,h2:23,h3:19,h4:17,lead:17,body:17,meta:17,small:15,toc:15,cap:14};
 async function exportDocx(){
   const D=window.docx;if(!D){toast("The Word export library did not load. Check your connection and reload.");return}
@@ -2154,19 +2506,27 @@ async function exportDocx(){
   const NB={style:D.BorderStyle.NONE,size:0,color:"FFFFFF"};const NBS={top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB};
   const tiny=(brk)=>new D.Paragraph({pageBreakBefore:!!brk,spacing:{before:0,after:0,line:40,lineRule:D.LineRuleType.EXACT},children:[new D.TextRun({text:"",size:2})]});
   const HL={title:D.HeadingLevel.TITLE,h1:D.HeadingLevel.HEADING_1,h2:D.HeadingLevel.HEADING_2,h3:D.HeadingLevel.HEADING_3};
-  const runs=(p,s,base)=>p.runs.map(r=>new D.TextRun({text:r.t,bold:!!r.b||s==="h3"||s==="h4",italics:!!r.i,underline:r.u?{}:undefined,color:r.c||base,size:SZ[s]||17,font:"JetBrains Mono"}));
+  // family, weight, slant and capitals come from the element as drawn (the Aesthetics settings included)
+  const runs=(p,s,base,q)=>p.runs.map(r=>new D.TextRun({text:q.up?r.t.toUpperCase():r.t,bold:!!r.b||q.bw,italics:!!r.i||q.it,underline:r.u?{}:undefined,color:r.c||base,size:SZ[s]||17,font:{ascii:q.fam,hAnsi:q.fam,cs:q.fam,eastAsia:q.ea},characterSpacing:q.ls||undefined}));
+  const wShade=c=>{const m=c.match(/[\d.]+/g);if(!m||/transparent/.test(c))return undefined;const a=m.length>3?+m[3]:1;if(a<=0)return undefined;
+    return a<1?{type:D.ShadingType.PERCENT_10,color:"808080",fill:"auto"}:{type:D.ShadingType.CLEAR,color:"auto",fill:rgbHex(c)}};
+  const BST={solid:D.BorderStyle.SINGLE,dashed:D.BorderStyle.DASHED,dotted:D.BorderStyle.DOTTED,double:D.BorderStyle.DOUBLE};
+  const bdr=(cs,side)=>{const w=parseFloat(cs["border"+side+"Width"]);return w>0&&cs["border"+side+"Style"]!=="none"?{style:BST[cs["border"+side+"Style"]]||D.BorderStyle.SINGLE,size:Math.max(2,Math.round(w*.75*8)),color:rgbHex(cs["border"+side+"Color"]),space:2}:undefined};
   function paras(el,tw){
-    const s=el.dataset.s||"body",cs=getComputedStyle(el);const base=rgbHex(cs.color);const al=cs.textAlign==="right"||cs.textAlign==="end"?D.AlignmentType.RIGHT:cs.textAlign==="center"?D.AlignmentType.CENTER:cs.textAlign==="justify"?D.AlignmentType.JUSTIFIED:D.AlignmentType.LEFT;
+    const s=el.dataset.s||"body",cs=getComputedStyle(el);const base=rgbHex(cs.color);
+    const q={fam:famOf(cs),ea:eaOf(cs),bw:+cs.fontWeight>=600,it:cs.fontStyle==="italic",up:cs.textTransform==="uppercase",ls:Math.round((parseFloat(cs.letterSpacing)||0)*15)};
+    const bgc=cs.backgroundColor,shade=wShade(bgc),pb={bottom:bdr(cs,"Bottom"),left:bdr(cs,"Left")};const al=cs.textAlign==="right"||cs.textAlign==="end"?D.AlignmentType.RIGHT:cs.textAlign==="center"?D.AlignmentType.CENTER:cs.textAlign==="justify"?D.AlignmentType.JUSTIFIED:D.AlignmentType.LEFT;
     const after=s==="h1"?100:s==="title"?60:s==="h2"?60:s==="toc"?0:40;
     if(s==="toc"){const tt=$(".tt",el),pg=$(".pg",el);const tp=richParas(tt)[0];const bold=el.classList.contains("l1");
       const kids=[...tp.runs.map(r=>new D.TextRun({text:r.t,bold,color:r.c||(bold?"1F3864":"000000"),size:15,font:"JetBrains Mono"})),new D.TextRun({text:"\t"+pg.textContent,size:15,bold,font:"JetBrains Mono",color:bold?"1F3864":"000000"})];
       return [new D.Paragraph({spacing:{after:0},tabStops:[{type:D.TabStopType.RIGHT,position:Math.max(500,tw-60),leader:"dot"}],
         children:el.dataset.p?[new D.InternalHyperlink({anchor:"mddpg"+el.dataset.p,children:kids})]:kids})]}
-    return richParas(el).map(p=>new D.Paragraph({heading:HL[s],alignment:al,spacing:{before:0,after},shading:s==="lead"?{type:D.ShadingType.CLEAR,color:"auto",fill:"EDEDED"}:undefined,indent:p.list?{left:300*p.lv,hanging:220}:undefined,
-      children:[...(p.list?[new D.TextRun({text:listMark(p),size:SZ[s]||17,font:"JetBrains Mono",color:base})]:[]),...runs(p,s,base)]}));
+    return richParas(el).map(p=>new D.Paragraph({heading:HL[s],alignment:al,spacing:{before:0,after},shading:shade,border:pb.bottom||pb.left?pb:undefined,indent:p.list?{left:300*p.lv,hanging:220}:undefined,
+      children:[...(p.list?[new D.TextRun({text:listMark(p),size:SZ[s]||17,font:q.fam,color:base})]:[]),...runs(p,s,base,q)]}));
   }
   async function image(el){
-    const r=el.getBoundingClientRect();const w=Math.round(r.width),hh=Math.round(r.height);const im=await imgFor(el);
+    const r=el.getBoundingClientRect();const w=Math.round(r.width),hh=Math.round(r.height);let im=await imgFor(el);
+    if(im&&el.classList.contains("has"))im={...im,blob:await framed(im)};  // Word has no picture frame: it is drawn into the picture
     if(im){const pad2=Math.max(0,Math.round((hh-im.place.h)/2*15));
       return [new D.Paragraph({alignment:D.AlignmentType.CENTER,spacing:{before:pad2,after:pad2+20},children:[new D.ImageRun({data:new Uint8Array(await im.blob.arrayBuffer()),transformation:{width:Math.round(im.place.w),height:Math.round(im.place.h)}})]})]}
     const B={style:D.BorderStyle.SINGLE,size:4,color:"C9C9C9"};
@@ -2174,13 +2534,13 @@ async function exportDocx(){
       rows:[new D.TableRow({height:{value:hh*15,rule:D.HeightRule.EXACT},children:[new D.TableCell({width:{size:w*15,type:D.WidthType.DXA},verticalAlign:D.VerticalAlign.CENTER,shading:{type:D.ShadingType.CLEAR,color:"auto",fill:"F2F2F2"},
         children:[new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.TextRun({text:`[${el.dataset.label||"Image"}]`,size:13,color:"8C8C8C",font:"JetBrains Mono"})]})]})]})]}),tiny()];
   }
-  const hr=()=>new D.Paragraph({spacing:{before:40,after:80},border:{bottom:{style:D.BorderStyle.SINGLE,size:6,color:"BFBFBF",space:1}},children:[]});
+  const hr=c=>{const b=bdr(getComputedStyle(c),"Top")||{style:D.BorderStyle.SINGLE,size:6,color:"BFBFBF"};return new D.Paragraph({spacing:{before:40,after:80},border:{bottom:{...b,space:1}},children:[]})};
   async function one(c,tw){const x=c.dataset.x,d=c.dataset.d;
     if(c.classList.contains("half")){const out=await many(c,tw);const nx=c.nextElementSibling;
       if(nx&&nx.classList.contains("half")&&c.lastElementChild){const gap=c.getBoundingClientRect().bottom-c.lastElementChild.getBoundingClientRect().bottom;
         if(gap>4)out.push(new D.Paragraph({spacing:{before:0,after:0,line:Math.round(gap*15),lineRule:D.LineRuleType.EXACT},children:[new D.TextRun({text:"",size:2})]}))}
       return out}
-    if(x==="t")return paras(c,tw);if(x==="i"||x==="g")return image(c);if(x==="r")return [hr()];
+    if(x==="t")return paras(c,tw);if(x==="i"||x==="g")return image(c);if(x==="r")return [hr(c)];
     if(d==="row"||d==="grid")return table(c,tw);if(d==="tbl")return dtable(c,tw);
     return many(c,tw)}
   async function many(el,tw){const out=[];for(const c of el.children){if(!c.getClientRects().length)continue;out.push(...await one(c,tw))}return out}
@@ -2203,27 +2563,31 @@ async function exportDocx(){
     const ws=hd.map(c=>c.getBoundingClientRect().width);const sc=tw/ws.reduce((a,b)=>a+b,0);const W=ws.map(w=>Math.floor(w*sc));
     const B={style:D.BorderStyle.SINGLE,size:4,color:"BFBFBF"};const rows=[];
     for(const [ri,tr] of trs.entries()){const cells=[];for(const [j,td] of [...tr.children].entries()){cells.push(new D.TableCell({width:{size:W[j],type:D.WidthType.DXA},margins:{left:70,right:70,top:40,bottom:40},verticalAlign:td.classList.contains("mid")?D.VerticalAlign.CENTER:undefined,
-      shading:ri===0?{type:D.ShadingType.CLEAR,color:"auto",fill:"D9E2F3"}:(td.dataset.fill?{type:D.ShadingType.CLEAR,color:"auto",fill:td.dataset.fill}:undefined),children:cellKids(await many(td,W[j]-140))}))}
+      shading:ri===0||td.dataset.fill?wShade(getComputedStyle(td).backgroundColor):wShade(getComputedStyle(td).backgroundColor),children:cellKids(await many(td,W[j]-140))}))}
       rows.push(new D.TableRow({tableHeader:ri===0,cantSplit:true,children:cells}))}
     return [new D.Table({width:{size:tw,type:D.WidthType.DXA},columnWidths:W,layout:D.TableLayoutType.FIXED,borders:{top:B,bottom:B,left:B,right:B,insideHorizontal:B,insideVertical:B},rows}),tiny()];
   }
   const groups=[];pagesEls.forEach((pg,i)=>{const s=L.P[i].sec;if(!groups.length||groups[groups.length-1].sec!==s)groups.push({sec:s,pages:[]});groups[groups.length-1].pages.push(pg)});
   const hf=(t,c)=>new D.TextRun({text:t,size:14,color:c||"595959",font:"JetBrains Mono"});
   const m=doc.meta;const ph=HIDE;HIDE=EXP.hide;const HDR=headerText(),LE=lastEditText(),OWN=has(m.owner)?"Owned by "+m.owner:(HIDE?"":"Owned by [Owner]");HIDE=ph;
+  // Aesthetics: the page background sits behind the text from the header of every section
+  const bgb=await aesBgBlob(),bgd=bgb&&new Uint8Array(await bgb.arrayBuffer()),HRC=doc.style?aesNorm(doc.style).hr.color.replace("#",""):"BFBFBF";
+  const BGI=bgd&&(()=>new D.ImageRun({data:bgd,transformation:{width:1123,height:794},floating:{horizontalPosition:{relative:D.HorizontalPositionRelativeFrom.PAGE,offset:0},verticalPosition:{relative:D.VerticalPositionRelativeFrom.PAGE,offset:0},behindDocument:true,zIndex:0}}));
   const sections=[];let done=0;
   for(const g of groups){const children=[];
     for(const [k,pg] of g.pages.entries()){await xStep(`Page ${done+1} of ${pagesEls.length}`,done,pagesEls.length);done++;
       children.push(new D.Paragraph({pageBreakBefore:k>0,spacing:{before:0,after:0,line:40,lineRule:D.LineRuleType.EXACT},children:[new D.Bookmark({id:"mddpg"+done,children:[new D.TextRun({text:"",size:2})]})]}));
       children.push(...await many($(".body",pg),CW))}
     sections.push({properties:{page:{size:{width:11906,height:16838,orientation:D.PageOrientation.LANDSCAPE},margin:{top:850,right:720,bottom:850,left:720,header:340,footer:255}}},
-      headers:{default:new D.Header({children:[new D.Paragraph({tabStops:[{type:D.TabStopType.RIGHT,position:CW}],border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:"BFBFBF",space:1}},children:[hf(HDR),hf("\t"+g.sec)]})]})},
+      headers:{default:new D.Header({children:[new D.Paragraph({tabStops:[{type:D.TabStopType.RIGHT,position:CW}],border:{bottom:{style:D.BorderStyle.SINGLE,size:4,color:HRC,space:1}},children:[...(BGI?[BGI()]:[]),hf(HDR),hf("\t"+g.sec)]})]})},
       footers:{default:new D.Footer({children:[
         new D.Paragraph({tabStops:[{type:D.TabStopType.RIGHT,position:CW}],children:[hf("Level Layout and Mission Design Document\t"),new D.TextRun({children:[D.PageNumber.CURRENT," / ",D.PageNumber.TOTAL_PAGES],size:14,color:"595959",font:"JetBrains Mono"})]}),
         new D.Paragraph({tabStops:[{type:D.TabStopType.RIGHT,position:CW}],children:[hf(OWN+"\t"+LE)]})]})},
       children});
   }
   const P=(id,name,size,color,bold,ol)=>({id,name,basedOn:"Normal",next:"Normal",quickFormat:true,run:{font:"JetBrains Mono",size,color,bold},paragraph:{spacing:{before:0,after:80},outlineLevel:ol}});
-  const wd=new D.Document({creator:m.owner||"MDD Editor",title:`${m.game||"[Game Name]"} - ${m.level||"[Level Name]"} MDD`,description:"Level Layout and Mission Design Document",
+  const pageC=(doc.style?aesNorm(doc.style).bg.color:PAPER_C).replace("#","");
+  const wd=new D.Document({...(pageC.toUpperCase()==="FFFFFF"?{}:{background:{color:pageC}}),creator:m.owner||"MDD Editor",title:`${m.game||"[Game Name]"} - ${m.level||"[Level Name]"} MDD`,description:"Level Layout and Mission Design Document",
     styles:{default:{document:{run:{font:"JetBrains Mono",size:17},paragraph:{spacing:{after:40}}}},
       paragraphStyles:[P("Title","Title",48,"2F5496",false,undefined),P("Heading1","Heading 1",30,"2F5496",false,0),P("Heading2","Heading 2",23,"2E74B5",false,1),P("Heading3","Heading 3",19,"1F3864",true,2)]},
     sections});
@@ -2231,6 +2595,7 @@ async function exportDocx(){
   if(window.JSZip){const z=await JSZip.loadAsync(blob);let x=await z.file("word/document.xml").async("string");let k=100,cur=0;  // give every bookmark a unique id so contents links work in Word
     x=x.replace(/<w:bookmark(Start|End)([^>]*?)w:id="\d+"/g,(m,t,mid)=>{if(t==="Start")cur=++k;return `<w:bookmark${t}${mid}w:id="${cur}"`});z.file("word/document.xml",x);
     const st=await z.file("word/settings.xml").async("string");z.file("word/settings.xml",st.replace(/(<w:evenAndOddHeaders|<w:compat>|<\/w:settings>)/,"<w:autoHyphenation/>$1"));
+    if(doc.style){await xStep("Embedding fonts…",1,1);await embedDocxFonts(z,aesUsedFonts(aesNorm(doc.style)))}
     blob=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",compression:"DEFLATE"})}if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".docx",blob);
   }catch(err){xEnd();if(err===XABORT){toast("Export cancelled");return}console.error(err);toast("Word export failed: "+err.message)}
 }
@@ -2238,7 +2603,7 @@ async function exportDocx(){
 /* ---- PowerPoint ---- */
 /** PptxGenJS writes paragraph properties before every run of a paragraph (and after each line break); OOXML allows them only as the
    paragraph's first child, and PowerPoint may "repair" such slides. Only the leading one is kept. */
-async function tidyPptx(blob){if(!window.JSZip)return blob;const z=await JSZip.loadAsync(blob);
+async function tidyPptx(blob,S){if(!window.JSZip)return blob;const z=await JSZip.loadAsync(blob);if(S)await embedPptxFonts(z,S);
   for(const n of Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n))){const x=await z.file(n).async("string");
     z.file(n,x.replace(/<a:p>([\s\S]*?)<\/a:p>/g,(m,inner)=>"<a:p>"+inner.replace(/<a:pPr\b[^>]*\/>|<a:pPr\b[^>]*>[\s\S]*?<\/a:pPr>/g,(pp,off)=>off===0?pp:"")+"</a:p>"))}
   return z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.presentationml.presentation",compression:"DEFLATE"})}
@@ -2247,30 +2612,40 @@ async function exportPptx(){
   if(!xStart("PowerPoint export"))return;try{await xStep("Building pages…");
   const pagesEls=await buildStage(true);const pptx=new PptxGenJS();pptx.defineLayout({name:"A4L",width:11.693,height:8.268});pptx.layout="A4L";
   pptx.title=`${doc.meta.game||"[Game Name]"} - ${doc.meta.level||"[Level Name]"} MDD`;
-  const IN=px=>px/96;
-  for(const [i,pg] of pagesEls.entries()){await xStep(`Slide ${i+1} of ${pagesEls.length}`,i,pagesEls.length);const sl=pptx.addSlide();sl.background={color:"FFFFFF"};
-    for(const td of $$("[data-d=td]",pg)){const r=rel(td,pg);sl.addShape(pptx.ShapeType.rect,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:IN(r.h),fill:{color:td.classList.contains("th")?"D9E2F3":(td.dataset.fill||"FFFFFF")},line:{color:"BFBFBF",width:.5}})}
+  const IN=px=>px/96;const bgb=await aesBgBlob(),bgu=bgb&&await blobToURL(bgb);
+  const DASH={dashed:"dash",dotted:"sysDot"},clear=c=>/rgba\(.*,\s*0\)|transparent/.test(c);
+  // a cell keeps its drawn ground: see-through stays see-through on styled pages (white on standard ones), translucent keeps its transparency
+  const pFill=(c,td)=>{const m=c.match(/[\d.]+/g),a=m&&m.length>3?+m[3]:1;if(clear(c)||!m)return aesMode()?{type:"none"}:{color:td.dataset.fill||"FFFFFF"};return {color:rgbHex(c),transparency:Math.round((1-a)*100)}};
+  for(const [i,pg] of pagesEls.entries()){await xStep(`Slide ${i+1} of ${pagesEls.length}`,i,pagesEls.length);const sl=pptx.addSlide();sl.background=bgu?{data:bgu}:{color:(doc.style?aesNorm(doc.style).bg.color:PAPER_C).replace("#","")};
+    for(const td of $$("[data-d=td]",pg)){const r=rel(td,pg);sl.addShape(pptx.ShapeType.rect,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:IN(r.h),fill:pFill(getComputedStyle(td).backgroundColor,td),line:{color:"BFBFBF",width:.5}})}
     for(const el of topX(pg)){const r=rel(el,pg),x=el.dataset.x;
-      if(x==="r"){sl.addShape(pptx.ShapeType.line,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:0,line:{color:"BFBFBF",width:.75}});continue}
+      if(x==="r"){const c=getComputedStyle(el);sl.addShape(pptx.ShapeType.line,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:0,line:{color:rgbHex(c.borderTopColor),width:Math.max(.25,parseFloat(c.borderTopWidth)*.75),dashType:DASH[c.borderTopStyle]}});continue}
       if(x==="v"){sl.addShape(pptx.ShapeType.line,{x:IN(r.x),y:IN(r.y),w:0,h:IN(r.h),line:{color:"BFBFBF",width:.5}});continue}
       if(x==="i"||x==="g"){const im=await imgFor(el);
-        if(im)sl.addImage({data:await blobToURL(im.blob),x:IN(r.x+im.place.x),y:IN(r.y+im.place.y),w:IN(im.place.w),h:IN(im.place.h)});
+        if(im){sl.addImage({data:await blobToURL(im.blob),x:IN(r.x+im.place.x),y:IN(r.y+im.place.y),w:IN(im.place.w),h:IN(im.place.h)});
+          if(el.classList.contains("has"))sl.addShape(pptx.ShapeType.rect,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:IN(r.h),fill:{type:"none"},line:{color:"E5E7EB",width:.75}})}
         else sl.addText(`[${el.dataset.label||"Image"}]`,{shape:pptx.ShapeType.rect,x:IN(r.x),y:IN(r.y),w:IN(r.w),h:IN(r.h),fill:{color:"F2F2F2"},line:{color:"C9C9C9",width:.5},fontFace:"JetBrains Mono",fontSize:6.5,color:"8C8C8C",align:"center",valign:"middle",margin:2});
         continue}
-      const cs=getComputedStyle(el);const fs=parseFloat(cs.fontSize)*.75;const base=rgbHex(cs.color);const s=el.dataset.s;
-      if(s==="toc"){const tt=$(".tt",el),pe=$(".pg",el),a=rel(tt,pg),b=rel(pe,pg);const o={fontFace:"JetBrains Mono",fontSize:fs,color:base,bold:el.classList.contains("l1"),margin:0,valign:"top"};
+      const cs=getComputedStyle(el);const fs=parseFloat(cs.fontSize)*.75;const base=rgbHex(cs.color);const s=el.dataset.s;const fam=famOf(cs),bw=+cs.fontWeight>=600,it=cs.fontStyle==="italic",up=cs.textTransform==="uppercase";
+      // heading decorations from Aesthetics: band fill, left bar, underline bar
+      if(s!=="lead"){if(!clear(cs.backgroundColor))sl.addShape(pptx.ShapeType.rect,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:IN(r.h),fill:{color:rgbHex(cs.backgroundColor)},line:{type:"none"}});
+        const bl=parseFloat(cs.borderLeftWidth),bb=parseFloat(cs.borderBottomWidth);
+        if(bl>0)sl.addShape(pptx.ShapeType.rect,{x:IN(r.x),y:IN(r.y),w:IN(bl),h:IN(r.h),fill:{color:rgbHex(cs.borderLeftColor)},line:{type:"none"}});
+        if(bb>0)sl.addShape(pptx.ShapeType.line,{x:IN(r.x),y:IN(r.y+r.h-bb/2),w:IN(r.w),h:0,line:{color:rgbHex(cs.borderBottomColor),width:bb*.75}})}
+      if(s==="toc"){const tt=$(".tt",el),pe=$(".pg",el),a=rel(tt,pg),b=rel(pe,pg);const o={fontFace:fam,fontSize:fs,color:base,bold:el.classList.contains("l1"),margin:0,valign:"top"};
         sl.addText(tt.textContent,{...o,x:IN(a.x),y:IN(a.y),w:IN(a.w+6),h:IN(a.h)});sl.addText(pe.textContent,{...o,x:IN(b.x-20),y:IN(b.y),w:IN(b.w+20),h:IN(b.h),align:"right"});continue}
       // the slide keeps the browser's lines: each wrap becomes a line break, the box does not re-wrap, and the line pitch is the page's
       const ps=richParas(el,lineBreaks(el));const arr=[];
       ps.forEach((p,k)=>{const pre=(p.lv>1?"   ":"")+listMark(p);const lt=p.runs.map(r=>!r.br).lastIndexOf(true);if(lt<0){arr.push({text:" ",options:{breakLine:k<ps.length-1}});return}
         let started=false,soft=false;
         p.runs.forEach((ru,j)=>{if(ru.br){if(started)soft=true;return}
-          arr.push({text:(started?"":pre)+ru.t,options:{bold:!!ru.b||s==="h3"||s==="h4",italic:!!ru.i,underline:ru.u?{style:"sng"}:undefined,color:ru.c||base,softBreakBefore:soft||undefined,breakLine:j===lt&&k<ps.length-1}});started=true;soft=false})});
+          arr.push({text:(started?"":pre)+(up?ru.t.toUpperCase():ru.t),options:{bold:!!ru.b||bw,italic:!!ru.i||it,underline:ru.u?{style:"sng"}:undefined,color:ru.c||base,softBreakBefore:soft||undefined,breakLine:j===lt&&k<ps.length-1}});started=true;soft=false})});
       if(!arr.length)continue;const lh=parseFloat(cs.lineHeight);
       const right=cs.textAlign==="right"||cs.textAlign==="end";const padW=s==="lead"?0:Math.max(6,r.w*.06);  // the grey lead band keeps its exact box
-      sl.addText(arr,{x:IN(right?r.x-padW:r.x),y:IN(r.y),w:IN(r.w+padW),h:IN(Math.max(r.h,fs*1.5)),fontFace:"JetBrains Mono",fontSize:fs,color:base,align:right?"right":cs.textAlign==="center"?"center":cs.textAlign==="justify"?"justify":"left",valign:s==="lead"?"middle":"top",margin:s==="lead"?[0,4.5,0,4.5]:0,fill:s==="lead"?{color:"EDEDED"}:undefined,fit:"none",wrap:false,lineSpacing:isNaN(lh)?fs*1.2:lh*.75,paraSpaceAfter:0});
+      const pl=s==="lead"?0:parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth),pt=s==="lead"?0:parseFloat(cs.paddingTop);
+      sl.addText(arr,{x:IN((right?r.x-padW:r.x)+pl),y:IN(r.y+pt),w:IN(r.w+padW-pl),h:IN(Math.max(r.h,fs*1.5)),fontFace:fam,fontSize:fs,color:base,align:right?"right":cs.textAlign==="center"?"center":cs.textAlign==="justify"?"justify":"left",valign:s==="lead"?"middle":"top",margin:s==="lead"?[0,4.5,0,4.5]:0,fill:s==="lead"&&!clear(cs.backgroundColor)?{color:rgbHex(cs.backgroundColor)}:undefined,fit:"none",wrap:false,lineSpacing:isNaN(lh)?fs*1.2:lh*.75,paraSpaceAfter:0,charSpacing:parseFloat(cs.letterSpacing)?parseFloat(cs.letterSpacing)*.75:undefined});
     }}
-  await xStep("Packing .pptx…",1,1);const blob=await tidyPptx(await pptx.write({outputType:"blob"}));if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".pptx",blob);
+  await xStep("Packing .pptx…",1,1);const blob=await tidyPptx(await pptx.write({outputType:"blob"}),doc.style&&aesNorm(doc.style));if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".pptx",blob);
   }catch(err){xEnd();if(err===XABORT){toast("Export cancelled");return}console.error(err);toast("PowerPoint export failed: "+err.message)}
 }
 
@@ -2299,11 +2674,13 @@ async function exportPdf(){
   pdf.setProperties({title:`${doc.meta.game||"[Game Name]"} - ${doc.meta.level||"[Level Name]"} MDD`,author:doc.meta.owner||""});
   const MM=25.4/96;const links=[];
   for(const [i,pg] of pagesEls.entries()){await xStep(`Page ${i+1} of ${pagesEls.length}`,i,pagesEls.length);
-    const pics=$$(".slot[data-img],.slot[data-src],svg[data-x=g]",pg);const placed=[];for(const el of pics){const im=await imgFor(el);if(im)placed.push({r:rel(el,pg),im,id:el.dataset.img})}
+    const pics=$$(".slot[data-img],.slot[data-src],svg[data-x=g]",pg);const placed=[];for(const el of pics){const im=await imgFor(el);if(im)placed.push({r:rel(el,pg),im,id:el.dataset.img,frame:el.classList.contains("has")})}
     if(i===0)$$(".tl[data-p]",pg).forEach(el=>{const r=rel(el,pg);links.push({r,p:+el.dataset.p})});
     bakeToks(pg);bakeHyphens(pg);st.classList.add("pdfcap");const cv=await html2canvas(pg,{scale:4,backgroundColor:"#ffffff",useCORS:true,logging:false});st.classList.remove("pdfcap");
     if(i>0)pdf.addPage("a4","landscape");pdf.addImage(cv.toDataURL("image/jpeg",.92),"JPEG",0,0,297,210);
     for(const {r,im,id} of placed){const fmt=im.type==="image/png"?"PNG":"JPEG";pdf.addImage(new Uint8Array(await im.blob.arrayBuffer()),fmt,(r.x+im.place.x)*MM,(r.y+im.place.y)*MM,im.place.w*MM,im.place.h*MM,undefined,fmt==="PNG"?"FAST":"NONE")}
+    // placed pictures keep their light grey frame on top of the full-resolution picture
+    pdf.setDrawColor(229,231,235);pdf.setLineWidth(MM);for(const {r,frame} of placed)if(frame)pdf.rect((r.x+.5)*MM,(r.y+.5)*MM,(r.w-1)*MM,(r.h-1)*MM,"S");
   }
   if(links.length){pdf.setPage(1);for(const {r,p} of links)if(p>=1&&p<=pagesEls.length)pdf.link(r.x*MM,r.y*MM,r.w*MM,r.h*MM,{pageNumber:p})}
   await xStep("Packing .pdf…",1,1);const blob=pdf.output("blob");if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".pdf",blob);
@@ -2313,7 +2690,7 @@ async function printVector(){await buildStage();document.body.classList.add("pri
 
 /* ---------------- export progress: bottom-right, cancellable; the project stays readable but cannot change meanwhile ---------------- */
 const XP={on:false,cancel:false},XABORT=new Error("Export cancelled");
-const XLOCK_IDS=["bSetup","bBattle","bOpen","bDown","bNew","bSave","bInit","bHide","bDocx","bPptx","bPdf","bPrint","hUndo","hRedo"];
+const XLOCK_IDS=["bAes","bSetup","bBattle","bOpen","bDown","bNew","bSave","bInit","bHide","bDocx","bPptx","bPdf","bPrint","hUndo","hRedo"];
 function lockPages(){for(const el of $$('#pages [contenteditable="true"]'))el.contentEditable="false";hideRtb()}
 function xStart(title){if(XP.on){toast("An export is already running");return false}
   const a=document.activeElement;if(a&&a.closest&&a.closest("#pages"))a.blur();histCheck();
@@ -2391,6 +2768,10 @@ function hDialog(op,a,b){const p=op.p,id=s=>typeof s==="string"&&s[0]==="#"?s.sl
   if(p[0]==="ctx"&&p[1]==="pals"&&p[3]==="cols"){const P=item(b.ctx.pals,p[2])||item(a.ctx.pals,p[2]);return {w:f("Color Palette",P&&P.name,"Colours"),o:op.o,v:op.v}}
   if(p[0]==="images"&&p[2]==="edit"){const r=(b.images||{})[p[1]]||(a.images||{})[p[1]];return {w:f("Edit image",r&&r.name,p[3]&&(HEDIT[p[3]]||p[3])),o:op.o,v:op.v}}
   if(p[0]==="flow"&&p[1]==="charts"&&p[3]&&!["name","mode","img"].includes(p[3])){const c=item(b.flow.charts,p[2])||item(a.flow.charts,p[2]);return {w:f("Flow chart editor",c&&c.name,p[3]==="nodes"?"Nodes":p[3]==="edges"?"Links":p[3]),o:"",v:""}}
+  if(p[0]==="style"){if(p.length===1)return {w:"Aesthetics-Styling",o:op.o?"(custom)":"(standard)",v:op.v?"(custom)":"(standard)"};
+    const L=Object.fromEntries(AES_LV),F={img:"Picture",color:"Colour",fit:"Fit",op:"Opacity",font:"Font",b:"Bold",i:"Italic",caps:"Caps",ls:"Spacing",deco:"Decoration",dc:"Accent",w:"Weight",style:"Line",kind:"Kind",h:"Height",text:"Text",size:"Size",pos:"Place",rule:"Rule",rc:"Rule colour",rw:"Rule weight"};
+    const sec={bg:"Page background",head:"Fonts-Headings",headEA:"Fonts-Headings (CJK)",body:"Fonts-Normal text",bodyColor:"Fonts-Normal text colour",bodyEA:"Fonts-Body (CJK)",lv:"Heading levels",hr:"Dividers",th:"Tables-Table header",top:"Top decoration",bot:"Bottom decoration",fonts:"Font files"}[p[1]]||p[1],k=p[p[1]==="lv"?3:2],pic=v=>k==="img"?(v?"(picture)":""):v;
+    return {w:f("Aesthetics",sec,p[1]==="lv"&&L[p[2]],k&&(F[k]||k)),o:pic(op.o),v:pic(op.v)}}
   if(p.includes("cam")){return {w:"PO camera",o:op.o,v:op.v}}
   return null}
 function hDialogs(a,b,ops){const out=[],seen=new Set();for(const op of ops){const d=hDialog(op,a,b);if(!d)continue;
@@ -2575,7 +2956,7 @@ $("#bHist").onclick=()=>setHist($("#hist").hidden);
 setHist(lsGet("mdd.hist",innerWidth>1100));
 
 /* ---------------- toolbar ---------------- */
-$("#bSetup").onclick=setupDialog;$("#bHelp").onclick=helpDialog;$("#bBattle").onclick=battleEditor;$("#bInit").onclick=initDialog;$("#bSave").onclick=saveDialog;
+$("#bAes").onclick=aesDialog;$("#bSetup").onclick=setupDialog;$("#bHelp").onclick=helpDialog;$("#bBattle").onclick=battleEditor;$("#bInit").onclick=initDialog;$("#bSave").onclick=saveDialog;
 $("#bDocx").onclick=exportDocx;$("#bPptx").onclick=exportPptx;$("#bPdf").onclick=exportPdf;$("#bPrint").onclick=printVector;
 $("#bDown").onclick=downloadProject;
 $("#bOpen").onclick=()=>{$("#pickProj").value="";$("#pickProj").click()};
@@ -2593,6 +2974,6 @@ window.MDD={get doc(){return doc},set doc(d){doc=d;render()},render,exportDocx,e
 syncBtns();
 
 (async()=>{try{const pics=await IDB.allPics();for(const [k,b] of pics)BLOBS[k]=b;const s=await IDB.get("doc");if(s&&s!==true){const d=JSON.parse(s);if(d&&[1,2,3].includes(d.schema))doc=await migrate(d)}}catch(err){console.error(err)}
-  await prepAll();render();histReset();IDB.trashExpire()})();
+  await prepAll();render();histReset();IDB.trashExpire();if(doc.style)aesRegFonts(aesNorm(doc.style))})();
 </script>
 </body></html>
