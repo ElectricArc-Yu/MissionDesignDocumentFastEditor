@@ -857,27 +857,27 @@ const isASE=f=>/\.ase$/i.test(f.name||"");
 /** a whole swatch file sets the palette: its first seven colours (at least four; missing ones keep the current colours) */
 const aseCols=(L,cur)=>L.length>=4?L.slice(0,7):L.concat(cur.slice(L.length)).slice(0,Math.max(4,cur.length));
 const ADOBE_COLOR="https://color.adobe.com/create/image";
-function palSVG(P){const cols=P.cols,ed=isEdit(),W=300,M=17,top=54,sh=12,gp=3,H=top+4+4*sh+3*gp,n=cols.length||5,w=(W-M)/n;
+function palSVG(P){const cols=P.cols,ed=isEdit(),W=300,M=17,top=40,sh=8.5,gp=2.5,H=top+4+4*sh+3*gp,n=cols.length||5,w=(W-M)/n;
   // a pale grey panel with a mid-grey edge frames the palette, so white and pale colours still stand off the page
-  const pd=6,svg=SV("svg",{viewBox:`${-pd} ${-pd} ${W+2*pd} ${H+2*pd}`,class:"pal"+(ed?" ed":""),"data-x":"g","data-pal":P.id,xmlns:SVGNS,"font-family":"JetBrains Mono, Consolas, monospace"});
+  const pd=5,svg=SV("svg",{viewBox:`${-pd} ${-pd} ${W+2*pd} ${H+2*pd}`,class:"pal"+(ed?" ed":""),"data-x":"g","data-pal":P.id,xmlns:SVGNS,"font-family":"JetBrains Mono, Consolas, monospace"});
   svg.append(SV("rect",{x:-pd+.5,y:-pd+.5,width:W+2*pd-1,height:H+2*pd-1,rx:2,fill:"#EEF0F3",stroke:"#A6ADB8","stroke-width":1}));
   if(!cols.length){PAL_DEF.forEach((_,i)=>svg.append(SV("rect",{x:M+i*w,y:0,width:w+.5,height:H,fill:["#EFEFEF","#E4E4E4","#D9D9D9","#E4E4E4","#EFEFEF"][i]})));
     svg.append(SV("text",{x:M+(W-M)/2,y:H/2+4,"text-anchor":"middle","font-size":11,fill:"#8C8C8C"},"[Click to set 4-7 colours]"));return svg}
   const fs=Math.min(12,(w-6)/3.6);
   cols.forEach((c,i)=>{const x=M+i*w;svg.append(SV("rect",{x,y:0,width:w+.4,height:top,fill:"#"+c}),
-    SV("text",{x:x+w/2,y:top-8,"text-anchor":"middle","font-size":fs,"font-weight":600,fill:luma(c)>.45?"#262626":PAPER_C},c));
+    SV("text",{x:x+w/2,y:top-7,"text-anchor":"middle","font-size":fs,"font-weight":600,fill:luma(c)>.45?"#262626":PAPER_C},c));
     for(let k=0;k<4;k++)svg.append(SV("rect",{x,y:top+4+k*(sh+gp),width:w+.4,height:sh,fill:"#"+cvdHex(c,k)}))});
   svg.append(SV("rect",{x:M+.25,y:.25,width:W-M-.5,height:top-.5,fill:"none",stroke:"#8C8C8C","stroke-width":.6}));
   for(let k=0;k<4;k++){const y=top+4+k*(sh+gp)+sh/2;svg.append(SV("rect",{x:M+.25,y:y-sh/2+.25,width:W-M-.5,height:sh-.5,fill:"none",stroke:"#8C8C8C","stroke-width":.6}),
-    SV("circle",{cx:M/2-1,cy:y,r:5.2,fill:"none",stroke:"#7F7F7F","stroke-width":.8}),SV("text",{x:M/2-1,y:y+2.7,"text-anchor":"middle","font-size":7.5,fill:"#595959"},String(k+1)))}
+    SV("circle",{cx:M/2-1,cy:y,r:4.3,fill:"none",stroke:"#7F7F7F","stroke-width":.7}),SV("text",{x:M/2-1,y:y+2.3,"text-anchor":"middle","font-size":6.3,fill:"#595959"},String(k+1)))}
   return svg}
 const PAL_NOTE="① Protanopia (no red cones)   ② Deuteranopia (no green cones)   ③ Tritanopia (no blue cones)   ④ Achromatopsia (no colour vision)";
 /** Color Palette half: three palettes to a line, the footnote under them */
 function palHalf(x){const N=doc.ctx.pals.length;
   const blocks=x.items.map(P=>{const b="ctx.pals."+P.id;const nm=F(b+".name","[Palette Name]",{s:"h4",inline:isEdit()});
     const head=isEdit()?h("div",{"data-x":"t","data-s":"h4"},nm,ICTL(["pal-edit","Edit colours",P.id],["pal-add","+ Add palette",P.id],["pal-rm",N>1?"Remove":"Remove Color Palette",P.id])):nm;
-    return COL(head,palSVG(P))});
-  const rows=chunk(blocks,3).map(r=>{const g=GRID(3,...r);return g});
+    const c=COL(head,palSVG(P));c.style.gap="1mm";return c});
+  const rows=chunk(blocks,3).map(r=>{const g=GRID(3,...r);g.style.rowGap="0";return g});
   // the footnote for the circled rows sits under the heading; the circled numbers get a symbol font so they keep their size
   const note=x.items.some(P=>P.cols.length)||!HIDE?T("cap",PAL_NOTE.split(/([①②③④])/).map(t=>/[①②③④]/.test(t)?h("span",{class:"cnum"},t):t)):null;
   const link=isEdit()?h("a",{class:"ictl xlink",href:ADOBE_COLOR,target:"_blank",rel:"noopener",title:"Build a palette from an image in Adobe Color, then download it as .ase and drop it on a palette"},"Adobe Color ↗"):null;
