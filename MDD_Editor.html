@@ -114,6 +114,8 @@ span.f{display:inline;min-height:0}
 .pe-tools input{width:86px;min-width:0;font:12px "JetBrains Mono",Consolas,monospace;text-transform:uppercase;padding:4px 5px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--fg)}
 .pe-tools input.bad{border-color:#C00000}.pe-tools button{border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:4px;padding:3px 7px;cursor:pointer}
 .pe-tools button:disabled{opacity:.3;cursor:default}
+a.xlink{font:inherit;font-size:7pt;font-weight:400;border:.5pt solid #9AA7BD;background:#F3F6FA;color:#2F3B52;border-radius:2px;padding:.2mm 1.4mm;margin-left:3mm;text-decoration:none;vertical-align:middle}
+a.xlink:hover{border-color:var(--h1);color:var(--h1)}
 .ictl{display:inline-flex;gap:1mm;margin-left:3mm;vertical-align:middle}
 .ictl button{font:inherit;font-size:7pt;border:.5pt solid #9AA7BD;background:#F3F6FA;color:#2F3B52;border-radius:2px;padding:.2mm 1.4mm;cursor:pointer}
 .ictl button:hover{border-color:var(--h1);color:var(--h1)}
@@ -168,6 +170,54 @@ span.f{display:inline;min-height:0}
 .radios{display:flex;gap:14px;flex-wrap:wrap}
 .radios label{display:flex;gap:5px;align-items:center;cursor:pointer}
 .big{font-size:15px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+#xprog{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:55;width:min(300px,calc(100vw - 32px));box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+#xprog[hidden]{display:none}
+.xp-t{font-weight:700;color:var(--accent)}
+.xp-bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden}.xp-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.xp-bar.ind i{width:30%;animation:xpind 1.1s linear infinite}@keyframes xpind{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+.xp-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+body.xlock #pages .ictl,body.xlock #pages .ctl,body.xlock #pages select,body.xlock #pages .addbar{pointer-events:none;opacity:.4}
+body.xlock #pages .slot,body.xlock #pages svg.pal,body.xlock #pages svg.fc{pointer-events:none}
+#hist{width:300px;flex:none;overflow:auto;background:var(--panel);border-left:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;box-sizing:border-box}
+#hist[hidden]{display:none}
+#hist h4{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#hist .hbar{display:flex;gap:4px;align-items:center}
+#histList{position:relative}
+.hgraph{position:absolute;left:0;top:0;overflow:visible}
+.hrows{display:flex;flex-direction:column}
+.hrows .hs{height:34px;box-sizing:border-box;border-left:0;justify-content:center;border-radius:4px;min-width:0}
+.hs.sel{outline:2px solid var(--accent);outline-offset:-2px}
+.hleg{display:grid;grid-template-columns:1fr 1fr;gap:3px 8px;font-size:10.5px;color:var(--muted);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.hleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.hth{margin:2px 0 4px}.hth img{display:block;max-width:100%;max-height:96px;border:1px solid var(--line);border-radius:3px;background:#fff}
+.hdlg{display:flex;flex-direction:column;gap:3px;color:var(--fg)}.hdlg>div>div{color:var(--muted);padding-left:8px;word-break:break-word}
+#hFold{align-self:flex-start;font-size:11px;padding:3px 8px}#hFold[hidden]{display:none}
+#histSel{border:1px solid var(--line);border-radius:6px;padding:8px;background:var(--panel2);display:flex;flex-direction:column;gap:6px;font-size:11px;position:sticky;bottom:0}
+#histSel[hidden]{display:none}
+#histSel ul{margin:0;padding-left:16px;color:var(--muted)}
+#histSel .hbar{flex-wrap:wrap}
+.hm-f{background:#FFFBE6;outline:1.5px solid #E0B400;outline-offset:1px}
+.hm-ins{color:#1E7B34;text-decoration:none;background:#E6F4EA}
+.hm-del{color:#C00000;text-decoration:line-through}
+.hm-img.hm-C,.hm-img.hm-U{box-shadow:inset 0 0 0 999px rgba(52,168,83,.28),0 0 0 2px #34A853}
+.hm-img.hm-D{box-shadow:inset 0 0 0 999px rgba(192,0,0,.18),0 0 0 2px #C00000}
+.hm-blk.hm-C{background:rgba(52,168,83,.12);outline:2px solid #34A853;outline-offset:2px}
+.hm-blk.hm-D{background:rgba(192,0,0,.07);outline:2px dashed #C00000;outline-offset:2px}
+.hm-blk.hm-D .f,.hm-blk.hm-D [data-s]{text-decoration:line-through;text-decoration-color:#C00000}
+.hs{padding:4px 6px 4px 8px;border-radius:4px;cursor:pointer;font-size:11px;display:flex;flex-direction:column;gap:1px;border-left:2px solid var(--line);background:none;border-top:0;border-right:0;border-bottom:0;text-align:left;color:var(--fg)}
+.hs:hover{background:var(--accent-soft)}
+.hs.cur{border-left-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.hs.undone{color:var(--muted);font-style:italic;opacity:.7}
+.hs small,.hb small{color:var(--muted);font-weight:400;font-style:normal}
+.hs span,.hb li{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb{border:1px dashed var(--line);border-radius:6px;padding:6px;margin:3px 0 3px 12px;color:var(--muted);background:var(--panel2);font-size:11px;display:flex;flex-direction:column;gap:4px}
+.hb .hh{display:flex;justify-content:space-between;align-items:center;gap:4px;font-weight:700}
+.hb .hh .btn{padding:2px 6px;font-size:10.5px}
+.hb ol{margin:0;padding-left:18px;opacity:.8;display:flex;flex-direction:column;gap:1px}
+.hconf{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:6px 10px;align-items:start;font-size:12px}
+.hconf>b{font-size:11px;color:var(--muted)}
+.hconf label{display:flex;gap:5px;align-items:flex-start;border:1px solid var(--line);border-radius:4px;padding:5px;cursor:pointer;word-break:break-word}
+@media (max-width:1100px){#hist{position:fixed;right:0;bottom:0;height:60%;z-index:20;box-shadow:0 -6px 20px rgba(0,0,0,.2);border-top:1px solid var(--line)}}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:5px;opacity:0;transition:opacity .2s;z-index:80;pointer-events:none;max-width:90vw}
 #toast.on{opacity:1}
 #stage{position:fixed;left:0;top:0;z-index:-1;pointer-events:none;width:297mm}
@@ -261,6 +311,7 @@ span.f{display:inline;min-height:0}
       <button class="btn" id="bZi" aria-label="Zoom in">+</button>
       <button class="btn" id="bPrev" aria-pressed="false">Preview export</button>
       <button class="btn" id="sideToggle">Outline</button>
+      <button class="btn" id="bHist" aria-pressed="true" title="Undo history (Ctrl+Z / Ctrl+Y)">History</button>
       <button class="btn" id="bHelp">Help</button>
     </div>
   </header>
@@ -271,6 +322,22 @@ span.f{display:inline;min-height:0}
       <p class="hint">Click any grey [placeholder] to type. Click an image box to upload, or drop / paste an image onto it; use Edit on a placed image to rotate, flip, crop or adjust it. Originals are kept at full resolution. Headers and footers are only added to exported pages; Preview export shows exactly what will be exported.</p>
     </aside>
     <main id="view"><div id="pages" class="edit"></div></main>
+    <aside id="hist" aria-label="Undo history">
+      <div class="hbar"><h4 style="flex:1">History</h4><button class="btn" id="hUndo" title="Undo (Ctrl+Z)">Undo</button><button class="btn" id="hRedo" title="Redo (Ctrl+Y or Ctrl+Shift+Z)">Redo</button></div>
+      <div class="hleg" aria-label="Legend">
+        <span><svg width="20" height="10"><line x1="1" y1="5" x2="19" y2="5" stroke="#2F5496" stroke-width="2.5"/></svg>Main line</span>
+        <span><svg width="20" height="10"><line x1="1" y1="5" x2="19" y2="5" stroke="#C2185B" stroke-width="2.5"/></svg>Undone branch</span>
+        <span><svg width="20" height="10"><line x1="1" y1="5" x2="19" y2="5" stroke="#9AA7BD" stroke-width="2.5" stroke-dasharray="4 3"/></svg>Can redo</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="var(--panel)" stroke="#2F5496" stroke-width="1.5"/><text x="8" y="11" text-anchor="middle" font-size="8.5" font-weight="700" fill="#2F5496">U</text></svg>Partial redo</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#2F5496" stroke="#2F5496" stroke-width="1.5"/><text x="8" y="11" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">C</text></svg>Created</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#2F5496" stroke="#2F5496" stroke-width="1.5"/><text x="8" y="11" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">U</text></svg>Updated</span>
+        <span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#2F5496" stroke="#2F5496" stroke-width="1.5"/><text x="8" y="11" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fff">D</text></svg>Removed</span>
+        <span><svg width="20" height="10"><line x1="1" y1="5" x2="19" y2="5" stroke="#9AA7BD" stroke-width="2.5" stroke-dasharray="3 3"/></svg>Folded branches</span>
+      </div>
+      <button class="btn" id="hFold" hidden aria-pressed="false">Fold branches</button>
+      <div id="histList"></div>
+      <div id="histSel" hidden></div>
+    </aside>
   </div>
 </div>
 <div id="stage" class="exporting"></div>
@@ -287,6 +354,7 @@ span.f{display:inline;min-height:0}
 </div>
 <div id="ovl"></div>
 <div id="toast" role="status"></div>
+<div id="xprog" role="status" aria-live="polite" hidden><div class="xp-t"></div><div class="xp-bar"><i></i></div><div class="xp-row"><span class="xp-s"></span><button class="btn" id="xpCancel">Cancel</button></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 <input type="file" id="pickProj" accept=".zip,.json,application/zip,application/json" hidden>
 
@@ -357,16 +425,26 @@ function verLabel(){return verStr(doc.state)||(doc.meta.created?`Draft (created 
 
 /* ---------------- storage: IndexedDB (doc json + original pictures) ---------------- */
 const IDB={db:null,
-  async open(){if(this.db)return this.db;return this.db=await new Promise((res,rej)=>{const r=indexedDB.open("mdd-editor",2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv");if(!d.objectStoreNames.contains("pics"))d.createObjectStore("pics")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  // another tab of an older or newer build may hold the database: give way on a version change, never wait forever on a blocked open,
+  // and open a database that is already at a later version as it is
+  async open(){if(this.db)return this.db;const go=v=>new Promise((res,rej)=>{const r=v?indexedDB.open("mdd-editor",v):indexedDB.open("mdd-editor");
+      r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains("kv"))d.createObjectStore("kv");if(!d.objectStoreNames.contains("pics"))d.createObjectStore("pics")};
+      r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();IDB.db=null};res(d)};r.onerror=()=>rej(r.error);r.onblocked=()=>setTimeout(()=>rej(new Error("database blocked by another tab")),3000)});
+    try{return this.db=await go(2)}catch(e){if(e&&e.name==="VersionError")return this.db=await go();throw e}},
   async tx(store,mode,fn){try{const db=await this.open();return await new Promise((res,rej)=>{const t=db.transaction(store,mode);const os=t.objectStore(store);let out;const q=fn(os);if(q)q.onsuccess=()=>{out=q.result};t.oncomplete=()=>res(out===undefined?true:out);t.onerror=()=>rej(t.error)})}catch(e){return null}},
   get(k){return this.tx("kv","readonly",os=>os.get(k))},
   set(k,v){return this.tx("kv","readwrite",os=>os.put(v,k))},
   putPic(k,b){return this.tx("pics","readwrite",os=>os.put(b,k))},
   delPic(k){return this.tx("pics","readwrite",os=>os.delete(k))},
   clearPics(){return this.tx("pics","readwrite",os=>os.clear())},
+  // removed pictures wait in the kv store under "trash:<file>" (with the time they left) so undo can bring them back; a week later they go
+  trashPut(k,b){return this.tx("kv","readwrite",os=>os.put({b,t:Date.now()},"trash:"+k))},
+  trashDel(k){return this.tx("kv","readwrite",os=>os.delete("trash:"+k))},
+  async trashExpire(days=7){try{const db=await this.open(),lim=Date.now()-days*864e5;await new Promise((res,rej)=>{const t=db.transaction("kv","readwrite"),c=t.objectStore("kv").openCursor(IDBKeyRange.bound("trash:","trash:\uffff"));
+    c.onsuccess=()=>{const cur=c.result;if(cur){if(!cur.value||cur.value.t<lim)cur.delete();cur.continue()}};t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}},
   async allPics(){try{const db=await this.open();return await new Promise((res,rej)=>{const out=[];const c=db.transaction("pics").objectStore("pics").openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out.push([cur.key,cur.value]);cur.continue()}else res(out)};c.onerror=()=>rej(c.error)})}catch(e){return []}}};
 let saveTimer=null;
-function autosave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>IDB.set("doc",JSON.stringify(doc)),700)}
+function autosave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>IDB.set("doc",JSON.stringify(doc)),700);if(!H.pz)histLater()}
 async function saveFile(name,blob){
   try{if(window.claude&&window.claude.use){const d=await window.claude.use("downloads");if(d){await d.save({filename:name,data:blob});toast("Saved "+name);return}}}
   catch(e){if(e&&e.code==="declined"){toast("Download cancelled");return}if(e&&e.code&&e.code!=="unavailable"&&e.code!=="not_granted"){toast("Could not save: "+(e.message||e.code));return}}
@@ -430,8 +508,16 @@ function referenced(){
   const scan=o=>{if(typeof o==="string"){const m=o.match(/^im_[a-z0-9]+/);if(m)ids.add(m[0]);if(o.startsWith("pic/thumbs/"))files.add(o)}else if(Array.isArray(o))o.forEach(scan);else if(o&&typeof o==="object")for(const[k,v]of Object.entries(o))if(k!=="images")scan(v)};
   scan(doc);for(const id of ids)if(doc.images[id])files.add(doc.images[id].file);return {ids,files};
 }
-function purgeImages(){const {ids,files}=referenced();for(const id of Object.keys(doc.images))if(!ids.has(id))delete doc.images[id];
-  for(const f of Object.keys(BLOBS))if(!files.has(f)){delete BLOBS[f];if(URLS[f]){URL.revokeObjectURL(URLS[f]);delete URLS[f]}IDB.delPic(f)}}
+/* a picture nobody references any more leaves the project store for the trash (memory and IndexedDB) at once; undo brings it back.
+   Records dropped from doc.images on save are kept aside for the same reason. */
+const TRASH={},GONE={};
+function sweepPics(){const {files}=referenced();
+  for(const f of Object.keys(BLOBS))if(!files.has(f)){TRASH[f]=BLOBS[f];IDB.trashPut(f,BLOBS[f]);IDB.delPic(f);delete BLOBS[f];if(URLS[f]){URL.revokeObjectURL(URLS[f]);delete URLS[f]}
+    for(const [id,r] of Object.entries(doc.images))if(r.file===f){delete PREV[id];delete FULL[id]}}}
+function unsweepPics(){const {ids}=referenced();let n=0;for(const id of ids)if(!doc.images[id]&&GONE[id])doc.images[id]=GONE[id];
+  for(const f of referenced().files)if(!BLOBS[f]&&TRASH[f]){BLOBS[f]=TRASH[f];delete TRASH[f];IDB.putPic(f,BLOBS[f]);IDB.trashDel(f);n++}return n}
+function purgeImages(){histCheck();const {ids}=referenced();for(const id of Object.keys(doc.images))if(!ids.has(id)){GONE[id]=doc.images[id];delete doc.images[id]}
+  sweepPics();histRebase()}
 
 /* ---------------- rich text ---------------- */
 function sanitize(html){
@@ -451,13 +537,16 @@ function sanitize(html){
 }
 const plain=html=>{const d=document.createElement("div");d.innerHTML=String(html||"").replace(/<(div|li|br)[^>]*>/gi,"\n$&");return d.textContent.replace(/ /g," ").replace(/\n{2,}/g,"\n").trim()};
 /** DOM element -> [{runs:[{t,b,i,u,c}], list, n}] used by Word + PPT exporters */
-function richParas(root){
+function richParas(root,brk){
   const paras=[];let cur,lv=0;const nl=(list=null,n=0)=>{const p={runs:[],list,n,lv:Math.min(lv,2)};if(list&&cur&&!cur.runs.length&&!cur.list)Object.assign(cur,p);else{cur=p;paras.push(cur)}};nl();
   // lists nest two levels deep; a nested list may sit inside an <li> or directly in its parent list
   const lst=(c,g)=>{lv++;let n=0;for(const li of c.children){if(li.tagName==="UL"||li.tagName==="OL"){lst(li,g);continue}nl(c.tagName==="UL"?"ul":"ol",++n);walk(li,g)}if(!--lv)nl()};
   const BLK=new Set(["DIV","P","LI"]);
   const walk=(node,f)=>{for(const c of node.childNodes){
-    if(c.nodeType===3){const t=c.nodeValue.replace(/\u00AD/g,"").replace(/ /g," ").replace(/[\t\r\n]+/g," ");if(t)cur.runs.push({t,...f});continue}
+    if(c.nodeType===3){const cl=t=>t.replace(/\u00AD/g,"").replace(/\u00A0/g," ").replace(/[\t\r\n]+/g," "),v=c.nodeValue,cuts=brk&&brk.get(c);
+      if(!cuts){const t=cl(v);if(t)cur.runs.push({t,...f});continue}
+      // PowerPoint gets the browser's own line ends as breaks; a word split at a soft hyphen keeps its "-"
+      let last=0;for(const i of [...cuts,v.length]){const t=cl(v.slice(last,i).replace(/\u00AD$/,"-"));if(t)cur.runs.push({t,...f});if(i<v.length)cur.runs.push({t:"",br:true});last=i}continue}
     if(c.nodeType!==1||c.classList.contains("ctl")||c.classList.contains("ictl")||c.tagName==="SELECT"||c.tagName==="BUTTON")continue;
     const g={...f},T=c.tagName;
     if(T==="B"||T==="STRONG"||c.classList.contains("lbl"))g.b=true;
@@ -473,6 +562,16 @@ function richParas(root){
   while(paras.length>1&&!paras[paras.length-1].runs.length)paras.pop();
   return paras;
 }
+/** where the browser wrapped the text of el: Map(text node -> indices that start a new line) */
+function lineBreaks(el){const m=new Map(),rg=document.createRange(),tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let top=null;
+  const th=(parseFloat(getComputedStyle(el).lineHeight)||12)*.5;  // a new line starts at least half a line lower (mixed sizes on one line move a little)
+  for(let nd;(nd=tw.nextNode());){const v=nd.data;if(!v.length||nd.parentElement.closest(".ctl,.ictl,select,button"))continue;
+    rg.selectNodeContents(nd);const rs=[...rg.getClientRects()].filter(r=>r.width>0);if(!rs.length)continue;const cuts=[];
+    if(rs.length===1&&top!==null&&Math.abs(rs[0].top-top)<th)continue;
+    for(let i=0;i<v.length;i++){rg.setStart(nd,i);rg.setEnd(nd,i+1);const r=[...rg.getClientRects()].filter(x=>x.width>0).pop();if(!r)continue;
+      if(top===null)top=r.top;else if(r.top>top+th){cuts.push(i);top=r.top}}
+    if(cuts.length)m.set(nd,cuts)}
+  return m}
 /** list marker for exporters: level 1 "• " / "1. ", level 2 "◦ " / "a. " */
 const listMark=p=>!p.list?"":p.lv>1?(p.list==="ul"?"◦ ":String.fromCharCode(96+((p.n-1)%26+1))+". "):(p.list==="ul"?"• ":p.n+". ");
 
@@ -723,6 +822,25 @@ function cvdHex(x,k){const l=hexRGB(x).map(lin);
   return rgbHexU(PAL_M[k].map(r=>gam(r[0]*l[0]+r[1]*l[1]+r[2]*l[2])))}
 /** text list -> HEX colours. With a [...] array in the text only the array counts (the rest is ignored) */
 function parseHexList(t){const a=String(t||"").match(/\[[^\]]*\]/);const src=a?a[0]:String(t||"");return (src.match(/#?\b[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g)||[]).map(normHex).filter(Boolean)}
+/** Adobe Swatch Exchange (.ase) -> HEX colours in file order; RGB, CMYK, LAB and Gray swatches, groups flattened */
+function parseASE(buf){const v=new DataView(buf),tag=n=>String.fromCharCode(...new Uint8Array(buf,n,4));
+  if(v.byteLength<12||tag(0)!=="ASEF")throw new Error("not an .ase file");let o=12;const n=v.getUint32(8),out=[];
+  for(let i=0;i<n&&o+6<=v.byteLength;i++){const type=v.getUint16(o),len=v.getUint32(o+2),s=o+6;o=s+len;if(type!==1)continue;
+    let q=s+2+v.getUint16(s)*2;const model=tag(q).trim().toUpperCase();q+=4;const f=k=>v.getFloat32(q+4*k);let rgb=null;
+    if(model==="RGB")rgb=[f(0),f(1),f(2)].map(x=>x*255);
+    else if(model==="CMYK"){const k=f(3);rgb=[f(0),f(1),f(2)].map(x=>255*(1-x)*(1-k))}
+    else if(model==="GRAY")rgb=Array(3).fill(f(0)*255);
+    else if(model==="LAB")rgb=labRGB(f(0)*100,f(1),f(2));
+    if(rgb)out.push(rgbHexU(rgb))}
+  return out}
+/** CIE Lab (D50, as .ase stores it) -> sRGB 0-255 */
+function labRGB(L,a,b){const fy=(L+16)/116,g=t=>t**3>.008856?t**3:(t-16/116)/7.787,X=.96422*g(fy+a/500),Y=g(fy),Z=.82521*g(fy-b/200);
+  const x=.9555766*X-.0230393*Y+.0631636*Z,y=-.0282895*X+1.0099416*Y+.0210077*Z,z=.0122982*X-.020483*Y+1.3299098*Z;
+  return [3.2404542*x-1.5371385*y-.4985314*z,-.969266*x+1.8760108*y+.041556*z,.0556434*x-.2040259*y+1.0572252*z].map(gam)}
+const isASE=f=>/\.ase$/i.test(f.name||"");
+/** a whole swatch file sets the palette: its first seven colours (at least four; missing ones keep the current colours) */
+const aseCols=(L,cur)=>L.length>=4?L.slice(0,7):L.concat(cur.slice(L.length)).slice(0,Math.max(4,cur.length));
+const ADOBE_COLOR="https://color.adobe.com/create/image";
 function palSVG(P){const cols=P.cols,ed=isEdit(),W=300,M=17,top=54,sh=12,gp=3,H=top+4+4*sh+3*gp,n=cols.length||5,w=(W-M)/n;
   // a pale grey panel with a mid-grey edge frames the palette, so white and pale colours still stand off the page
   const pd=6,svg=SV("svg",{viewBox:`${-pd} ${-pd} ${W+2*pd} ${H+2*pd}`,class:"pal"+(ed?" ed":""),"data-x":"g","data-pal":P.id,xmlns:SVGNS,"font-family":"JetBrains Mono, Consolas, monospace"});
@@ -746,7 +864,8 @@ function palHalf(x){const N=doc.ctx.pals.length;
   const rows=chunk(blocks,3).map(r=>{const g=GRID(3,...r);return g});
   // the footnote for the circled rows sits under the heading; the circled numbers get a symbol font so they keep their size
   const note=x.items.some(P=>P.cols.length)||!HIDE?T("cap",PAL_NOTE.split(/([①②③④])/).map(t=>/[①②③④]/.test(t)?h("span",{class:"cnum"},t):t)):null;
-  return [x.first?T("h3","Color Palette"):null,note,...rows]}
+  const link=isEdit()?h("a",{class:"ictl xlink",href:ADOBE_COLOR,target:"_blank",rel:"noopener",title:"Build a palette from an image in Adobe Color, then download it as .ase and drop it on a palette"},"Adobe Color ↗"):null;
+  return [x.first?T("h3",["Color Palette",link]):null,note,...rows]}
 function figGrid(ip,cp,imgs,caps,label,maxH){
   const fig=k=>{const im=I(`${ip}.${k}`,`${label} ${k+1}`),c=F(`${cp}.${k}`,"[Legend]",{s:"cap"});if(c)c.style.textAlign="center";return (im||c)?COL(im,c):null};
   const ks=imgs.map((_,k)=>k).filter(k=>!HIDE||hasI(imgs[k])||has(caps[k]));if(!ks.length)return null;
@@ -1482,8 +1601,11 @@ function renderInto(container,mode){
 }
 let ZOOM="fit",PREVIEW=false;
 function applyZoom(){const pages=$("#pages");const vw=$("#view").clientWidth-36;const pw=297*96/25.4;const z=ZOOM==="fit"?Math.min(1.4,Math.max(.3,vw/pw)):ZOOM;pages.style.zoom=z;pages.dataset.z=z}
-function render(){const sc=$("#view").scrollTop;const pg=$("#pages");pg.classList.toggle("edit",!PREVIEW);pg.classList.toggle("preview",PREVIEW);pg.classList.toggle("chrome",PREVIEW);
-  renderInto(pg,PREVIEW?"export":"edit");applyZoom();$("#view").scrollTop=sc;outline();status();checkOverflow()}
+function render(){histCheck();const sc=$("#view").scrollTop;const pg=$("#pages");pg.classList.toggle("edit",!PREVIEW);pg.classList.toggle("preview",PREVIEW);pg.classList.toggle("chrome",PREVIEW);
+  // a selected history point draws the pages with what it removed (or what an undone point added) put back, read-only, for its marks
+  const pv=H.sel?hPreview():null,real=doc;if(pv)doc=pv.D;
+  try{renderInto(pg,PREVIEW?"export":"edit")}finally{doc=real;if(pv)pv.tmp.forEach(f=>delete BLOBS[f])}
+  applyZoom();$("#view").scrollTop=sc;outline();status();checkOverflow();if(XP.on||H.sel)lockPages();if(H.sel)histMark()}
 const overflows=pg=>{const b=$(".body",pg);return b.scrollHeight>b.clientHeight+2};
 function checkOverflow(){$$("#pages .page").forEach(pg=>{$$(".f[data-fit]",pg).forEach(f=>{f.style.maxHeight="";f.style.overflowY="";delete f.dataset.fit});
   const o=overflows(pg);pg.classList.toggle("overflow",o);if(!o||PREVIEW)return;
@@ -1597,12 +1719,12 @@ function touched(path){
 const pages=$("#pages");
 pages.addEventListener("input",e=>{const f=e.target.closest(".f[data-path]");if(!f)return;
   if(!f.textContent&&!f.querySelector("img,li"))f.innerHTML="";
-  setP(doc,f.dataset.path,f.classList.contains("rich")?f.innerHTML:f.textContent.replace(/\n/g," "));touched(f.dataset.path);if(f.dataset.fit||f.closest(".page.overflow")||overflows(f.closest(".page")))checkOverflow()});
+  histZone(f.dataset.path);setP(doc,f.dataset.path,f.classList.contains("rich")?f.innerHTML:f.textContent.replace(/\n/g," "));touched(f.dataset.path);if(f.dataset.fit||f.closest(".page.overflow")||overflows(f.closest(".page")))checkOverflow()});
 // a walkthrough brief's ##n / {n,m} prefix renumbers the subsections: redraw when the numbering changed
 const walkSig=()=>walkNums().map(r=>r.no+(r.from||"")).join("|");let walkSig0=null;
 pages.addEventListener("focusin",e=>{const f=e.target.closest&&e.target.closest('.f[data-path^="walk."][data-path$=".brief"]');if(f)walkSig0=walkSig()});
 pages.addEventListener("focusout",e=>{const f=e.target.closest('.f[data-path^="walk."][data-path$=".brief"]');if(f&&walkSig0!==null&&walkSig()!==walkSig0){walkSig0=null;setTimeout(render)}});
-pages.addEventListener("focusout",e=>{const f=e.target.closest(".f.rich[data-path]");if(!f)return;const s=sanitize(f.innerHTML);setP(doc,f.dataset.path,plain(s)?s:"");if(!plain(s))f.innerHTML="";else if(f.dataset.tok||f.dataset.paths){if(f.dataset.tok)BSC=battleSeries();f.innerHTML=(f.dataset.paths?pathFmt:x=>x)(f.dataset.tok?tokFormat(s,f.dataset.wid):s)}delete f.dataset.raw;hideRtb();autosave()});
+pages.addEventListener("focusout",e=>{const f=e.target.closest(".f.rich[data-path]");if(!f)return;const s=sanitize(f.innerHTML);setP(doc,f.dataset.path,plain(s)?s:"");if(!plain(s))f.innerHTML="";else if(f.dataset.tok||f.dataset.paths){if(f.dataset.tok)BSC=battleSeries();f.innerHTML=(f.dataset.paths?pathFmt:x=>x)(f.dataset.tok?tokFormat(s,f.dataset.wid):s)}delete f.dataset.raw;hideRtb();H.pz=f.dataset.path;autosave()});
 pages.addEventListener("keydown",e=>{const f=e.target.closest(".f[data-path]");if(f&&!f.classList.contains("rich")&&e.key==="Enter"){e.preventDefault();f.blur()}});
 pages.addEventListener("paste",e=>{
   const slot=e.target.closest&&e.target.closest(".slot[data-path]");
@@ -1631,12 +1753,17 @@ pages.addEventListener("change",e=>{const s=e.target.closest("select[data-act],i
   if(s.dataset.act==="cover-ratio"){doc.cover.ratio=s.value;touched();render()}
   if(s.dataset.act==="world-kind"){const w=doc.ctx.worlds.find(x=>x.id===s.dataset.id);if(w){w.kind=s.value;touched();render()}}
   if(s.dataset.act==="tl-mode"){doc.beats.tlMode=s.value;touched();render()}});
+pages.addEventListener("dragover",e=>{const pv=e.target.closest("svg.pal[data-pal]");if(pv&&isEdit()&&!PREVIEW){e.preventDefault();return}});
+pages.addEventListener("drop",async e=>{const pv=e.target.closest("svg.pal[data-pal]");if(!pv||!isEdit()||PREVIEW)return;e.preventDefault();
+  const f=[...e.dataTransfer.files].find(isASE);const P=doc.ctx.pals.find(x=>x.id===pv.dataset.pal);if(!f||!P){toast("Drop an .ase swatch file here, or open the palette to use an image");return}
+  try{const L=parseASE(await f.arrayBuffer());if(!L.length){toast("No colours in that .ase file");return}histCheck();P.cols=aseCols(L,P.cols.length?P.cols:PAL_DEF);touched("ctx.pals."+P.id+".cols");render();toast(`${P.cols.length} colours taken from ${f.name}`)}
+  catch(err){console.error(err);toast("That file is not an .ase swatch file")}});
 pages.addEventListener("dragover",e=>{const s=e.target.closest(".slot[data-path]");if(s&&!PREVIEW&&!s.closest(".locked")){e.preventDefault();s.classList.add("drag")}});
 pages.addEventListener("dragleave",e=>{const s=e.target.closest(".slot[data-path]");if(s)s.classList.remove("drag")});
 pages.addEventListener("drop",e=>{const s=e.target.closest(".slot[data-path]");if(!s||PREVIEW||s.closest(".locked"))return;e.preventDefault();s.classList.remove("drag");const f=[...e.dataTransfer.files].find(f=>f.type.startsWith("image/"));if(f)setImage(s.dataset.path,f)});
 $("#pick").addEventListener("change",e=>{const f=e.target.files[0];if(f&&pickPath)setImage(pickPath,f)});
-async function setImage(path,file){try{const id=await ingest(file);setP(doc,path,id);touched(path);render();toast(`Image placed (${doc.images[id].w} × ${doc.images[id].h}px, original kept)`)}catch(err){console.error(err);toast("That file could not be read as an image")}}
-function act(a,id,el){
+async function setImage(path,file){histBreak();try{const id=await ingest(file);setP(doc,path,id);touched(path);render();toast(`Image placed (${doc.images[id].w} × ${doc.images[id].h}px, original kept)`)}catch(err){console.error(err);toast("That file could not be read as an image")}}
+function act(a,id,el){histBreak();
   const mv=(arr,i,d)=>{const j=i+d;if(j<0||j>=arr.length)return;[arr[i],arr[j]]=[arr[j],arr[i]]};
   const ix=(arr)=>arr.findIndex(x=>x.id===id);
   switch(a){
@@ -1741,12 +1868,18 @@ function palEditor(id){const P=doc.ctx.pals.find(x=>x.id===id);if(!P)return;
     if(L.length>=cols.length)cols=L.slice(0,cols.length);else if(L.length>=4)cols=L.slice(0,7);else L.forEach((c,i)=>cols[i]=c);paste.value="";draw();toast(`${Math.min(L.length,cols.length)} colour(s) applied`)};
   paste.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();usePaste()}});
   paste.addEventListener("paste",()=>setTimeout(usePaste,0));
-  const file=h("input",{type:"file",accept:"image/*",style:"display:none"});
-  file.addEventListener("change",async()=>{const f=file.files[0];file.value="";if(!f)return;try{const L=await extractPalette(f,cols.length);if(L.length){cols=L.concat(cols.slice(L.length)).slice(0,cols.length);draw();toast("Colours taken from "+f.name)}else toast("No colours found in that image")}catch(err){console.error(err);toast("That file could not be read as an image")}});
+  const file=h("input",{type:"file",accept:"image/*,.ase",style:"display:none"});
+  const useFile=async f=>{try{if(isASE(f)){const L=parseASE(await f.arrayBuffer());if(!L.length){toast("No colours in that .ase file");return}cols=aseCols(L,cols);draw();toast(`${cols.length} colours taken from ${f.name}`);return}
+      const L=await extractPalette(f,cols.length);if(L.length){cols=L.concat(cols.slice(L.length)).slice(0,cols.length);draw();toast("Colours taken from "+f.name)}else toast("No colours found in that image")}
+    catch(err){console.error(err);toast("That file could not be read as an image or .ase swatches")}};
+  file.addEventListener("change",()=>{const f=file.files[0];file.value="";if(f)useFile(f)});
+  body.addEventListener("dragover",e=>{if([...e.dataTransfer.items].some(i=>i.kind==="file")){e.preventDefault();e.dataTransfer.dropEffect="copy"}});
+  body.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(!f)return;e.preventDefault();useFile(f)});
   const bar=h("div",{class:"pe-bar"}),strips=h("div",{class:"pe-strips"}),tools=h("div",{class:"pe-tools"});
   function draw(){bar.textContent="";strips.textContent="";tools.textContent="";
     bar.append(h("span",null,"Colours"),h("div",{class:"seg"},[4,5,6,7].map(n=>h("button",{class:n===cols.length?"on":null,onclick:()=>setN(n)},String(n)))),
-      h("button",{class:"btn",onclick:()=>file.click()},"From image…"),file,paste,h("button",{class:"btn",onclick:usePaste},"Apply"));
+      h("button",{class:"btn",onclick:()=>file.click(),title:"An image to take its main colours from, or an Adobe .ase swatch file"},"From image / .ase…"),file,
+      h("a",{class:"btn",href:ADOBE_COLOR,target:"_blank",rel:"noopener",style:"text-decoration:none;color:inherit"},"Adobe Color ↗"),paste,h("button",{class:"btn",onclick:usePaste},"Apply"));
     cols.forEach((c,i)=>{const pick=h("input",{type:"color",value:"#"+c.toLowerCase(),"aria-label":"Colour "+(i+1)});
       const hx=h("div",{class:"hx",style:`color:${luma(c)>.45?"#262626":"#FFFFFF"}`},c);
       const st=h("div",{class:"pe-s",style:`background:#${c}`,title:"Click to pick a colour"},hx,pick);
@@ -1761,11 +1894,11 @@ function palEditor(id){const P=doc.ctx.pals.find(x=>x.id===id);if(!P)return;
       strips.append(st);
       tools.append(h("div",null,h("button",{title:"Move left",disabled:i===0,onclick:()=>mv(-1)},"←"),ip,h("button",{title:"Move right",disabled:i===cols.length-1,onclick:()=>mv(1)},"→")))})}
   draw();
-  body.append(bar,strips,tools,h("p",{class:"hint"},"Click a colour to pick it, or type / paste its HEX. Pasting several values or an array such as [\"353535\",\"ffffff\",…] fills the palette from the first one; text outside the [ ] is ignored."));
+  body.append(bar,strips,tools,h("p",{class:"hint"},"Click a colour to pick it, or type / paste its HEX. Pasting several values or an array such as [\"353535\",\"ffffff\",…] fills the palette from the first one; text outside the [ ] is ignored. Drop an image or an .ase swatch file (Adobe Color › Download) anywhere here."));
   modal("Color palette"+(P.name?" – "+P.name:""),body,[{label:"Cancel"},{label:"Save",pri:true,run:()=>{P.cols=[...cols];touched("ctx.pals."+P.id+".cols");autosave();render();toast("Palette saved")}}],true)}
 /* ---------------- modal + toast ---------------- */
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove("on"),2800)}
-function modal(title,body,actions,wide){const o=$("#ovl");o.textContent="";const close=()=>{o.classList.remove("on");o.textContent=""};
+function modal(title,body,actions,wide){histBreak();const o=$("#ovl");o.textContent="";const close=()=>{o.classList.remove("on");o.textContent=""};
   const m=h("div",{class:"mdl",role:"dialog","aria-modal":"true","aria-label":title,style:wide?"width:min(1180px,100%)":""},h("h3",null,title),h("div",{class:"mb"},body),
     h("div",{class:"mf"},actions.map(a=>h("button",{class:"btn"+(a.pri?" pri":""),disabled:a.disabled,onclick:async(ev)=>{const btn=ev.currentTarget;btn.disabled=true;try{if(a.run&&await a.run()===false){btn.disabled=false;return}}catch(err){console.error(err);toast("Something went wrong: "+err.message);btn.disabled=false;return}close()}},a.label))));
   o.append(m);o.classList.add("on");const f=m.querySelector("input:not([readonly]),select,button.pri");if(f)f.focus();return close}
@@ -1835,6 +1968,8 @@ const HELP=[
   ["Author hints","Grey labels such as Brief (Who / What…), Fail Conditions and column hints only show while editing."],
   ["Images","Click a box to upload, or drop / paste; Edit rotates, flips, crops and adjusts without touching the original."],
   ["Project file","Download project saves a .zip with project.json (text, references, edits) and a pic/ folder of original images."],
+  ["Undo","Ctrl+Z undoes a point and Ctrl+Y (or Ctrl+Shift+Z) redoes it. History on the right draws them as a graph, named [C/U/D]{subtitle}-place (created, updated, deleted). Typing in one field is one point until another field or control is touched; every other action is its own point, never merged. A change after undoing leaves the undone points as a branch that ends there. Click a point to jump to it on the page (added text green, removed text red and struck, pictures shaded) and to restore or revert just that point; where a field changed since, you choose which version wins. The list is cleared when the page closes."],
+  ["Exports","Word, PPT and PDF exports run in the corner panel with a Cancel button; the pages stay readable but cannot be edited until the export finishes."],
   ["Page halves","Two stacked blocks share a page 1:1; a fuller one takes space from the other, and a red outline means the page overflows."],
   ["Background","Pick what each of the three columns holds; the column set to This Level is printed in red."],
   ["!(b1,45)","In Mission Walkthrough actions: a 45 s battle with combat unit b1, shown as [Battle: name (45s)]."],
@@ -1981,7 +2116,7 @@ async function openProject(file){
         const b=new Blob([raw],{type});BLOBS[p]=b;await IDB.putPic(p,b)}}
     else{d=JSON.parse(await file.text());await resetPics()}
     if(!d||![1,2,3].includes(d.schema)||!d.walk)throw new Error("not an MDD project");
-    doc=await migrate(d);await IDB.set("doc",JSON.stringify(doc));await prepAll();render();toast("Opened "+file.name);
+    doc=await migrate(d);await IDB.set("doc",JSON.stringify(doc));await prepAll();H.base=null;render();histReset();toast("Opened "+file.name);
   }catch(err){console.error(err);toast("Could not open that file: "+err.message)}
 }
 
@@ -2014,7 +2149,7 @@ async function imgFor(el){
 const SZ={title:48,h1:30,h2:23,h3:19,h4:17,lead:17,body:17,meta:17,small:15,toc:15,cap:14};
 async function exportDocx(){
   const D=window.docx;if(!D){toast("The Word export library did not load. Check your connection and reload.");return}
-  busy("Building pages…");try{
+  if(!xStart("Word export"))return;try{await xStep("Building pages…");
   const pagesEls=await buildStage();const L=CURL;const CW=15398; // content width twips (297mm - 2*12.7mm)
   const NB={style:D.BorderStyle.NONE,size:0,color:"FFFFFF"};const NBS={top:NB,bottom:NB,left:NB,right:NB,insideHorizontal:NB,insideVertical:NB};
   const tiny=(brk)=>new D.Paragraph({pageBreakBefore:!!brk,spacing:{before:0,after:0,line:40,lineRule:D.LineRuleType.EXACT},children:[new D.TextRun({text:"",size:2})]});
@@ -2077,7 +2212,7 @@ async function exportDocx(){
   const m=doc.meta;const ph=HIDE;HIDE=EXP.hide;const HDR=headerText(),LE=lastEditText(),OWN=has(m.owner)?"Owned by "+m.owner:(HIDE?"":"Owned by [Owner]");HIDE=ph;
   const sections=[];let done=0;
   for(const g of groups){const children=[];
-    for(const [k,pg] of g.pages.entries()){busyT(`Word: page ${++done} of ${pagesEls.length}`);
+    for(const [k,pg] of g.pages.entries()){await xStep(`Page ${done+1} of ${pagesEls.length}`,done,pagesEls.length);done++;
       children.push(new D.Paragraph({pageBreakBefore:k>0,spacing:{before:0,after:0,line:40,lineRule:D.LineRuleType.EXACT},children:[new D.Bookmark({id:"mddpg"+done,children:[new D.TextRun({text:"",size:2})]})]}));
       children.push(...await many($(".body",pg),CW))}
     sections.push({properties:{page:{size:{width:11906,height:16838,orientation:D.PageOrientation.LANDSCAPE},margin:{top:850,right:720,bottom:850,left:720,header:340,footer:255}}},
@@ -2092,22 +2227,28 @@ async function exportDocx(){
     styles:{default:{document:{run:{font:"JetBrains Mono",size:17},paragraph:{spacing:{after:40}}}},
       paragraphStyles:[P("Title","Title",48,"2F5496",false,undefined),P("Heading1","Heading 1",30,"2F5496",false,0),P("Heading2","Heading 2",23,"2E74B5",false,1),P("Heading3","Heading 3",19,"1F3864",true,2)]},
     sections});
-  busyT("Packing .docx…");let blob=await D.Packer.toBlob(wd);
+  await xStep("Packing .docx…",1,1);let blob=await D.Packer.toBlob(wd);if(XP.cancel)throw XABORT;
   if(window.JSZip){const z=await JSZip.loadAsync(blob);let x=await z.file("word/document.xml").async("string");let k=100,cur=0;  // give every bookmark a unique id so contents links work in Word
     x=x.replace(/<w:bookmark(Start|End)([^>]*?)w:id="\d+"/g,(m,t,mid)=>{if(t==="Start")cur=++k;return `<w:bookmark${t}${mid}w:id="${cur}"`});z.file("word/document.xml",x);
     const st=await z.file("word/settings.xml").async("string");z.file("word/settings.xml",st.replace(/(<w:evenAndOddHeaders|<w:compat>|<\/w:settings>)/,"<w:autoHyphenation/>$1"));
-    blob=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",compression:"DEFLATE"})}unbusy();await saveFile(fileBase()+".docx",blob);
-  }catch(err){console.error(err);unbusy();toast("Word export failed: "+err.message)}
+    blob=await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",compression:"DEFLATE"})}if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".docx",blob);
+  }catch(err){xEnd();if(err===XABORT){toast("Export cancelled");return}console.error(err);toast("Word export failed: "+err.message)}
 }
 
 /* ---- PowerPoint ---- */
+/** PptxGenJS writes paragraph properties before every run of a paragraph (and after each line break); OOXML allows them only as the
+   paragraph's first child, and PowerPoint may "repair" such slides. Only the leading one is kept. */
+async function tidyPptx(blob){if(!window.JSZip)return blob;const z=await JSZip.loadAsync(blob);
+  for(const n of Object.keys(z.files).filter(n=>/^ppt\/slides\/slide\d+\.xml$/.test(n))){const x=await z.file(n).async("string");
+    z.file(n,x.replace(/<a:p>([\s\S]*?)<\/a:p>/g,(m,inner)=>"<a:p>"+inner.replace(/<a:pPr\b[^>]*\/>|<a:pPr\b[^>]*>[\s\S]*?<\/a:pPr>/g,(pp,off)=>off===0?pp:"")+"</a:p>"))}
+  return z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.presentationml.presentation",compression:"DEFLATE"})}
 async function exportPptx(){
   if(!window.PptxGenJS){toast("The PowerPoint export library did not load. Check your connection and reload.");return}
-  busy("Building pages…");try{
+  if(!xStart("PowerPoint export"))return;try{await xStep("Building pages…");
   const pagesEls=await buildStage(true);const pptx=new PptxGenJS();pptx.defineLayout({name:"A4L",width:11.693,height:8.268});pptx.layout="A4L";
   pptx.title=`${doc.meta.game||"[Game Name]"} - ${doc.meta.level||"[Level Name]"} MDD`;
   const IN=px=>px/96;
-  for(const [i,pg] of pagesEls.entries()){busyT(`PowerPoint: slide ${i+1} of ${pagesEls.length}`);const sl=pptx.addSlide();sl.background={color:"FFFFFF"};
+  for(const [i,pg] of pagesEls.entries()){await xStep(`Slide ${i+1} of ${pagesEls.length}`,i,pagesEls.length);const sl=pptx.addSlide();sl.background={color:"FFFFFF"};
     for(const td of $$("[data-d=td]",pg)){const r=rel(td,pg);sl.addShape(pptx.ShapeType.rect,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:IN(r.h),fill:{color:td.classList.contains("th")?"D9E2F3":(td.dataset.fill||"FFFFFF")},line:{color:"BFBFBF",width:.5}})}
     for(const el of topX(pg)){const r=rel(el,pg),x=el.dataset.x;
       if(x==="r"){sl.addShape(pptx.ShapeType.line,{x:IN(r.x),y:IN(r.y),w:IN(r.w),h:0,line:{color:"BFBFBF",width:.75}});continue}
@@ -2119,15 +2260,18 @@ async function exportPptx(){
       const cs=getComputedStyle(el);const fs=parseFloat(cs.fontSize)*.75;const base=rgbHex(cs.color);const s=el.dataset.s;
       if(s==="toc"){const tt=$(".tt",el),pe=$(".pg",el),a=rel(tt,pg),b=rel(pe,pg);const o={fontFace:"JetBrains Mono",fontSize:fs,color:base,bold:el.classList.contains("l1"),margin:0,valign:"top"};
         sl.addText(tt.textContent,{...o,x:IN(a.x),y:IN(a.y),w:IN(a.w+6),h:IN(a.h)});sl.addText(pe.textContent,{...o,x:IN(b.x-20),y:IN(b.y),w:IN(b.w+20),h:IN(b.h),align:"right"});continue}
-      const ps=richParas(el);const arr=[];
-      ps.forEach((p,k)=>{const pre=(p.lv>1?"   ":"")+listMark(p);if(!p.runs.length)arr.push({text:" ",options:{breakLine:k<ps.length-1}});
-        p.runs.forEach((ru,j)=>arr.push({text:(j===0?pre:"")+ru.t,options:{bold:!!ru.b||s==="h3"||s==="h4",italic:!!ru.i,underline:ru.u?{style:"sng"}:undefined,color:ru.c||base,breakLine:j===p.runs.length-1&&k<ps.length-1}}))});
-      if(!arr.length)continue;
+      // the slide keeps the browser's lines: each wrap becomes a line break, the box does not re-wrap, and the line pitch is the page's
+      const ps=richParas(el,lineBreaks(el));const arr=[];
+      ps.forEach((p,k)=>{const pre=(p.lv>1?"   ":"")+listMark(p);const lt=p.runs.map(r=>!r.br).lastIndexOf(true);if(lt<0){arr.push({text:" ",options:{breakLine:k<ps.length-1}});return}
+        let started=false,soft=false;
+        p.runs.forEach((ru,j)=>{if(ru.br){if(started)soft=true;return}
+          arr.push({text:(started?"":pre)+ru.t,options:{bold:!!ru.b||s==="h3"||s==="h4",italic:!!ru.i,underline:ru.u?{style:"sng"}:undefined,color:ru.c||base,softBreakBefore:soft||undefined,breakLine:j===lt&&k<ps.length-1}});started=true;soft=false})});
+      if(!arr.length)continue;const lh=parseFloat(cs.lineHeight);
       const right=cs.textAlign==="right"||cs.textAlign==="end";const padW=s==="lead"?0:Math.max(6,r.w*.06);  // the grey lead band keeps its exact box
-      sl.addText(arr,{x:IN(right?r.x-padW:r.x),y:IN(r.y),w:IN(r.w+padW),h:IN(Math.max(r.h,fs*1.5)),fontFace:"JetBrains Mono",fontSize:fs,color:base,align:right?"right":cs.textAlign==="center"?"center":cs.textAlign==="justify"?"justify":"left",valign:s==="lead"?"middle":"top",margin:s==="lead"?[0,4.5,0,4.5]:0,fill:s==="lead"?{color:"EDEDED"}:undefined,fit:"none",lineSpacingMultiple:1.05,paraSpaceAfter:0});
+      sl.addText(arr,{x:IN(right?r.x-padW:r.x),y:IN(r.y),w:IN(r.w+padW),h:IN(Math.max(r.h,fs*1.5)),fontFace:"JetBrains Mono",fontSize:fs,color:base,align:right?"right":cs.textAlign==="center"?"center":cs.textAlign==="justify"?"justify":"left",valign:s==="lead"?"middle":"top",margin:s==="lead"?[0,4.5,0,4.5]:0,fill:s==="lead"?{color:"EDEDED"}:undefined,fit:"none",wrap:false,lineSpacing:isNaN(lh)?fs*1.2:lh*.75,paraSpaceAfter:0});
     }}
-  busyT("Packing .pptx…");const blob=await pptx.write({outputType:"blob"});unbusy();await saveFile(fileBase()+".pptx",blob);
-  }catch(err){console.error(err);unbusy();toast("PowerPoint export failed: "+err.message)}
+  await xStep("Packing .pptx…",1,1);const blob=await tidyPptx(await pptx.write({outputType:"blob"}));if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".pptx",blob);
+  }catch(err){xEnd();if(err===XABORT){toast("Export cancelled");return}console.error(err);toast("PowerPoint export failed: "+err.message)}
 }
 
 /* ---- PDF: page captured without pictures, then original-resolution pictures placed on top ---- */
@@ -2150,11 +2294,11 @@ function bakeHyphens(root){for(const el of $$(".jus",root)){const cuts=[],rg=doc
   for(const [nd,i] of cuts.reverse())nd.insertData(i,"-");el.style.hyphens=el.style.webkitHyphens="manual"}}
 async function exportPdf(){
   if(!window.html2canvas||!window.jspdf){toast("The PDF export library did not load. Check your connection and reload.");return}
-  busy("Building pages…");try{
+  if(!xStart("PDF export"))return;try{await xStep("Building pages…");
   const pagesEls=await buildStage();const st=$("#stage");const pdf=new jspdf.jsPDF({orientation:"landscape",unit:"mm",format:"a4",compress:true});
   pdf.setProperties({title:`${doc.meta.game||"[Game Name]"} - ${doc.meta.level||"[Level Name]"} MDD`,author:doc.meta.owner||""});
   const MM=25.4/96;const links=[];
-  for(const [i,pg] of pagesEls.entries()){busyT(`PDF: page ${i+1} of ${pagesEls.length}`);
+  for(const [i,pg] of pagesEls.entries()){await xStep(`Page ${i+1} of ${pagesEls.length}`,i,pagesEls.length);
     const pics=$$(".slot[data-img],.slot[data-src],svg[data-x=g]",pg);const placed=[];for(const el of pics){const im=await imgFor(el);if(im)placed.push({r:rel(el,pg),im,id:el.dataset.img})}
     if(i===0)$$(".tl[data-p]",pg).forEach(el=>{const r=rel(el,pg);links.push({r,p:+el.dataset.p})});
     bakeToks(pg);bakeHyphens(pg);st.classList.add("pdfcap");const cv=await html2canvas(pg,{scale:4,backgroundColor:"#ffffff",useCORS:true,logging:false});st.classList.remove("pdfcap");
@@ -2162,10 +2306,273 @@ async function exportPdf(){
     for(const {r,im,id} of placed){const fmt=im.type==="image/png"?"PNG":"JPEG";pdf.addImage(new Uint8Array(await im.blob.arrayBuffer()),fmt,(r.x+im.place.x)*MM,(r.y+im.place.y)*MM,im.place.w*MM,im.place.h*MM,undefined,fmt==="PNG"?"FAST":"NONE")}
   }
   if(links.length){pdf.setPage(1);for(const {r,p} of links)if(p>=1&&p<=pagesEls.length)pdf.link(r.x*MM,r.y*MM,r.w*MM,r.h*MM,{pageNumber:p})}
-  busyT("Packing .pdf…");const blob=pdf.output("blob");unbusy();await saveFile(fileBase()+".pdf",blob);
-  }catch(err){console.error(err);unbusy();$("#stage").classList.remove("pdfcap");toast("PDF export failed: "+err.message)}
+  await xStep("Packing .pdf…",1,1);const blob=pdf.output("blob");if(XP.cancel)throw XABORT;xEnd();await saveFile(fileBase()+".pdf",blob);
+  }catch(err){$("#stage").classList.remove("pdfcap");xEnd();if(err===XABORT){toast("Export cancelled");return}console.error(err);toast("PDF export failed: "+err.message)}
 }
 async function printVector(){await buildStage();document.body.classList.add("printing");setTimeout(()=>{window.print();document.body.classList.remove("printing");$("#stage").textContent=""},50)}
+
+/* ---------------- export progress: bottom-right, cancellable; the project stays readable but cannot change meanwhile ---------------- */
+const XP={on:false,cancel:false},XABORT=new Error("Export cancelled");
+const XLOCK_IDS=["bSetup","bBattle","bOpen","bDown","bNew","bSave","bInit","bHide","bDocx","bPptx","bPdf","bPrint","hUndo","hRedo"];
+function lockPages(){for(const el of $$('#pages [contenteditable="true"]'))el.contentEditable="false";hideRtb()}
+function xStart(title){if(XP.on){toast("An export is already running");return false}
+  const a=document.activeElement;if(a&&a.closest&&a.closest("#pages"))a.blur();histCheck();
+  XP.on=true;XP.cancel=false;document.body.classList.add("xlock");lockPages();XLOCK_IDS.forEach(id=>{const b=$("#"+id);if(b)b.disabled=true});$$("#histList button").forEach(b=>b.disabled=true);
+  const p=$("#xprog");p.hidden=false;$(".xp-t",p).textContent=title;const c=$("#xpCancel");c.disabled=false;c.textContent="Cancel";xShow("Preparing…");return true}
+function xShow(t,i,n){const p=$("#xprog");$(".xp-s",p).textContent=t;const bar=$(".xp-bar",p);bar.classList.toggle("ind",!n);$("i",bar).style.width=n?(100*i/n).toFixed(1)+"%":""}
+/** progress line; also the point where a cancel takes effect (the page gets a moment to repaint and take the click) */
+async function xStep(t,i,n){if(XP.cancel)throw XABORT;xShow(t,i,n);await new Promise(r=>setTimeout(r,0));if(XP.cancel)throw XABORT}
+function xEnd(){if(!XP.on)return;XP.on=false;document.body.classList.remove("xlock");$("#xprog").hidden=true;$("#stage").textContent="";XLOCK_IDS.forEach(id=>{const b=$("#"+id);if(b)b.disabled=false});render();drawHist()}
+$("#xpCancel").onclick=()=>{XP.cancel=true;const c=$("#xpCancel");c.disabled=true;c.textContent="Cancelling…"};
+for(const ev of ["click","dblclick","paste","drop","dragover","keydown","beforeinput","change"])pages.addEventListener(ev,e=>{if(!XP.on)return;
+  if(ev==="click"&&e.target.closest("a,.tl"))return;if(ev==="keydown"&&/^(Arrow|Page|Home|End|Tab)/.test(e.key))return;
+  e.preventDefault();e.stopImmediatePropagation();if(ev==="click"||ev==="paste"||ev==="drop")toast("Exporting: editing resumes when the export finishes")},true);
+
+/* ---------------- undo history (this session only) ----------------
+   One point per modification, never merged: typing into a field stays one point until another field (hot zone) is touched or something
+   else changes; every button, dialog and picture action is its own point. Undo / redo move along the main line. A point made after
+   undoing turns the undone points into a branch that ends where it is (no merging back); any single point can be restored on its own,
+   and any applied point reverted on its own, asking which version wins where a field changed since. Points store only what changed
+   (paths into the document; list items addressed by id). Versioning data stays out. Nothing survives a reload. */
+const HX=new Set(["committed","log","state"]);
+const H={steps:[],pos:0,branches:[],base:null,t:null,seq:0,pz:null,zt:null,open:null,sel:null,fold:false};
+const jclone=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const jkind=v=>Array.isArray(v)?"a":v&&typeof v==="object"?"o":"p";
+const jeq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const idsOf=a=>a.length&&a.every(x=>x&&typeof x==="object"&&typeof x.id==="string")?a.map(x=>x.id):null;
+function jdiff(a,b,p,out){if(a===b)return out;const ka=jkind(a),kb=jkind(b);
+  if(ka==="o"&&kb==="o"){for(const k of new Set([...Object.keys(a),...Object.keys(b)])){if(!p.length&&HX.has(k))continue;jdiff(a[k],b[k],[...p,k],out)}return out}
+  if(ka==="a"&&kb==="a"){const ia=idsOf(a),ib=idsOf(b);
+    if(ia&&ib&&ia.join("\n")===ib.join("\n")){a.forEach((x,i)=>jdiff(x,b[i],[...p,"#"+x.id],out));return out}
+    if(!ia&&!ib&&a.length===b.length){a.forEach((x,i)=>jdiff(x,b[i],[...p,i],out));return out}}
+  if(ka==="p"&&kb==="p"&&a===b)return out;
+  out.push({p,o:jclone(a),v:jclone(b)});return out}
+const jseg=(o,s)=>o==null?undefined:typeof s==="string"&&s[0]==="#"&&Array.isArray(o)?o.find(x=>x&&x.id===s.slice(1)):o[s];
+const jget=(o,p)=>p.reduce(jseg,o);
+function jset(root,p,v){const o=jget(root,p.slice(0,-1)),k=p[p.length-1];if(o==null||typeof o!=="object")return false;
+  if(Array.isArray(o)&&typeof k==="string"&&k[0]==="#"){const i=o.findIndex(x=>x&&x.id===k.slice(1));if(i<0)return false;o[i]=jclone(v);return true}
+  if(v===undefined)delete o[k];else o[k]=jclone(v);return true}
+/** what a point did, from the document before and after it: [C/U/D]{subtitle}-location, plus each changed field for the page marks */
+function hDescribe(a,b){let A={},B={},ch=[];try{A=flat(a);B=flat(b);ch=diff(A,B)}catch(_){}
+  const ids=(F,k)=>((F[k]&&F[k].v)||"").split(",").filter(Boolean);
+  const itemOf=(F,id)=>Object.keys(F).find(k=>k.includes("."+id+"."));
+  const recs=ch.map(c=>{
+    if(c.kind==="list"){const a0=ids(A,c.k),b0=ids(B,c.k),add=b0.filter(x=>!a0.includes(x)),rm=a0.filter(x=>!b0.includes(x));
+      const type=add.length&&!rm.length?"C":rm.length&&!add.length?"D":"U",ka=add.length?itemOf(B,add[0]):null,kr=rm.length?itemOf(A,rm[0]):null;
+      const name=ka?B[ka].label.split(" › ")[0]:kr?A[kr].label.split(" › ")[0]:"Order";
+      // a removed item is not on the page any more: its former neighbour stands in for it
+      const nb=rm.length?b0[Math.max(0,a0.indexOf(rm[0])-1)]:null;
+      return {k:c.k,list:true,type,sub:c.label.replace(/ › Structure$/,""),where:name+(add.length+rm.length>1?` (+${add.length+rm.length-1})`:""),key:ka||(nb&&itemOf(B,nb))||null,add,rm}}
+    const lab=c.label.replace(/ \((new|removed|edited)\)$/,""),i=lab.indexOf(" › ");
+    return {k:c.k,kind:c.kind,type:c.k==="battle.abs"?"U":!c.before?"C":!c.after?"D":"U",sub:i<0?lab:lab.slice(0,i),where:i<0?"":lab.slice(i+3),key:c.k,o:c.before,v:c.after}});
+  const r=recs.find(x=>x.list)||recs[0];
+  if(!r){const ops=jdiff(a,b,[],[]),d=ops.map(op=>hDialog(op,a,b)).find(Boolean),t=ops[0]&&(ops[0].o===undefined||ops[0].o===""?"C":ops[0].v===undefined||ops[0].v===""?"D":"U")||"U";
+    if(d){const [w0,...rest]=d.w.split("-");return {type:t,label:`[${t}]{${w0}}${rest.length?"-"+rest.join("-"):""}`,ch:[]}}
+    const p=ops[0]?ops[0].p.map(s=>typeof s==="string"&&s[0]==="#"?"item":s):["Document"];
+    return {type:t,label:`[${t}]{${p[0]}}-${p.slice(1).join(" › ")||"Edit"}`,ch:[]}}
+  return {type:r.type,label:`[${r.type}]{${r.sub}}${r.where?"-"+r.where:""}`,ch:recs}}
+/* changes made in a floating window, spelled out for the details box: "Dialog-Section-Field:" then "old->new" */
+const HMETA={game:"Game name",level:"Level name",levelIndex:"Level index",owner:"Owner",contact:"Contact email",escalate:"Escalate to (email)",created:"Created"};
+const HPATHF={label:"Level type",index:"Index",name:"Name"},HUNIT={name:"Name",enemies:"Enemies",intensity:"Est. intensity",no:"No"},HEVT={name:"Name",delta:"Intensity change",no:"No"};
+const HEDIT={q:"Quarter turns",fine:"Fine rotation",fh:"Flip horizontal",fv:"Flip vertical",crop:"Crop",b:"Brightness",c:"Contrast",s:"Saturation"};
+const hVal=v=>v===undefined||v===null||v===""||(Array.isArray(v)&&!v.length)?"(empty)":typeof v==="boolean"?(v?"On":"Off"):typeof v==="number"?String(v):typeof v==="string"?(plain(v)||"(empty)").slice(0,60):
+  Array.isArray(v)?(v.every(x=>typeof x!=="object")?v.join(" "):v.map(x=>x&&(x.name||x.label)||"").filter(Boolean).join(" › ")||`${v.length} item(s)`):"(changed)";
+function hDialog(op,a,b){const p=op.p,id=s=>typeof s==="string"&&s[0]==="#"?s.slice(1):s,f=(...x)=>x.filter(Boolean).join("-");
+  const item=(arr,s)=>(arr||[]).find(x=>x&&x.id===id(s));
+  if(p[0]==="meta"){if(p[1]==="path"){if(p.length<4)return {w:"Document Setup-Campaign hierarchy",o:op.o,v:op.v};return {w:f("Document Setup","Campaign hierarchy",HPATHF[p[3]]||p[3]),o:op.o,v:op.v}}
+    return {w:f("Document Setup",HMETA[p[1]]||p[1]),o:op.o,v:op.v}}
+  if(p[0]==="battle"){const B=b.battle||{},A=a.battle||{};
+    if(p[1]==="units"){const u=p[2]&&(item(B.units,p[2])||item(A.units,p[2]));return {w:f("Battle Data","Combat units",u&&"b"+u.no,p[3]&&(HUNIT[p[3]]||p[3])),o:op.o,v:op.v}}
+    if(p[1]==="events"){const e=p[2]&&(item(B.events,p[2])||item(A.events,p[2]));return {w:f("Battle Data","Events",e&&"e"+e.no,p[3]&&(HEVT[p[3]]||p[3])),o:op.o,v:op.v}}
+    if(p[1]==="enemyTypes")return {w:"Battle Data-Enemy types",o:op.o,v:op.v};
+    if(p[1]==="decay")return {w:f("Battle Data","Defaults",p[2]==="per"?"Decay period (s)":p[2]==="amount"?"Decay amount":""),o:op.o,v:op.v};
+    if(p[1]==="abs")return {w:"Battle Data-Time Based Beats-Absolute intensity",o:!!op.o,v:!!op.v}}
+  if(p[0]==="beats"&&p[1]==="types")return {w:"Battle Data-Beats Timeline types",o:op.o,v:op.v};
+  if(p[0]==="ctx"&&p[1]==="pals"&&p[3]==="cols"){const P=item(b.ctx.pals,p[2])||item(a.ctx.pals,p[2]);return {w:f("Color Palette",P&&P.name,"Colours"),o:op.o,v:op.v}}
+  if(p[0]==="images"&&p[2]==="edit"){const r=(b.images||{})[p[1]]||(a.images||{})[p[1]];return {w:f("Edit image",r&&r.name,p[3]&&(HEDIT[p[3]]||p[3])),o:op.o,v:op.v}}
+  if(p[0]==="flow"&&p[1]==="charts"&&p[3]&&!["name","mode","img"].includes(p[3])){const c=item(b.flow.charts,p[2])||item(a.flow.charts,p[2]);return {w:f("Flow chart editor",c&&c.name,p[3]==="nodes"?"Nodes":p[3]==="edges"?"Links":p[3]),o:"",v:""}}
+  if(p.includes("cam")){return {w:"PO camera",o:op.o,v:op.v}}
+  return null}
+function hDialogs(a,b,ops){const out=[],seen=new Set();for(const op of ops){const d=hDialog(op,a,b);if(!d)continue;
+    const ov=d.o===""&&d.v===""?"":`${hVal(d.o)}->${hVal(d.v)}`,k=d.w+ov;if(seen.has(k))continue;seen.add(k);out.push({w:d.w,ov})}
+  return out}
+/** add the change since the last point as a new point; false when nothing changed */
+function pushStep(){if(!H.base)return false;const ops=jdiff(H.base,doc,[],[]);if(!ops.length)return false;
+  if(H.pos<H.steps.length){const tail=H.steps.splice(H.pos);H.branches.forEach(b=>{if(b.at>H.pos)b.at=H.pos});H.branches.push({id:++H.seq,at:H.pos,steps:tail})}
+  H.steps.push({id:++H.seq,t:Date.now(),ops,...hDescribe(H.base,doc),dlg:hDialogs(H.base,doc,ops)});H.pos=H.steps.length;H.base=jclone(doc);unsweepPics();sweepPics();drawHist();return true}
+/** typing: the point of the field being typed in stays open (and keeps growing) until another hot zone is touched */
+function commitZone(){const z=H.pz;H.pz=null;clearTimeout(H.zt);if(!H.base||!z)return;const head=H.steps[H.steps.length-1];
+  if(H.open&&H.open.zone===z&&head===H.open.step&&H.pos===H.steps.length){const ops=jdiff(H.open.base,doc,[],[]);
+    if(!ops.length){H.steps.pop();H.pos=H.steps.length;H.open=null}else Object.assign(head,{ops,t:Date.now(),dlg:hDialogs(H.open.base,doc,ops)},hDescribe(H.open.base,doc));
+    H.base=jclone(doc);drawHist();return}
+  const before=H.base;if(pushStep())H.open={zone:z,base:before,step:H.steps[H.steps.length-1]}}
+function histZone(z){if(H.pz&&H.pz!==z)commitZone();if(H.open&&H.open.zone!==z){commitZone();H.open=null}H.pz=z;clearTimeout(H.zt);H.zt=setTimeout(commitZone,500)}
+/** any other change: its own point */
+function histCheck(){if(H.pz)commitZone();if(pushStep())H.open=null}
+/** end the typing point before a dialog, a button or a picture changes anything, so they never share a point */
+function histBreak(){if(!H.base)return;histCheck();H.open=null}
+function histLater(){if(!H.base)return;clearTimeout(H.t);H.t=setTimeout(histCheck,800)}
+/** take the document as it is now as the starting point without a point (after saves tidy the picture records) */
+function histRebase(){if(H.base){clearTimeout(H.t);H.base=jclone(doc);if(H.open)H.open.base=H.base}}
+function histReset(){H.steps=[];H.pos=0;H.branches=[];H.base=jclone(doc);H.open=null;H.pz=null;H.sel=null;clearTimeout(H.t);clearTimeout(H.zt);drawHist()}
+function histFlush(){const a=document.activeElement;if(a&&a.closest&&a.closest("#pages"))a.blur();histCheck();H.open=null}
+function histApply(ops,back){for(const op of back?[...ops].reverse():ops)jset(doc,op.p,back?op.o:op.v)}
+function histAfter(){unsweepPics();H.base=jclone(doc);sweepPics();render();drawHist();IDB.set("doc",JSON.stringify(doc));prepAll().then(()=>{if(!XP.on)render()})}
+/** move the main line to the state after `to` points */
+function histGo(to){if(XP.on){toast("Exporting: undo waits until the export finishes");return}histFlush();
+  to=Math.max(0,Math.min(H.steps.length,typeof to==="function"?to():to));if(to===H.pos)return;const back=to<H.pos;
+  // a point toggled on its own (x) already has the effect the move would give it: only the toggle is cleared
+  while(H.pos>to){const st=H.steps[--H.pos];if(st.x)st.x=false;else histApply(st.ops,true)}
+  while(H.pos<to){const st=H.steps[H.pos++];if(st.x)st.x=false;else histApply(st.ops,false)}
+  histAfter();toast(back?"Undone":"Redone")}
+const histUndo=()=>histGo(()=>H.pos-1),histRedo=()=>histGo(()=>H.pos+1);
+const hPathLabel=(p,F)=>{const k=p.map(s=>typeof s==="string"&&s[0]==="#"?s.slice(1):s).join(".");return (F[k]||{}).label||p.map(s=>typeof s==="string"&&s[0]==="#"?"item":s).join(" › ")};
+const hShow=v=>v===undefined?"(not there)":typeof v==="string"?(/^im_/.test(v)?"(picture)":(plain(v)||"(empty)").slice(0,140)):Array.isArray(v)?`${v.length} item(s)`:v&&typeof v==="object"?"(group of fields)":String(v);
+/** apply one point's changes (or their reverse) to the current document in place: the point itself toggles, no new point; conflicts ask first */
+function histPick(ops,what,done){if(XP.on)return;histFlush();
+  const w=jclone(doc),conf=[];for(const op of ops){const cur=jget(w,op.p);if(!jeq(cur,op.o))conf.push({op,cur});jset(w,op.p,op.v)}
+  const go=keep=>{let miss=0;for(const op of ops){if(keep.has(op))continue;if(!jset(doc,op.p,op.v))miss++}
+    unsweepPics();H.base=jclone(doc);sweepPics();H.open=null;if(done)done();H.sel=null;
+    render();drawHist();IDB.set("doc",JSON.stringify(doc));prepAll().then(()=>{if(!XP.on)render()});
+    toast(miss?`${what}; ${miss} change(s) had nowhere to go (their item was removed)`:what)};
+  if(!conf.length){go(new Set());return}
+  const F=flat(doc),pick=new Map();
+  const body=[h("p",{class:"hint"},`These fields changed since. Choose which version each keeps; the rest of the change is applied as it was.`),
+    h("div",{class:"hconf"},h("b",null,"Field"),h("b",null,"Now"),h("b",null,"From the history"),
+      ...conf.flatMap(({op,cur},i)=>{const nm="hc"+i;pick.set(op,"hist");
+        const opt=(val,txt,on)=>h("label",null,h("input",{type:"radio",name:nm,checked:on,onchange:()=>pick.set(op,val)}),h("span",null,txt));
+        return [h("div",null,hPathLabel(op.p,F)),opt("now",hShow(cur),false),opt("hist",hShow(op.v),true)]}))];
+  modal(what+" – conflicts",body,[{label:"Cancel"},{label:"Keep all current",run:()=>go(new Set(conf.map(c=>c.op)))},
+    {label:"Apply",pri:true,run:()=>go(new Set(conf.filter(c=>pick.get(c.op)==="now").map(c=>c.op)))}],true)}
+const hInv=ops=>[...ops].reverse().map(o=>({p:o.p,o:o.v,v:o.o}));
+
+/* graph: newest at the top; lane 0 is the main line, each branch of undone points runs in its own lane and ends at its newest point */
+const HLANE=["#C2185B","#8E24AA","#D32F2F","#6A1B9A","#E64A19","#AD1457"],HRH=34;
+function hRows(){const rows=H.steps.map((st,i)=>({st,main:true,i:i+1,undone:i+1>H.pos}));
+  H.branches.forEach(b=>b.steps.forEach(st=>rows.push({st,b,main:false})));
+  rows.sort((x,y)=>y.st.t-x.st.t||y.st.id-x.st.id);rows.push({start:true,main:true,i:0});return rows}
+function drawHist(){const el=$("#histList");if(!el)return;el.textContent="";const lock=XP.on;
+  $("#hUndo").disabled=lock||!H.pos;$("#hRedo").disabled=lock||H.pos>=H.steps.length;
+  const rows=hRows(),rowOf=new Map(rows.map((r,i)=>[r.st||"start",i])),mainRow=i=>i?rowOf.get(H.steps[i-1]):rows.length-1;
+  // lanes: a branch occupies its lane from its newest point down to the point it left the main line
+  const used=[],lane=new Map();
+  // folded: every branch shares one dashed rail next to the main line
+  const BR=H.branches,fold=H.fold&&BR.length>1;for(const b of [...BR].sort((x,y)=>mainRow(y.at)-mainRow(x.at))){if(fold){lane.set(b,1);continue}const top=Math.min(...b.steps.map(s=>rowOf.get(s))),bot=mainRow(b.at);
+    let L=1;while((used[L]||[]).some(([a,z])=>!(bot<a||top>z)))L++;(used[L]=used[L]||[]).push([top,bot]);lane.set(b,L)}
+  const nL=Math.max(0,...lane.values()),X=L=>12+L*14,W=X(nL)+14,Y=r=>r*HRH+HRH/2,col=b=>HLANE[(lane.get(b)-1)%HLANE.length];
+  const svg=SV("svg",{class:"hgraph",width:W,height:rows.length*HRH,viewBox:`0 0 ${W} ${rows.length*HRH}`});
+  // main line, dashed where it is undone
+  const mr=rows.map((r,i)=>r.main?i:-1).filter(i=>i>=0);
+  for(let k=0;k<mr.length-1;k++){const a=mr[k],z=mr[k+1],und=rows[a].undone;svg.append(SV("line",{x1:X(0),x2:X(0),y1:Y(a),y2:Y(z),stroke:und?"#9AA7BD":"#2F5496","stroke-width":2.5,"stroke-dasharray":und?"4 4":null}))}
+  for(const b of BR){const L=lane.get(b),rs=b.steps.map(s=>rowOf.get(s)),top=Math.min(...rs),bot=mainRow(b.at),x=X(L),c=col(b);
+    svg.append(SV("path",{d:`M${x} ${Y(top)} L${x} ${Y(bot)-12} C${x} ${Y(bot)} ${x} ${Y(bot)} ${x-10} ${Y(bot)} L${X(0)} ${Y(bot)}`,fill:"none",stroke:fold?"#9AA7BD":c,"stroke-width":fold?1.5:2.5,"stroke-dasharray":fold?"3 3":null}))}
+  rows.forEach((r,i)=>{const y=Y(i);
+    if(r.start){svg.append(SV("circle",{cx:X(0),cy:y,r:5,fill:"var(--panel)",stroke:"#2F5496","stroke-width":2}));return}
+    // white = toggled on its own (reverted, or restored); undone points are pale
+    const st=r.st,x=r.main?X(0):X(lane.get(r.b)),c=r.main?(r.undone?"#AEB8C8":"#2F5496"):fold?"#8C96A8":col(r.b),hollow=!!st.x,rr=!r.main&&fold?6.5:8.5;
+    if(r.main&&r.i===H.pos)svg.append(SV("circle",{cx:x,cy:y,r:11.5,fill:"none",stroke:c,"stroke-width":1.5}));
+    svg.append(SV("circle",{cx:x,cy:y,r:rr,fill:hollow?"var(--panel)":c,stroke:c,"stroke-width":2}),
+      SV("text",{x,y:y+(rr>7?3.4:2.8),"text-anchor":"middle","font-size":rr>7?9.5:7.5,"font-weight":700,fill:hollow?c:"#FFFFFF"},st.type||"U"))});
+  const box=h("div",{class:"hrows",style:`padding-left:${W}px`});
+  const tm=t=>new Date(t).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+  rows.forEach(r=>{if(r.start){box.append(h("button",{class:"hs"+(H.pos===0?" cur":"")+(H.sel==="start"?" sel":""),disabled:lock,onclick:()=>histSelect("start")},h("span",null,"Session start"),h("small",null,H.pos===0?"current":"")));return}
+    const st=r.st,state=r.main?(r.undone?(st.x?"restored":"undone"):st.x?"reverted":r.i===H.pos?"current":""):(st.x?"restored":"branch");
+    const head=!r.main&&r.b.steps[r.b.steps.length-1]===st;
+    box.append(h("button",{class:"hs"+(r.main&&r.i===H.pos?" cur":"")+(r.undone||!r.main?" undone":"")+(H.sel===st.id?" sel":""),disabled:lock,
+      style:r.main||H.fold?null:`background:color-mix(in srgb, ${col(r.b)} 9%, transparent)`,title:st.label+" · "+tm(st.t),onclick:()=>histSelect(st.id)},
+      h("span",null,st.label),h("small",null,[tm(st.t),state?" · "+state:"",head?" · head":""].join(""))))});
+  el.append(svg,box);drawSel();
+  const fb=$("#hFold");if(fb){fb.hidden=H.branches.length<2;fb.textContent=H.fold?`Spread branches (${H.branches.length})`:"Fold branches";fb.setAttribute("aria-pressed",!!H.fold)}}
+/* the selected point: its details, its actions, and its mark on the page */
+function hFind(id){if(id==="start")return {start:true};const i=H.steps.findIndex(s=>s.id===id);if(i>=0)return {st:H.steps[i],main:true,i:i+1,undone:i+1>H.pos};
+  for(const b of H.branches){const st=b.steps.find(s=>s.id===id);if(st)return {st,b,main:false}}return null}
+function drawSel(){const box=$("#histSel");if(!box)return;box.textContent="";const r=H.sel&&hFind(H.sel);box.hidden=!r;if(!r)return;
+  if(r.start){box.append(h("b",null,"Session start"),h("div",{class:"hint"},"The document as it was opened."),h("div",{class:"hbar"},h("button",{class:"btn",disabled:!H.pos,onclick:()=>histGo(0)},"Undo everything")));return}
+  const st=r.st,btn=(t,f,dis,ttl)=>h("button",{class:"btn",disabled:XP.on||dis,title:ttl||"",onclick:f},t);
+  // one button toggles the point on its own: Revert / Cancel revert on the main line, Restore / Cancel restore elsewhere
+  const on=r.main&&!r.undone?!st.x:!!st.x,flip=()=>{st.x=!st.x};
+  const tog=r.main&&!r.undone?btn(st.x?"Cancel revert":"Revert this only",()=>histPick(on?hInv(st.ops):st.ops,(st.x?"Revert cancelled: ":"Reverted ")+st.label,flip),false,"Only this point; later points stay")
+    :btn(st.x?"Cancel restore":"Restore this only",()=>histPick(on?hInv(st.ops):st.ops,(st.x?"Restore cancelled: ":"Restored ")+st.label,flip),false,"Only this point, on top of the current document");
+  const acts=r.main&&!r.undone?[tog,btn("Undo back to here",()=>histGo(r.i-1))]:r.main?[tog,btn("Redo up to here",()=>histGo(r.i))]
+    :[tog,
+      btn("Discard branch",()=>{H.branches=H.branches.filter(x=>x!==r.b);H.sel=null;render();drawHist()})];
+  const pics=(st.ch||[]).filter(c=>c.kind==="i").slice(0,3),more=(st.ch||[]).slice(1,8).filter(c=>c.kind!=="i"),dl=(st.dlg||[]).filter(d=>!(pics.length&&d.w.startsWith("Edit image"))).slice(0,8);
+  box.append(...nn([h("b",null,st.label),
+    dl.length?h("div",{class:"hdlg"},dl.map(d=>h("div",null,d.w+(d.ov?":":""),d.ov?h("div",null,d.ov):null))):null,
+    ...pics.map(c=>h("div",{class:"hdlg"},h("div",null,`${c.sub}${c.where?"-"+c.where:""}:`),h("div",null,"Before:",hThumb(c.o),"After:",hThumb(c.v)))),
+    more.length?h("ul",null,more.map(c=>h("li",null,`[${c.type}]{${c.sub}}${c.where?"-"+c.where:""}`))):null,h("div",{class:"hbar"},...acts)]))}
+/** small picture of an image value ("id|edit") as it looked then; pictures in the trash still show */
+const HTH=new Map();
+function hThumb(v){const box=h("div",{class:"hth"});if(!v){box.textContent="(empty)";return box}
+  if(HTH.has(v)){box.append(h("img",{src:HTH.get(v),alt:""}));return box}
+  const {id,edit}=parseIV(v),rec=doc.images[id]||GONE[id],b=rec&&(BLOBS[rec.file]||TRASH[rec.file]);if(!b){box.textContent="(picture not available)";return box}
+  const img=h("img",{alt:""});box.append(img);const u0=URL.createObjectURL(b);
+  loadImg(u0).then(im=>toBlob(drawEdited(im,edit,320,true),"image/jpeg",.85)).then(bl=>{const u=URL.createObjectURL(bl);HTH.set(v,u);img.src=u}).catch(()=>{box.textContent="(picture not available)"}).finally(()=>URL.revokeObjectURL(u0));
+  return box}
+function histSelect(id){histFlush();H.sel=H.sel===id?null:id;render();drawHist()}
+/** the document to draw while a point is selected: list items it removed or added come back at their place, and a removed or
+   added picture shows, so the marks have something to sit on */
+function hPreviewDoc(st){const D=jclone(doc);
+  for(const op of st.ops){const cur=jget(D,op.p),a=op.o,b=op.v;
+    if(Array.isArray(a)||Array.isArray(b)){const A=Array.isArray(a)?a:[],B=Array.isArray(b)?b:[];if(!idsOf(A)&&!idsOf(B))continue;
+      const base=Array.isArray(cur)?[...cur]:[...B],at=id=>base.findIndex(x=>x&&x.id===id);
+      for(const src of [A,B])src.forEach((it,i)=>{if(!it||!it.id||at(it.id)>=0)return;let j=0;for(let k=i-1;k>=0;k--){const q=at(src[k].id);if(q>=0){j=q+1;break}}base.splice(j,0,jclone(it))});
+      jset(D,op.p,base);continue}
+    const pic=x=>typeof x==="string"&&/^im_/.test(x);
+    if(pic(a)||pic(b))jset(D,op.p,b||a);else if(cur===undefined)jset(D,op.p,b===undefined?a:b)}
+  return D}
+function hPreview(){const r=hFind(H.sel);if(!r||r.start)return null;const D=hPreviewDoc(r.st),tmp=[];
+  // pictures that went to the trash are lent back for the preview
+  const {ids}=(()=>{const real=doc;doc=D;try{return referenced()}finally{doc=real}})();
+  for(const id of ids){if(!D.images[id]&&(GONE[id]||doc.images[id]))D.images[id]=GONE[id]||doc.images[id];const rec=D.images[id];
+    if(rec&&!BLOBS[rec.file]&&TRASH[rec.file]){BLOBS[rec.file]=TRASH[rec.file];tmp.push(rec.file);if(!PREV[id]&&doc.images[id])ensurePreview(id).then(()=>{if(H.sel)render()})}}
+  return {D,tmp}}
+/** word-level diff: [["=",text],["-",text],["+",text]] */
+/* tokens: words, single CJK characters, single punctuation marks, runs of spaces */
+const WTOK=/\s+|[A-Za-z0-9_\u00C0-\u024F]+|[\u3040-\u30FF\u3400-\u9FFF\uF900-\uFAFF]|[^\s]/g;
+function wdiff(a,b){const out0=wdiff0(a,b),out=[];
+  // a replaced word that only grew or shrank keeps its shared start and end: "sync" -> "syncs" marks just the "s"
+  for(let i=0;i<out0.length;i++){const x=out0[i],y=out0[i+1];
+    if(x[0]==="-"&&y&&y[0]==="+"){const p=x[1],q=y[1];let s=0;while(s<p.length&&s<q.length&&p[s]===q[s])s++;let e=0;while(e<p.length-s&&e<q.length-s&&p[p.length-1-e]===q[q.length-1-e])e++;
+      out.push(["=",p.slice(0,s)],["-",p.slice(s,p.length-e)],["+",q.slice(s,q.length-e)],["=",p.slice(p.length-e)]);i++}else out.push(x)}
+  const m=[];for(const [t,v] of out){if(!v)continue;const l=m[m.length-1];if(l&&l[0]===t)l[1]+=v;else m.push([t,v])}return m}
+function wdiff0(a,b){const A=a.match(WTOK)||[],B=b.match(WTOK)||[];let s=0,e=0;
+  while(s<A.length&&s<B.length&&A[s]===B[s])s++;while(e<A.length-s&&e<B.length-s&&A[A.length-1-e]===B[B.length-1-e])e++;
+  const a2=A.slice(s,A.length-e),b2=B.slice(s,B.length-e),N=a2.length,M=b2.length,out=[];const push=(t,x)=>{if(!x)return;const l=out[out.length-1];if(l&&l[0]===t)l[1]+=x;else out.push([t,x])};
+  push("=",A.slice(0,s).join(""));
+  if(N*M>4e6){push("-",a2.join(""));push("+",b2.join(""))}
+  else{const W=M+1,L=new Uint32Array((N+1)*W);for(let i=N-1;i>=0;i--)for(let j=M-1;j>=0;j--)L[i*W+j]=a2[i]===b2[j]?L[(i+1)*W+j+1]+1:Math.max(L[(i+1)*W+j],L[i*W+j+1]);
+    let i=0,j=0;while(i<N||j<M){if(i<N&&j<M&&a2[i]===b2[j]){push("=",a2[i]);i++;j++}else if(i<N&&(j>=M||L[(i+1)*W+j]>=L[i*W+j+1])){push("-",a2[i]);i++}else{push("+",b2[j]);j++}}}
+  push("=",A.slice(A.length-e).join(""));return out}
+const wdiffHTML=(a,b)=>wdiff(a,b).map(([t,x])=>t==="="?esc(x):t==="-"?`<del class="hm-del">${esc(x)}</del>`:`<ins class="hm-ins">${esc(x)}</ins>`).join("");
+/** mark the selected point on the page: added text green, removed text red and struck, changed = removed then added, pictures shaded */
+function histMark(){const r=H.sel&&hFind(H.sel);if(!r||r.start)return;const P=$("#pages");let first=null,shown=0;const hit=el=>{shown++;if(!first)first=el};
+  // an item's block: a palette or character column, otherwise its half page
+  const blockOf=id=>{const el=$(`[data-path*=".${id}."]`,P)||$(`[data-pal="${id}"]`,P);return el&&(el.closest(".grid>.col,.vs>.col,.half")||el)};
+  for(const c of r.st.ch||[]){
+    if(c.list){for(const [ids,t] of [[c.add,"hm-C"],[c.rm,"hm-D"]])for(const id of ids){const blk=blockOf(id);if(blk){blk.classList.add("hm-blk",t);hit(blk)}}continue}
+    let el=$(`[data-path="${c.key}"]`,P);const m=/^ctx\.pals\.([^.]+)\.cols$/.exec(c.key);if(!el&&m)el=$(`svg.pal[data-pal="${m[1]}"]`,P);
+    if(!el)continue;
+    if(el.classList.contains("slot")||el.tagName==="svg"){el.classList.add("hm-img","hm-"+c.type);hit(el);continue}
+    el.contentEditable="false";el.classList.add("hm-f");
+    el.innerHTML=wdiffHTML(plain(c.o||""),plain(c.v||""));hit(el)}
+  if(first)first.scrollIntoView({block:"center",behavior:"smooth"});else if(!(r.st.dlg||[]).length)toast("This change is not on the pages now (its item is gone, hidden or empty)")}
+$("#hUndo").onclick=histUndo;$("#hRedo").onclick=histRedo;$("#hFold").onclick=()=>{H.fold=!H.fold;drawHist()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&H.sel&&!e.target.closest("#ovl")){H.sel=null;render();drawHist();return}
+  if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();if(k!=="z"&&k!=="y")return;
+  const t=e.target;if(t.closest&&t.closest("#ovl"))return;if(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  e.preventDefault();if(k==="y"||e.shiftKey)histRedo();else histUndo()},true);
+// leaving a field ends its typing point only when another hot zone is touched; a different field taking focus closes it
+pages.addEventListener("focusin",e=>{const f=e.target.closest&&e.target.closest("[data-path]");if(H.open&&(!f||f.dataset.path!==H.open.zone)){commitZone();H.open=null}});
+pages.addEventListener("focusout",()=>{if(H.pz)commitZone()});
+// a click on the pages clears the marks of a selected point
+pages.addEventListener("mousedown",e=>{if(H.sel&&!e.target.closest(".hm-f,.hm-img,.hm-blk")){H.sel=null;setTimeout(()=>{render();drawHist()})}},true);
+// the undo list lives only in this page: closing it with something to undo asks first (browsers show their own wording)
+addEventListener("beforeunload",e=>{IDB.set("doc",JSON.stringify(doc));if(H.steps.length||H.branches.length){e.preventDefault();e.returnValue="Closing this page clears the undo history."}});
+addEventListener("pagehide",()=>IDB.set("doc",JSON.stringify(doc)));
+function setHist(on){$("#hist").hidden=!on;$("#bHist").setAttribute("aria-pressed",on);lsSet("mdd.hist",on);applyZoom()}
+$("#bHist").onclick=()=>setHist($("#hist").hidden);
+setHist(lsGet("mdd.hist",innerWidth>1100));
 
 /* ---------------- toolbar ---------------- */
 $("#bSetup").onclick=setupDialog;$("#bHelp").onclick=helpDialog;$("#bBattle").onclick=battleEditor;$("#bInit").onclick=initDialog;$("#bSave").onclick=saveDialog;
@@ -2174,7 +2581,7 @@ $("#bDown").onclick=downloadProject;
 $("#bOpen").onclick=()=>{$("#pickProj").value="";$("#pickProj").click()};
 $("#pickProj").onchange=e=>{const f=e.target.files[0];if(f)openProject(f)};
 $("#bNew").onclick=()=>modal("Start a new document",[h("p",null,"This replaces the document in this browser with a blank template. Download the current project first if you want to keep it.")],
-  [{label:"Cancel"},{label:"Download current first",run:async()=>{await downloadProject();return false}},{label:"Start blank",pri:true,run:async()=>{await resetPics();doc=newDoc();await IDB.set("doc",JSON.stringify(doc));PREVIEW=false;syncBtns();render();toast("Blank template ready")}}]);
+  [{label:"Cancel"},{label:"Download current first",run:async()=>{await downloadProject();return false}},{label:"Start blank",pri:true,run:async()=>{await resetPics();doc=newDoc();await IDB.set("doc",JSON.stringify(doc));PREVIEW=false;syncBtns();H.base=null;render();histReset();toast("Blank template ready")}}]);
 $("#bZo").onclick=()=>{ZOOM=Math.max(.3,(+$("#pages").dataset.z||1)-.1);applyZoom()};$("#bZi").onclick=()=>{ZOOM=Math.min(2,(+$("#pages").dataset.z||1)+.1);applyZoom()};$("#bZf").onclick=()=>{ZOOM="fit";applyZoom()};
 function syncBtns(){$("#bHide").setAttribute("aria-pressed",EXP.hide);$("#bHide").textContent=EXP.hide?"Hide empty on export: On":"Hide empty on export: Off";$("#bPrev").setAttribute("aria-pressed",PREVIEW)}
 $("#bHide").onclick=()=>{EXP.hide=!EXP.hide;lsSet("mdd.hideEmpty",EXP.hide);syncBtns();if(PREVIEW)render();toast(EXP.hide?"Empty fields and sections will be left out of exports":"Exports will keep every [placeholder] (template mode)")};
@@ -2186,6 +2593,6 @@ window.MDD={get doc(){return doc},set doc(d){doc=d;render()},render,exportDocx,e
 syncBtns();
 
 (async()=>{try{const pics=await IDB.allPics();for(const [k,b] of pics)BLOBS[k]=b;const s=await IDB.get("doc");if(s&&s!==true){const d=JSON.parse(s);if(d&&[1,2,3].includes(d.schema))doc=await migrate(d)}}catch(err){console.error(err)}
-  await prepAll();render()})();
+  await prepAll();render();histReset();IDB.trashExpire()})();
 </script>
 </body></html>
